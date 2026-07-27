@@ -1,0 +1,1768 @@
+[
+        {
+            "pageId": "a29c1229-09be-407b-8a64-9a78f45cbb38",
+            "answerList": [
+                {
+                    "questionId": "40f9d1d9-51ae-486e-8002-9cedbcdcd446",
+                    "complete": true,
+                    "answerData": {
+                        "id": "6919b787-1a74-44b2-8721-a403e20fd76a",
+                        "text": "1",
+                        "html": "",
+                        "imgList": [],
+                        "isHtml": false,
+                        "disabled": false,
+                        "richHtml": []
+                    }
+                },
+                {
+                    "questionId": "a4bc28e0-c347-4287-82a7-318bf89d9b88",
+                    "complete": true,
+                    "answerData": {
+                        "id": "86bd37ac-fe73-4585-8ca9-b1229f497c6f",
+                        "text": "其他_________ ",
+                        "html": "其他<div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"24294237-b68d-4fce-8b20-1ade2c9e1174\">_________</div>&nbsp;",
+                        "imgList": [
+                            {
+                                "id": "2078020084210544642",
+                                "type": "image",
+                                "customName": "苹果.png",
+                                "font": {
+                                    "face": "Microsoft YaHei",
+                                    "name": "微软雅黑"
+                                },
+                                "fontSize": 12,
+                                "hideResourceNameWhenAnswer": true,
+                                "sizeType": "thumb",
+                                "thumbSizeType": "small",
+                                "width": "",
+                                "height": "",
+                                "url": "",
+                                "size": 55044,
+                                "layout": "",
+                                "richHtmlSign": "",
+                                "oldIds": [],
+                                "align": "left"
+                            }
+                        ],
+                        "isHtml": true,
+                        "resourceList": [
+                            {
+                                "id": "2078020084210544642",
+                                "type": "image",
+                                "customName": "苹果.png",
+                                "font": {
+                                    "face": "Microsoft YaHei",
+                                    "name": "微软雅黑"
+                                },
+                                "fontSize": 12,
+                                "hideResourceNameWhenAnswer": true,
+                                "sizeType": "thumb",
+                                "thumbSizeType": "small",
+                                "width": "",
+                                "height": "",
+                                "url": "",
+                                "size": 55044,
+                                "layout": "",
+                                "richHtmlSign": "",
+                                "oldIds": [],
+                                "align": "left"
+                            }
+                        ],
+                        "isOther": true,
+                        "disabled": false,
+                        "richHtml": [
+                            {
+                                "id": "24294237-b68d-4fce-8b20-1ade2c9e1174",
+                                "value": "12",
+                                "matchOptionId": ""
+                            }
+                        ]
+                    }
+                },
+                {
+                    "questionId": "d6ad22d4-6f2d-426b-8525-31bb203518c8",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "284fee4f-4c7e-4582-8401-7eee26b95149",
+                            "text": "2",
+                            "html": "",
+                            "imgList": [],
+                            "isHtml": false,
+                            "disabled": false
+                        }
+                    ]
+                },
+                {
+                    "questionId": "aaee82fd-8229-4231-aee3-508938bdcfb0",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": [
+                            [
+                                [
+                                    {
+                                        "id": "18436a17-6bb4-4ee9-8921-6ce850012cc1",
+                                        "value": {
+                                            "text": "3",
+                                            "html": "",
+                                            "resourceList": [],
+                                            "imgList": [],
+                                            "isHtml": false
+                                        },
+                                        "colWidth": 50,
+                                        "rules": {
+                                            "visiable": []
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        "titleAnswer": []
+                    }
+                },
+                {
+                    "questionId": "0105c240-81b0-44ae-9363-4e4e93b72cb1",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "03cf6bdf-4dab-4966-b14a-0a5da4608665",
+                            "value": "3",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "394b9474-9641-4cd1-8ad6-3f205ebe56c3",
+                            "value": "2",
+                            "matchOptionId": ""
+                        }
+                    ]
+                },
+                {
+                    "questionId": "bf4bd2ce-8403-47cc-83be-17e3b7218dbe",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "1",
+                        "titleAnswer": [
+                            {
+                                "id": "52fb47b6-29d9-45f0-8704-a164e71c8f96",
+                                "value": "1",
+                                "matchOptionId": ""
+                            }
+                        ],
+                        "checkForPaperPen": false
+                    }
+                },
+                {
+                    "questionId": "35b5a848-26a0-4d10-8363-499822aec006",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": [
+                            {
+                                "id": "fbf8eb0b-bc84-418b-9037-4487cc1734b1",
+                                "value": {
+                                    "text": "3",
+                                    "html": "",
+                                    "resourceList": [],
+                                    "imgList": [],
+                                    "isHtml": false
+                                },
+                                "colWidth": 50
+                            }
+                        ],
+                        "titleAnswer": []
+                    }
+                },
+                {
+                    "questionId": "faae4ea4-3136-4354-93a5-27bfc9be61ee",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "9b096596-f54b-4509-99b7-8d5625408515",
+                            "text": "4",
+                            "html": "",
+                            "imgList": [],
+                            "isHtml": false,
+                            "disabled": false
+                        },
+                        {
+                            "id": "e5664c5a-83e2-4038-8fe0-1f6c50f67f3f",
+                            "text": "其他_________ ",
+                            "html": "其他<div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"f5e617ed-d850-4440-9e48-95893d70cec6\">_________</div>&nbsp;",
+                            "imgList": [],
+                            "isHtml": true,
+                            "resourceList": [],
+                            "isOther": true,
+                            "disabled": false,
+                            "richHtml": [
+                                {
+                                    "id": "f5e617ed-d850-4440-9e48-95893d70cec6",
+                                    "value": "2",
+                                    "matchOptionId": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "questionId": "fa6bdd1e-649b-47e9-b8fc-597adf29608c",
+                    "complete": false,
+                    "answerData": {
+                        "7d934606-db34-475c-90ed-4fe8922ee519": {
+                            "questionId": "7d934606-db34-475c-90ed-4fe8922ee519",
+                            "complete": true,
+                            "answerData": {
+                                "id": "95c1a107-033f-4298-9bfd-e8b9a17c6c2f",
+                                "text": "2",
+                                "html": "",
+                                "imgList": [],
+                                "isHtml": false,
+                                "disabled": false,
+                                "richHtml": []
+                            }
+                        },
+                        "2790b557-2d6a-45b0-8a65-34615ec27863": {
+                            "questionId": "2790b557-2d6a-45b0-8a65-34615ec27863",
+                            "complete": true,
+                            "answerData": [
+                                {
+                                    "id": "d09b66a0-cfe0-41b9-8677-e07733e5ec54",
+                                    "text": "1",
+                                    "html": "",
+                                    "imgList": [],
+                                    "isHtml": false,
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "questionId": "b8a074de-3f04-4616-8340-3cdd5da37e60",
+                    "complete": true,
+                    "answerData": {
+                        "id": "ac8c21f7-2f41-4155-929e-ce8e5c7b7962",
+                        "text": "错误",
+                        "html": "错误",
+                        "imgList": [],
+                        "isHtml": false,
+                        "disabled": false,
+                        "richHtml": []
+                    }
+                },
+                {
+                    "questionId": "869052e7-e6ed-4f8e-8304-3a39d7938a53",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "18e69bf9-19a9-48f4-8497-b18833252180",
+                            "value": "A",
+                            "matchOptionId": "f1a4dacf-e4ad-44e7-82bc-01b9d8eec7fe"
+                        },
+                        {
+                            "id": "ca9e446a-3165-4118-b686-56ed367e933a",
+                            "value": "B",
+                            "matchOptionId": "b07868fd-2e11-4858-9f17-8f676e17ba56"
+                        }
+                    ]
+                },
+                {
+                    "questionId": "5fcc6ce0-b538-4a2f-9227-ae5d23568c9b",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "1",
+                        "titleAnswer": [],
+                        "checkForPaperPen": false
+                    }
+                },
+                {
+                    "questionId": "ed357e81-6ad6-4c9f-8cf8-da1c4fa504f9",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "1",
+                        "titleAnswer": [],
+                        "checkForPaperPen": false
+                    }
+                },
+                {
+                    "questionId": "f58a40f1-f597-4264-8b6c-c11f10a35bff",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "1",
+                        "titleAnswer": [],
+                        "checkForPaperPen": false
+                    }
+                },
+                {
+                    "questionId": "660dc3f6-2389-4dc0-898c-91e843b8cf80",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "https://xxs.mp3"
+                    }
+                },
+                {
+                    "questionId": "09557102-ee3e-42c6-8e74-d7907f8b9949",
+                    "complete": true,
+                    "answerData": {
+                        "filePathList": [
+                            "undefined-A9JHT2102.jpeg",
+                            "undefined-A9JHT2103.jpeg",
+                            "undefined-A9JHT2104.jpeg",
+                            "undefined-A9JHT2105.jpeg",
+                            "undefined-A9JHT2106.jpeg",
+                            "undefined-A9JHT2107.jpeg"
+                        ],
+                        "info": {
+                            "userId": "1",
+                            "username": "wjadmin",
+                            "alias": "管理员",
+                            "salt": "1yq0gwsmar7q4g1wthw6",
+                            "email": "EwK9FtJYA4CaB30Dwfvnig==",
+                            "mobile": "yB5Ta+wxBfEwb6LqXAdFmw==",
+                            "status": 1,
+                            "roleIdList": [
+                                "1"
+                            ],
+                            "createTime": "2016-11-11 11:11:11",
+                            "updateTime": "2026-03-11 17:53:55",
+                            "deptId": "1",
+                            "deptName": "",
+                            "type": "",
+                            "phase": "",
+                            "roleNames": "",
+                            "projects": "",
+                            "provinceId": "",
+                            "provinceName": "",
+                            "cityId": "",
+                            "cityName": "",
+                            "districtId": "",
+                            "districtName": "",
+                            "schoolId": "",
+                            "schoolName": "",
+                            "areaLevel": "",
+                            "authList": [
+                                {
+                                    "menuId": "41",
+                                    "parentId": "0",
+                                    "parentName": "",
+                                    "name": "工具管理",
+                                    "url": "",
+                                    "perms": "",
+                                    "type": 0,
+                                    "icon": "ivu-icon-md-document",
+                                    "orderNum": 1,
+                                    "open": "",
+                                    "list": [
+                                        {
+                                            "menuId": "42",
+                                            "parentId": "41",
+                                            "parentName": "",
+                                            "name": "工具列表",
+                                            "url": "/paper.html",
+                                            "perms": "mng:paper:getPaperListData,mng:paper:getPaper,mng:paper:updateCodePaper,mng:paper:delPaper,mng:paper:publishPaper,mng:paper:recallPaper,mng:paper:copyPaper,mng:paper:updatePaperJson,mng:paper:savePaper,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 1,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "43",
+                                            "parentId": "41",
+                                            "parentName": "",
+                                            "name": "创建工具",
+                                            "url": "/createPaper.html",
+                                            "perms": "mng:paper:savePaper,mng:paper:updatePaperJson,mng:paper:getPhaseList,mng:paper:getSubject,mng:paper:getRole,mng:paper:getPaper,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 2,
+                                            "open": "",
+                                            "list": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "menuId": "44",
+                                    "parentId": "0",
+                                    "parentName": "",
+                                    "name": "测评管理",
+                                    "url": "",
+                                    "perms": "",
+                                    "type": 0,
+                                    "icon": "ivu-icon-logo-buffer",
+                                    "orderNum": 2,
+                                    "open": "",
+                                    "list": [
+                                        {
+                                            "menuId": "45",
+                                            "parentId": "44",
+                                            "parentName": "",
+                                            "name": "测评列表",
+                                            "url": "/exam.html",
+                                            "perms": "mng:project:copy,mng:project:getProjectList,mng:project:releaseProject,mng:project:endProject,mng:project:deleteProject,mng:project:viewProject,mng:project:exportProject,mng:project:createProjectStep1,mng:project:createProjectStep2,mng:project:createProjectStep3,mng:project:createProjectStep4,mng:project:insertProject,mng:project:updateProject,mng:project:getHadAddPaperListData,mng:paper:getPaperListData,mng:project:importTestUser,mng:project:downloadAccountTemplate,mng.task.detail,mng.task.list,mng.task.save,mng.task.delete,mng.task.update,mng.task.batchUpdate,mng:project:bindUserCount,mng:project:recallProject,mng:project:info,mng:project:bindUser,mng:project:bindEval,mng:project:bindCheck,mng:anonymousEntrance:downEntrance,mng:anonymousEntrance:downEntranceName,mng:anonymousEntrance:batchUpdateName,mng:project:exportProjectInfoByIds,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 1,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "46",
+                                            "parentId": "44",
+                                            "parentName": "",
+                                            "name": "创建测评",
+                                            "url": "/createExam.html",
+                                            "perms": "mng:project:detail,mng:project:createProjectStep1,mng:project:createProjectStep2,mng:project:createProjectStep3,mng:project:createProjectStep4,mng:project:insertProject,mng:project:updateProject,mng:project:getHadAddPaperListData,mng:paper:getPaperListData,mng:project:importTestUser,mng:project:downloadAccountTemplate,mng:project:importUser,mng.task.detail,mng.task.list,mng.task.save,mng.task.delete,mng.task.update,mng.task.batchUpdate,mng:anonymousEntrance:page,mng:anonymousEntrance:batchSave,mng:anonymousEntrance:updateName,mng:anonymousEntrance:updateState,mng:anonymousEntrance:downEntrance,mng:anonymousEntrance:downEntranceName,mng:anonymousEntrance:batchUpdateName,mng:project:appendBindEval,mng:project:clearPractices,mng:project:clearTasks,mng:project:exportPapers,mng:project:exportPro",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 2,
+                                            "open": "",
+                                            "list": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "menuId": "47",
+                                    "parentId": "0",
+                                    "parentName": "",
+                                    "name": "测评监管",
+                                    "url": "",
+                                    "perms": "",
+                                    "type": 0,
+                                    "icon": "ivu-icon-md-analytics",
+                                    "orderNum": 3,
+                                    "open": "",
+                                    "list": [
+                                        {
+                                            "menuId": "48",
+                                            "parentId": "47",
+                                            "parentName": "",
+                                            "name": "测评监管",
+                                            "url": "/monitor.html",
+                                            "perms": "mng:monitor:getMonitorProjectList,mng:monitor:projectProgress,mng:monitor:progressDetailsSelectLoad,mng:monitor:progressDetailsReadOnly,mng:monitor:progressDetails,mng:monitor:progressDetailsDataList,mng:monitor:practiceProgressDetailList,mng:monitor:downloadProgressDetails,mng:monitor:downloadPracticeProgressDetails,mng:monitor:getTaskTimeList,mng:monitor:getAnswerDetails,mng:monitor:exportAnswerDetails,mng:monitor:exportProjectAnswer,mng:monitor:cleanAnswer,mng:monitor:queryResetList,mng:monitor:updateReset,mng:monitor:getUserTypeList,mng:monitor:applyUser,mng:monitor:answerDetailSelectLoad,mng:monitor:clearTaskAnswer,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 0,
+                                            "open": "",
+                                            "list": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "menuId": "49",
+                                    "parentId": "0",
+                                    "parentName": "",
+                                    "name": "测评数据",
+                                    "url": "",
+                                    "perms": "mng:data:getAnalysisProjectList,mng:data:downloadAnswer,",
+                                    "type": 0,
+                                    "icon": "ivu-icon-ios-pie",
+                                    "orderNum": 5,
+                                    "open": "",
+                                    "list": [
+                                        {
+                                            "menuId": "90",
+                                            "parentId": "49",
+                                            "parentName": "",
+                                            "name": "测评数据",
+                                            "url": "/projectDownloadAnswer.html",
+                                            "perms": "mng:data:projectDownloadAnswer:page,mng:data:projectDownloadAnswer:export,mng:data:projectDownloadAnswer:download,mng:project:getProjectList,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 1,
+                                            "open": "",
+                                            "list": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "menuId": "1",
+                                    "parentId": "0",
+                                    "parentName": "",
+                                    "name": "系统管理",
+                                    "url": "",
+                                    "perms": "",
+                                    "type": 0,
+                                    "icon": "ivu-icon-ios-settings",
+                                    "orderNum": 6,
+                                    "open": "",
+                                    "list": [
+                                        {
+                                            "menuId": "88",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "测评用户管理",
+                                            "url": "/userManager.html",
+                                            "perms": "mng:user:list,mng:user:outEvalUsers,mng:user:evalUserTaskIds,mng:user:queryAreaList,mng:user:delete,mng:user:downloadUserTemplate,mng:user:update,mng:user:info,mng:user:save,mng:user:importUser,mng:sampling:projects,mng:sampling:area,mng:sampling:account,mng:sampling:syncAccount,mng:sampling:syncOutcome,mng:sampling:clearOutcome,mng:sampling:downloadFile,mng:user:batchDelete,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 0,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "89",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "测评用户组管理",
+                                            "url": "/userGroupManager.html",
+                                            "perms": "mng:group:delete,mng:group:addToGroup,mng:group:removeEvalUsers,mng:group:save,mng:group:list,mng:group:clearGroup,mng:group:groupEvalUserTemplate,mng:group:update,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 0,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "2",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "用户管理",
+                                            "url": "/adminManager.html",
+                                            "perms": "sys:user:delete,sys:user:exportErrorFile",
+                                            "type": 1,
+                                            "icon": "ios-person",
+                                            "orderNum": 1,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "31",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "部门管理",
+                                            "url": "/departmentManager.html",
+                                            "perms": "",
+                                            "type": 1,
+                                            "icon": "fa fa-file-code-o",
+                                            "orderNum": 1,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "3",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "角色管理",
+                                            "url": "/roleManager.html",
+                                            "perms": "",
+                                            "type": 1,
+                                            "icon": "fa fa-user-secret",
+                                            "orderNum": 2,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "4",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "菜单管理",
+                                            "url": "/menuManager.html",
+                                            "perms": "",
+                                            "type": 1,
+                                            "icon": "fa fa-th-list",
+                                            "orderNum": 3,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "29",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "系统日志",
+                                            "url": "/system.html",
+                                            "perms": "sys:log:list,mng:operate:queryLog,mng:operate:exportExcel,mng:operate:getOprPage,mng:operate:getManagerModules,mng:operate:getOprTypes,",
+                                            "type": 1,
+                                            "icon": "fa fa-file-text-o",
+                                            "orderNum": 7,
+                                            "open": "",
+                                            "list": ""
+                                        },
+                                        {
+                                            "menuId": "114",
+                                            "parentId": "1",
+                                            "parentName": "",
+                                            "name": "异常上报管理",
+                                            "url": "/exceptionInfoManager.html",
+                                            "perms": "mng:exceptionInfo:getSystemAndVersion,mng:exceptionInfo:page,mng:exceptionInfo:info,mng:exceptionInfo:outExceptionInfo,mng:exceptionInfo:delete,mng:exceptionInfo:updateInfo,",
+                                            "type": 1,
+                                            "icon": "",
+                                            "orderNum": 8,
+                                            "open": "",
+                                            "list": ""
+                                        }
+                                    ]
+                                }
+                            ],
+                            "resultId": ""
+                        },
+                        "processData": {
+                            "optLogList": [
+                                {
+                                    "pageNo": "ART_8_SSSH_1",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:38:37"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_1",
+                                    "optPlate": "背景介绍",
+                                    "optType": "单击",
+                                    "optObj": "开始答题",
+                                    "optTime": "2026-07-23 16:38:43",
+                                    "optInterval": "6128"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_2",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:38:43"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_2",
+                                    "optPlate": "操作帮助弹窗一",
+                                    "optType": "单击",
+                                    "optObj": "关闭",
+                                    "optTime": "2026-07-23 16:38:44",
+                                    "optInterval": "860"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_2",
+                                    "optPlate": "任务说明",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:38:45",
+                                    "optInterval": "908"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:38:45"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "optPlate": "操作帮助弹窗二",
+                                    "optType": "单击",
+                                    "optObj": "关闭",
+                                    "optTime": "2026-07-23 16:38:45",
+                                    "optInterval": "613"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "quesNo": "A9JHT2101",
+                                    "optPlate": "题目板块",
+                                    "optType": "选中选项",
+                                    "optObj": "绿色",
+                                    "optTime": "2026-07-23 16:38:46",
+                                    "optInterval": "1007",
+                                    "optResult": "G2"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "quesNo": "A9JHT2101",
+                                    "optPlate": "题目板块",
+                                    "optType": "选中选项",
+                                    "optObj": "红色",
+                                    "optTime": "2026-07-23 16:38:47",
+                                    "optInterval": "640",
+                                    "optResult": "R3"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "quesNo": "A9JHT2101",
+                                    "optPlate": "题目板块",
+                                    "optType": "选中选项",
+                                    "optObj": "蓝色",
+                                    "optTime": "2026-07-23 16:38:48",
+                                    "optInterval": "612",
+                                    "optResult": "B1"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:38:49",
+                                    "optInterval": "959"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:38:49",
+                                    "optInterval": "696"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:38:50",
+                                    "optInterval": "692"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_4",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:38:50"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_4",
+                                    "optPlate": "任务说明",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:38:51",
+                                    "optInterval": "958"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:38:51"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:38:51",
+                                    "optInterval": "498"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:38:52",
+                                    "optInterval": "605"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:38:53",
+                                    "optInterval": "558"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "关闭",
+                                    "optTime": "2026-07-23 16:38:53",
+                                    "optInterval": "442"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "桥1",
+                                    "optTime": "2026-07-23 16:38:54",
+                                    "optInterval": "804"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "桥1",
+                                    "optTime": "2026-07-23 16:38:54",
+                                    "optInterval": "178",
+                                    "optResult": "坐标：（40.95%，58.23%）；大小：（540，120）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "船",
+                                    "optTime": "2026-07-23 16:38:55",
+                                    "optInterval": "576"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "船2",
+                                    "optTime": "2026-07-23 16:38:55",
+                                    "optInterval": "512"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "取消拖拽",
+                                    "optObj": "船2",
+                                    "optTime": "2026-07-23 16:38:55",
+                                    "optInterval": "259"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "树",
+                                    "optTime": "2026-07-23 16:38:56",
+                                    "optInterval": "666"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "树3",
+                                    "optTime": "2026-07-23 16:38:56",
+                                    "optInterval": "392"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "树3",
+                                    "optTime": "2026-07-23 16:38:57",
+                                    "optInterval": "224",
+                                    "optResult": "坐标：（62.31%，41.24%）；大小：（80，85）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "桥",
+                                    "optTime": "2026-07-23 16:38:58",
+                                    "optInterval": "1743"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "船",
+                                    "optTime": "2026-07-23 16:39:00",
+                                    "optInterval": "1908"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "船2",
+                                    "optTime": "2026-07-23 16:39:01",
+                                    "optInterval": "503"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "船2",
+                                    "optTime": "2026-07-23 16:39:01",
+                                    "optInterval": "540",
+                                    "optResult": "坐标：（24.78%，39.50%）；大小：（132，30）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:02",
+                                    "optInterval": "768"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:03",
+                                    "optInterval": "607"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:04",
+                                    "optInterval": "770"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_6",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:04"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_6",
+                                    "optPlate": "任务说明",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:04",
+                                    "optInterval": "610"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:04"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "关闭",
+                                    "optTime": "2026-07-23 16:39:05",
+                                    "optInterval": "668"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "quesNo": "A9JHT2103",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:05",
+                                    "optInterval": "578"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "quesNo": "A9JHT2103",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:06",
+                                    "optInterval": "245",
+                                    "optResult": "坐标：（38.28%，43.55%）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:06",
+                                    "optInterval": "636"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:07",
+                                    "optInterval": "548"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:08",
+                                    "optInterval": "994"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:08"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "quesNo": "A9JHT2104",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:08",
+                                    "optInterval": "391"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "quesNo": "A9JHT2104",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:08",
+                                    "optInterval": "156",
+                                    "optResult": "坐标：（60.72%，46.08%）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:10",
+                                    "optInterval": "1089"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:10",
+                                    "optInterval": "816"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:11",
+                                    "optInterval": "550"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:11"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "quesNo": "A9JHT2105",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:12",
+                                    "optInterval": "673"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "quesNo": "A9JHT2105",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "白框",
+                                    "optTime": "2026-07-23 16:39:12",
+                                    "optInterval": "213",
+                                    "optResult": "坐标：（34.73%，53.91%）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:12",
+                                    "optInterval": "590"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:13",
+                                    "optInterval": "799"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:14",
+                                    "optInterval": "528"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_10",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:14"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_10",
+                                    "optPlate": "任务说明",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:15",
+                                    "optInterval": "1292"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:15"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:39:17",
+                                    "optInterval": "1795"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "操作帮助弹窗",
+                                    "optType": "单击",
+                                    "optObj": "关闭",
+                                    "optTime": "2026-07-23 16:39:17",
+                                    "optInterval": "630"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "进入画面",
+                                    "optTime": "2026-07-23 16:39:18",
+                                    "optInterval": "748"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "quesNo": "A9JHT2106",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "旅人",
+                                    "optTime": "2026-07-23 16:39:19",
+                                    "optInterval": "870"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "quesNo": "A9JHT2106",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "旅人",
+                                    "optTime": "2026-07-23 16:39:19",
+                                    "optInterval": "192",
+                                    "optResult": "坐标：（40.48%，61.12%）；大小：（20.14061684073107，32.1230091383812）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "quesNo": "A9JHT2106",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:20",
+                                    "optInterval": "572",
+                                    "optResult": "坐标：（40.48%，61.12%）；大小：（20.14061684073107，32.1230091383812）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:21",
+                                    "optInterval": "750"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:22",
+                                    "optInterval": "1054"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:22",
+                                    "optInterval": "598"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:22"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "进入画面",
+                                    "optTime": "2026-07-23 16:39:23",
+                                    "optInterval": "830"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "quesNo": "A9JHT2107",
+                                    "optPlate": "题目板块",
+                                    "optType": "开始拖拽",
+                                    "optObj": "旅人",
+                                    "optTime": "2026-07-23 16:39:24",
+                                    "optInterval": "844"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "quesNo": "A9JHT2107",
+                                    "optPlate": "题目板块",
+                                    "optType": "结束拖拽",
+                                    "optObj": "旅人",
+                                    "optTime": "2026-07-23 16:39:24",
+                                    "optInterval": "185",
+                                    "optResult": "坐标：（28.49%，69.39%）；大小：（20.14061684073107，32.1230091383812）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "quesNo": "A9JHT2107",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:25",
+                                    "optInterval": "731",
+                                    "optResult": "坐标：（28.49%，69.39%）；大小：（20.14061684073107，32.1230091383812）"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "optPlate": "题目板块",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:26",
+                                    "optInterval": "802"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "optPlate": "确认提交弹窗",
+                                    "optType": "单击",
+                                    "optObj": "确定",
+                                    "optTime": "2026-07-23 16:39:26",
+                                    "optInterval": "671"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "optPlate": "提交成功弹窗",
+                                    "optType": "单击",
+                                    "optObj": "下一步",
+                                    "optTime": "2026-07-23 16:39:27",
+                                    "optInterval": "917"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:27"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2101",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:28",
+                                    "optInterval": "1096",
+                                    "optResult": "1"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2102",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:29",
+                                    "optInterval": "256",
+                                    "optResult": "1"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2103",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:29",
+                                    "optInterval": "336",
+                                    "optResult": "2"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2104",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:30",
+                                    "optInterval": "530",
+                                    "optResult": "2"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2105",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:30",
+                                    "optInterval": "385",
+                                    "optResult": "3"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2106",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:30",
+                                    "optInterval": "324",
+                                    "optResult": "3"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "quesNo": "QAJHT2107",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:31",
+                                    "optInterval": "561",
+                                    "optResult": "4"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "optPlate": "问卷",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:39:32",
+                                    "optInterval": "1027"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:32"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2108",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:33",
+                                    "optInterval": "782",
+                                    "optResult": "1"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2109",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:33",
+                                    "optInterval": "555",
+                                    "optResult": "2"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2110",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:34",
+                                    "optInterval": "482",
+                                    "optResult": "3"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2111",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:34",
+                                    "optInterval": "652",
+                                    "optResult": "4"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2112",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:35",
+                                    "optInterval": "1083",
+                                    "optResult": "3"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2113",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:36",
+                                    "optInterval": "464",
+                                    "optResult": "2"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "quesNo": "QAJHT2114",
+                                    "optPlate": "问卷",
+                                    "optType": "选中选项",
+                                    "optTime": "2026-07-23 16:39:36",
+                                    "optInterval": "512",
+                                    "optResult": "1"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "optPlate": "问卷",
+                                    "optType": "单击",
+                                    "optObj": "下一页",
+                                    "optTime": "2026-07-23 16:39:37",
+                                    "optInterval": "936"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_15",
+                                    "optType": "进入页面",
+                                    "optTime": "2026-07-23 16:39:37"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_15",
+                                    "optPlate": "结束页",
+                                    "optType": "单击",
+                                    "optObj": "完成作答",
+                                    "optTime": "2026-07-23 16:39:42",
+                                    "optInterval": "4983"
+                                }
+                            ],
+                            "optSummaryList": [
+                                {
+                                    "pageNo": "ART_8_SSSH_1",
+                                    "responseTime": "6128",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "1",
+                                    "validOperationCount": "2",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "6128"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_2",
+                                    "responseTime": "860",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "2",
+                                    "validOperationCount": "3",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "1768"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_3",
+                                    "responseTime": "613",
+                                    "answeredToNextQuestion": "692",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "8",
+                                    "validOperationCount": "8",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "5219"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_4",
+                                    "responseTime": "958",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "2",
+                                    "validOperationCount": "2",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "958"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "responseTime": "498",
+                                    "answeredToNextQuestion": "770",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "14",
+                                    "validOperationCount": "20",
+                                    "invalidOperationCount": "3",
+                                    "pageStayTime": "12553"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_6",
+                                    "responseTime": "610",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "1",
+                                    "validOperationCount": "2",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "610"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "responseTime": "668",
+                                    "answeredToNextQuestion": "994",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "5",
+                                    "validOperationCount": "7",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "3669"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "responseTime": "391",
+                                    "answeredToNextQuestion": "550",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "5",
+                                    "validOperationCount": "6",
+                                    "invalidOperationCount": "2",
+                                    "pageStayTime": "3002"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "responseTime": "673",
+                                    "answeredToNextQuestion": "528",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "4",
+                                    "validOperationCount": "6",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "2803"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_10",
+                                    "responseTime": "1292",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "2",
+                                    "validOperationCount": "2",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "1292"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "responseTime": "1795",
+                                    "answeredToNextQuestion": "598",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "9",
+                                    "validOperationCount": "10",
+                                    "invalidOperationCount": "2",
+                                    "pageStayTime": "7209"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "responseTime": "830",
+                                    "answeredToNextQuestion": "917",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "6",
+                                    "validOperationCount": "8",
+                                    "invalidOperationCount": "1",
+                                    "pageStayTime": "4980"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_13",
+                                    "responseTime": "1096",
+                                    "answeredToNextQuestion": "1027",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "8",
+                                    "validOperationCount": "9",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "4515"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_14",
+                                    "responseTime": "782",
+                                    "answeredToNextQuestion": "936",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "8",
+                                    "validOperationCount": "9",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "5466"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_15",
+                                    "responseTime": "4983",
+                                    "answeredToNextQuestion": "-999",
+                                    "taskTryCount": "-999",
+                                    "totalOperationCount": "1",
+                                    "validOperationCount": "2",
+                                    "invalidOperationCount": "0",
+                                    "pageStayTime": "4983"
+                                }
+                            ],
+                            "throwacoinSummaryList": [],
+                            "optResetSummaryList": [
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "materialType": "桥",
+                                    "materialCode": "桥1",
+                                    "moveCount": 0,
+                                    "sizeAdjustCount": 0
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "materialType": "树",
+                                    "materialCode": "树3",
+                                    "moveCount": 0,
+                                    "sizeAdjustCount": 0
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_5",
+                                    "quesNo": "A9JHT2102",
+                                    "materialType": "船",
+                                    "materialCode": "船2",
+                                    "moveCount": 0,
+                                    "sizeAdjustCount": 0
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_7",
+                                    "quesNo": "A9JHT2103",
+                                    "materialType": "-999",
+                                    "materialCode": "-999",
+                                    "moveCount": 1,
+                                    "sizeAdjustCount": "-999"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_8",
+                                    "quesNo": "A9JHT2104",
+                                    "materialType": "-999",
+                                    "materialCode": "-999",
+                                    "moveCount": 1,
+                                    "sizeAdjustCount": "-999"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_9",
+                                    "quesNo": "A9JHT2105",
+                                    "materialType": "-999",
+                                    "materialCode": "-999",
+                                    "moveCount": 1,
+                                    "sizeAdjustCount": "-999"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_11",
+                                    "quesNo": "A9JHT2106",
+                                    "materialType": "-999",
+                                    "materialCode": "-999",
+                                    "moveCount": 0,
+                                    "sizeAdjustCount": "-999"
+                                },
+                                {
+                                    "pageNo": "ART_8_SSSH_12",
+                                    "quesNo": "A9JHT2107",
+                                    "materialType": "-999",
+                                    "materialCode": "-999",
+                                    "moveCount": 0,
+                                    "sizeAdjustCount": "-999"
+                                }
+                            ],
+                            "optAggregateList": []
+                        },
+                        "answerData": {
+                            "A9JHT2101": {
+                                "answer": {
+                                    "red": "R3",
+                                    "green": "G2",
+                                    "blue": "B1"
+                                },
+                                "score": "3Vg49ubO2SMl9yEsLn+tBg=="
+                            },
+                            "A9JHT2102": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2102.jpeg",
+                                    "filePath": "undefined-A9JHT2102.jpeg"
+                                },
+                                "score": ""
+                            },
+                            "A9JHT2103": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2103.jpeg",
+                                    "filePath": "undefined-A9JHT2103.jpeg",
+                                    "point": {
+                                        "x": "38.28%",
+                                        "y": "43.55%"
+                                    }
+                                },
+                                "score": ""
+                            },
+                            "A9JHT2104": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2104.jpeg",
+                                    "filePath": "undefined-A9JHT2104.jpeg",
+                                    "point": {
+                                        "x": "60.72%",
+                                        "y": "46.08%"
+                                    }
+                                },
+                                "score": ""
+                            },
+                            "A9JHT2105": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2105.jpeg",
+                                    "filePath": "undefined-A9JHT2105.jpeg",
+                                    "point": {
+                                        "x": "34.73%",
+                                        "y": "53.91%"
+                                    }
+                                },
+                                "score": ""
+                            },
+                            "A9JHT2106": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2106.jpeg",
+                                    "filePath": "undefined-A9JHT2106.jpeg",
+                                    "point": {
+                                        "x": "40.48%",
+                                        "y": "61.12%"
+                                    }
+                                },
+                                "score": ""
+                            },
+                            "A9JHT2107": {
+                                "answer": {
+                                    "fileName": "undefined-A9JHT2107.jpeg",
+                                    "filePath": "undefined-A9JHT2107.jpeg",
+                                    "point": {
+                                        "x": "28.49%",
+                                        "y": "69.39%"
+                                    }
+                                },
+                                "score": ""
+                            },
+                            "QAJHT2101": {
+                                "answer": "1",
+                                "score": ""
+                            },
+                            "QAJHT2102": {
+                                "answer": "1",
+                                "score": ""
+                            },
+                            "QAJHT2103": {
+                                "answer": "2",
+                                "score": ""
+                            },
+                            "QAJHT2104": {
+                                "answer": "2",
+                                "score": ""
+                            },
+                            "QAJHT2105": {
+                                "answer": "3",
+                                "score": ""
+                            },
+                            "QAJHT2106": {
+                                "answer": "3",
+                                "score": ""
+                            },
+                            "QAJHT2107": {
+                                "answer": "4",
+                                "score": ""
+                            },
+                            "QAJHT2108": {
+                                "answer": "1",
+                                "score": ""
+                            },
+                            "QAJHT2109": {
+                                "answer": "2",
+                                "score": ""
+                            },
+                            "QAJHT2110": {
+                                "answer": "3",
+                                "score": ""
+                            },
+                            "QAJHT2111": {
+                                "answer": "4",
+                                "score": ""
+                            },
+                            "QAJHT2112": {
+                                "answer": "3",
+                                "score": ""
+                            },
+                            "QAJHT2113": {
+                                "answer": "2",
+                                "score": ""
+                            },
+                            "QAJHT2114": {
+                                "answer": "1",
+                                "score": ""
+                            },
+                            "toolStartTime": "2026-07-23 16:38:37",
+                            "toolEndTime": "2026-07-23 16:39:42",
+                            "submitMethod": "2"
+                        }
+                    }
+                },
+                {
+                    "questionId": "6e95650b-1785-481a-870d-d77ec3348f34",
+                    "complete": true,
+                    "type": 10,
+                    "answerData": {
+                        "c3f88469-6c3d-4dca-8039-ae62f0270ceb": {
+                            "questionId": "c3f88469-6c3d-4dca-8039-ae62f0270ceb",
+                            "complete": true,
+                            "answerData": {
+                                "id": "005e9c67-a990-4a2b-a1ae-12ee18ef2b0c",
+                                "text": "1",
+                                "html": "",
+                                "imgList": [],
+                                "isHtml": false,
+                                "disabled": false,
+                                "richHtml": []
+                            }
+                        },
+                        "23c1c81f-e9e6-44da-8915-b36b86d33957": {
+                            "questionId": "23c1c81f-e9e6-44da-8915-b36b86d33957",
+                            "complete": true,
+                            "answerData": [
+                                {
+                                    "id": "0998afeb-8b58-41da-af01-a688c3f2a257",
+                                    "text": "2",
+                                    "html": "",
+                                    "imgList": [],
+                                    "isHtml": false,
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]

@@ -1,0 +1,369 @@
+[
+        {
+            "pageId": "64191f71-d11d-4113-b46a-2ac082bd00fa",
+            "answerList": [
+                {
+                    "questionId": "c3298443-87a0-42dd-8c20-d95ff35af0b1",
+                    "complete": true,
+                    "answerData": []
+                },
+                {
+                    "questionId": "4703763c-1c24-4518-a5fc-aabb56377b06",
+                    "complete": true,
+                    "answerData": []
+                },
+                {
+                    "questionId": "81aa3a8c-9a23-4c32-be84-c5feceb98b5e",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "051ab201-a06d-4d25-9779-4636a7cd3a2f",
+                            "value": "1",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "133fc2bd-71a2-43a7-9fc1-170525efb396",
+                            "value": "2",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "bc6a8166-3de3-4e45-87df-5e9a13930d2a",
+                            "value": "3",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "2aa1d3f1-59c7-4437-8251-229860beb4da",
+                            "value": "15",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "c625adf3-fe07-4545-9c84-5a0812454fc8",
+                            "value": "5",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "ac3526e1-b8fc-4e32-8a78-f9c91334308e",
+                            "value": "20.0",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "6fcceeca-3bae-422d-bde5-e1e6c193c18e",
+                            "value": "2",
+                            "matchOptionId": "1"
+                        }
+                    ]
+                },
+                {
+                    "questionId": "3b392f3d-86a7-4598-8b0b-91ce60cb48cb",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "b9643ba4-6c98-461b-83af-ae1301983a34",
+                            "value": "2",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "01086818-d150-4ea3-8f51-628db073ca40",
+                            "value": "2",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "279d38a9-1d5e-4283-9975-6093673f5bc9",
+                            "value": "4",
+                            "matchOptionId": ""
+                        }
+                    ]
+                },
+                {
+                    "questionId": "02e397e4-7ea1-45e5-9584-675bd0d20d49",
+                    "complete": true,
+                    "answerData": []
+                },
+                {
+                    "questionId": "ff1f05b3-1be4-411c-8191-93daa26fc8f3",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "ec845b67-2709-4209-8af6-70eb29b1c0d1",
+                            "value": "1",
+                            "matchOptionId": ""
+                        }
+                    ]
+                },
+                {
+                    "questionId": "a775c507-6a6c-45ba-83d7-bee1b8faf7c6",
+                    "complete": true,
+                    "answerData": []
+                },
+                {
+                    "questionId": "e92f0e8e-d036-4d05-879d-de0aa2769ba1",
+                    "complete": true,
+                    "answerData": []
+                },
+                {
+                    "questionId": "e123cfd6-6727-4943-8b7a-8dbd192710f3",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "08aee446-631d-4b01-ac86-2b6f04a04229",
+                            "value": "1",
+                            "matchOptionId": ""
+                        }
+                    ]
+                },
+                {
+                    "questionId": "2ddea68a-2f06-4dd8-87d9-fbfbad786f41",
+                    "complete": true,
+                    "answerData": {
+                        "id": "3da1f4f3-9b09-43c3-8cb2-776264ab3e02",
+                        "text": "其他选项带填空：_________ ",
+                        "html": "其他选项带填空：<div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"053b8d62-6558-4fff-839f-3942d988d996\" data=\"{&quot;type&quot;:1,&quot;style&quot;:1,&quot;width&quot;:120,&quot;isNull&quot;:false,&quot;maxCharacter&quot;:&quot;20&quot;}\">_________</div>&nbsp;",
+                        "imgList": [],
+                        "isHtml": true,
+                        "resourceList": [],
+                        "isOther": true,
+                        "disabled": false,
+                        "richHtml": [
+                            {
+                                "id": "053b8d62-6558-4fff-839f-3942d988d996",
+                                "value": "1",
+                                "matchOptionId": ""
+                            }
+                        ]
+                    }
+                },
+                {
+                    "questionId": "0f14ce50-e61f-46e5-ad53-0e0c2d599ef3",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "924a37da-92a7-4794-8a32-abb05b7f1394",
+                            "text": "选项2",
+                            "html": "选项2",
+                            "imgList": [],
+                            "isHtml": true,
+                            "disabled": false
+                        },
+                        {
+                            "id": "53d07ef6-c868-46cf-84e5-e532c7a10e01",
+                            "text": "其他选项带填空：_________ ",
+                            "html": "其他选项带填空：<div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"1653a0ed-5605-4664-b397-f92103773877\" data=\"{&quot;type&quot;:2,&quot;style&quot;:1,&quot;width&quot;:120,&quot;isNull&quot;:false,&quot;maxDecimalForNumber&quot;:2,&quot;minValue&quot;:&quot;10&quot;,&quot;maxValue&quot;:&quot;20&quot;}\">_________</div>&nbsp;",
+                            "imgList": [],
+                            "isHtml": true,
+                            "resourceList": [],
+                            "isOther": true,
+                            "disabled": false,
+                            "richHtml": [
+                                {
+                                    "id": "1653a0ed-5605-4664-b397-f92103773877",
+                                    "value": "12",
+                                    "matchOptionId": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "questionId": "7c28344c-ae0c-4318-8014-919718456214",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "8114e1b7-2499-49bb-8332-5eff9207f8dd",
+                            "text": "选项4",
+                            "html": "选项4",
+                            "imgList": [],
+                            "isHtml": true,
+                            "disabled": false
+                        },
+                        {
+                            "id": "5b1e1bce-ede3-477a-9405-ec2a5ca5c07c",
+                            "text": "其他选项带填空：_________ ",
+                            "html": "其他选项带填空：<div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"10c614ea-225b-4390-8153-9a6339359ff9\">_________</div>&nbsp;",
+                            "imgList": [],
+                            "isHtml": true,
+                            "resourceList": [],
+                            "isOther": true,
+                            "disabled": false,
+                            "richHtml": [
+                                {
+                                    "id": "10c614ea-225b-4390-8153-9a6339359ff9",
+                                    "value": "12",
+                                    "matchOptionId": ""
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "questionId": "855aff38-f161-42f0-8aff-96fc7ba91159",
+                    "complete": true,
+                    "answerData": {
+                        "id": "278c426a-edd6-4892-866d-7623bad08d4d",
+                        "text": "正确",
+                        "html": "正确",
+                        "imgList": [],
+                        "isHtml": false,
+                        "disabled": false,
+                        "richHtml": []
+                    }
+                },
+                {
+                    "questionId": "c5ba21b0-8674-4698-8aad-0633ceb1e370",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "d2683a51-e77f-42f9-8a96-350ff5a4373c",
+                            "value": "B",
+                            "matchOptionId": "c72d38ba-4442-40cf-9240-0f4d100b6bfe"
+                        },
+                        {
+                            "id": "9a33c2f6-76e5-42b2-958f-2d58ec6b0119",
+                            "value": "C",
+                            "matchOptionId": "460c3dcd-e11c-43a9-8b6d-489584279d82"
+                        },
+                        {
+                            "id": "c0258555-87e4-4b96-9aa6-8ae42eb41f53",
+                            "value": "B",
+                            "matchOptionId": "c72d38ba-4442-40cf-9240-0f4d100b6bfe"
+                        }
+                    ]
+                },
+                {
+                    "questionId": "6def3e60-aa44-4f68-8df9-4e84bcfdfd9a",
+                    "complete": true,
+                    "answerData": [
+                        {
+                            "id": "f402f7c2-2dde-4c11-8ea2-e5f28ab2aa62",
+                            "value": "1",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "add72c96-b986-4286-9cfe-f3d5b633a5e9",
+                            "value": "2",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "ac344660-2179-4ea2-80a5-5f03f22a760b",
+                            "value": "12",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "6c759423-47a9-4dad-bd1d-17d4c6b81491",
+                            "value": "4",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "4c831a6e-727a-4ebe-af12-3ccccec196af",
+                            "value": "12.1",
+                            "matchOptionId": ""
+                        },
+                        {
+                            "id": "2f1b8268-becc-41c0-b9dd-6a99efd3e1c3",
+                            "value": "选项1",
+                            "matchOptionId": "0"
+                        }
+                    ]
+                },
+                {
+                    "questionId": "7f7df2f6-75be-4ea7-858b-c4d8820371f2",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": "2",
+                        "titleAnswer": [
+                            {
+                                "id": "3178b4f8-f787-478c-b3df-b9e9e96a311b",
+                                "value": "1",
+                                "matchOptionId": ""
+                            }
+                        ],
+                        "checkForPaperPen": false
+                    }
+                },
+                {
+                    "questionId": "59883d5a-516f-478e-9e8e-c67fa6548dcb",
+                    "complete": true,
+                    "answerData": {
+                        "dataAnswer": [
+                            [
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                },
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                },
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                },
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                }
+                            ],
+                            [
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                },
+                                {
+                                    "id": "b604d59b-ee9d-4095-af29-1906f73c4184",
+                                    "value": {
+                                        "text": "选项1",
+                                        "html": "选项1",
+                                        "resourceList": [],
+                                        "imgList": [],
+                                        "isHtml": true
+                                    },
+                                    "colWidth": "33.3"
+                                }
+                            ]
+                        ],
+                        "titleAnswer": [
+                            {
+                                "id": "58f4bec3-dd42-40d3-a94b-b1728929a803",
+                                "value": "1",
+                                "matchOptionId": ""
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]

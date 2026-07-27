@@ -1,0 +1,9 @@
+# Local tooling and metadata
+.*
+!.gitignore
+
+# Read-only source snapshots and independently versioned packages
+sources/
+source/
+wj-core/
+wj-ui/
