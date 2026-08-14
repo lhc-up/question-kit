@@ -34,3 +34,4 @@ await run(process.execPath, [
 const bundle = await rollup(rollupConfig)
 await bundle.write(rollupConfig.output)
 await bundle.close()
+await import('./check-build.mjs')

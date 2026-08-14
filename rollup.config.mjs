@@ -1,7 +1,8 @@
 import typescript from '@rollup/plugin-typescript'
+import { packageContract } from './config/package-contract.mjs'
 
 export default {
-  input: 'src/index.ts',
+  input: packageContract.entries['.'].source,
   output: {
     file: 'dist/index.js',
     format: 'es',
