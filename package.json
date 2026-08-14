@@ -55,6 +55,7 @@
     "check:dependencies": "node ./scripts/check-dependencies.mjs",
     "api:baseline:update": "node ./scripts/check-api.mjs --update",
     "check:api": "node ./scripts/check-api.mjs",
+    "check:failure-injection": "node ./scripts/check-failure-injection.mjs",
     "fixtures:consumers": "node ./scripts/run-consumer-fixtures.mjs",
     "verify": "node ./scripts/verify.mjs"
   },
