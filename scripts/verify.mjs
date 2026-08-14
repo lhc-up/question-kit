@@ -23,6 +23,7 @@ const stages = Object.freeze([
   'check:api',
   'check:yalc',
   'package:smoke',
+  'check:cross-package',
   'fixtures:consumers',
 ])
 

@@ -52,6 +52,7 @@
     "release:publish": "node ./scripts/release-publish.mjs",
     "check:release": "node ./scripts/check-release.mjs",
     "check:publish": "node ./scripts/check-publish-protection.mjs",
+    "check:cross-package": "node ./scripts/check-cross-package-contract.mjs",
     "check:foundation": "node ./scripts/check-foundation.mjs",
     "check:ci": "node ./scripts/check-ci.mjs",
     "ci:local": "node ./scripts/ci.mjs",

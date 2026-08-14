@@ -129,7 +129,13 @@ async function renderWithPlaywright(browser, fixture, directory) {
   }
 }
 
-async function executeCopy(fixture, copyNumber, temporary, packageSpecs) {
+async function executeCopy(
+  fixture,
+  copyNumber,
+  temporary,
+  packageSpecs,
+  packageVersions,
+) {
   const source = join(fixtureRoot, fixture.name)
   const destination = join(temporary, `${fixture.name}-${copyNumber}`)
   await cp(source, destination, { recursive: true })
@@ -166,7 +172,10 @@ async function executeCopy(fixture, copyNumber, temporary, packageSpecs) {
   )
   assert.equal(dependencyGraph.problems, undefined)
   for (const packageName of Object.keys(packageSpecs)) {
-    assert.equal(dependencyGraph.dependencies[packageName].version, '0.0.0')
+    assert.equal(
+      dependencyGraph.dependencies[packageName].version,
+      packageVersions[packageName],
+    )
   }
 
   await runNpm(['run', 'build'], destination)
@@ -208,14 +217,29 @@ try {
       pathToFileURL(result.tarball).href,
     ]),
   )
+  const packageVersions = Object.fromEntries(
+    packResults.map(([name, result]) => [name, result.version]),
+  )
 
   browser = await chromium.launch({
     executablePath: chromium.executablePath(),
   })
   const results = []
   for (const fixture of fixtures) {
-    const first = await executeCopy(fixture, 1, temporary, packageSpecs)
-    const second = await executeCopy(fixture, 2, temporary, packageSpecs)
+    const first = await executeCopy(
+      fixture,
+      1,
+      temporary,
+      packageSpecs,
+      packageVersions,
+    )
+    const second = await executeCopy(
+      fixture,
+      2,
+      temporary,
+      packageSpecs,
+      packageVersions,
+    )
     assert.equal(first.bundleHash, second.bundleHash)
     assert.equal(first.lockHash, second.lockHash)
     assert.notEqual(first.nodeModules, second.nodeModules)
