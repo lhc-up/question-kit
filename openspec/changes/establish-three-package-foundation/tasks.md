@@ -5,26 +5,26 @@
 
 ## 2. 三个独立仓库与统一脚手架
 
-- [ ] 2.1 `[P0S1-TASK003]` 在规划仓根目录初始化 `wj-core`、`editor`、`wj-ui` 三个独立 Git 仓，验证父仓 ignore、索引、submodule、gitlink 和 workspace 边界。（T001-T002）
-- [ ] 2.2 `[P0S1-TASK004]` 建立 `wj-core` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
-- [ ] 2.3 `[P0S1-TASK005]` 建立 `editor` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
-- [ ] 2.4 `[P0S1-TASK006]` 建立 `wj-ui` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
+- [x] 2.1 `[P0S1-TASK003]` 在规划仓根目录初始化 `wj-core`、`editor`、`wj-ui` 三个独立 Git 仓，验证父仓 ignore、索引、submodule、gitlink 和 workspace 边界。（T001-T002）
+- [x] 2.2 `[P0S1-TASK004]` 建立 `wj-core` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
+- [x] 2.3 `[P0S1-TASK005]` 建立 `editor` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
+- [x] 2.4 `[P0S1-TASK006]` 建立 `wj-ui` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
 - [ ] 2.5 `[P0S1-TASK007]` 为三仓提交 EditorConfig、gitattributes、ignore 和跨平台 Node 编排基线，验证路径、换行和独立工具升级边界。（T086-T090、T094）
 
 ## 3. 构建、公开入口与依赖契约
 
-- [ ] 3.1 `[P0S1-TASK008]` 实现 `wj-core` 最小框架无关 ESM/ES2015/声明/sourcemap 构建、公开入口和 build 失败门禁，不加入业务占位 API。（T008-T018、T069-T070、T095、T101）
-- [ ] 3.2 `[P0S1-TASK009]` 实现 `editor` 最小框架无关 ESM/ES2015/声明/sourcemap 构建、公开入口和 build 失败门禁，不加入 RichText 内核占位 API。（T008-T012、T014-T018、T069-T070、T095、T101）
-- [ ] 3.3 `[P0S1-TASK010]` 实现 `wj-ui` 根入口、shell、单套普通 SFC facade、框架无关声明和 `src/styles` 到唯一 `style.css` 的构建边界。（T008-T012、T014-T021、T027-T032、T069-T070、T095-T096、T101）
-- [ ] 3.4 `[P0S1-TASK011]` 配置三包 manifest、显式 exports、实体 facade、files 和 `sideEffects`，实现单一入口清单生成/校验及未公开路径阻断。（T016-T021、T097、T105）
-- [ ] 3.5 `[P0S1-TASK012]` 配置并验证三包 dependencies、peerDependencies、external 和内联 allowlist；UI 正式依赖 Core/Editor，Vue peer 使用冻结范围且无本地依赖。（T013、T022-T026、T037）
-- [ ] 3.6 `[P0S1-TASK013]` 为 UI SFC/style/facade 增加静态约束和 package smoke 断言，阻断主版本专属语法、style block、分散 CSS、预编译 render 与缺失引用。（T027-T032）
+- [x] 3.1 `[P0S1-TASK008]` 实现 `wj-core` 最小框架无关 ESM/ES2015/声明/sourcemap 构建、公开入口和 build 失败门禁，不加入业务占位 API。（T008-T018、T069-T070、T095、T101）
+- [x] 3.2 `[P0S1-TASK009]` 实现 `editor` 最小框架无关 ESM/ES2015/声明/sourcemap 构建、公开入口和 build 失败门禁，不加入 RichText 内核占位 API。（T008-T012、T014-T018、T069-T070、T095、T101）
+- [x] 3.3 `[P0S1-TASK010]` 实现 `wj-ui` 根入口、shell、单套普通 SFC facade、框架无关声明和 `src/styles` 到唯一 `style.css` 的构建边界。（T008-T012、T014-T021、T027-T032、T069-T070、T095-T096、T101）
+- [x] 3.4 `[P0S1-TASK011]` 配置三包 manifest、显式 exports、实体 facade、files 和 `sideEffects`，实现单一入口清单生成/校验及未公开路径阻断。（T016-T021、T097、T105）
+- [x] 3.5 `[P0S1-TASK012]` 配置并验证三包 dependencies、peerDependencies、external 和内联 allowlist；UI 正式依赖 Core/Editor，Vue peer 使用冻结范围且无本地依赖。（T013、T022-T026、T037）
+- [x] 3.6 `[P0S1-TASK013]` 为 UI SFC/style/facade 增加静态约束和 package smoke 断言，阻断主版本专属语法、style block、分散 CSS、预编译 render 与缺失引用。（T027-T032）
 
 ## 4. Staging、Tarball 与包质量
 
-- [ ] 4.1 `[P0S1-TASK014]` 在三仓实现 clean build、受控 staging、消费者 manifest 生成和 `npm pack --json`，确保生成物 ignored、清单确定且源配置唯一。（T012、T033-T034、T038、T097、T105）
-- [ ] 4.2 `[P0S1-TASK015]` 实现 Core/Editor 的隔离 tarball 安装、Node ESM/声明/内部路径 smoke，并验证隐藏相邻源码后仍自包含。（T010、T013-T015、T033-T038）
-- [ ] 4.3 `[P0S1-TASK016]` 实现 UI tarball 的入口、声明、SFC 路径、样式和依赖图 smoke，SFC 运行交由消费者 webpack 验证。（T019-T021、T032-T038）
+- [x] 4.1 `[P0S1-TASK014]` 在三仓实现 clean build、受控 staging、消费者 manifest 生成和 `npm pack --json`，确保生成物 ignored、清单确定且源配置唯一。（T012、T033-T034、T038、T097、T105）
+- [x] 4.2 `[P0S1-TASK015]` 实现 Core/Editor 的隔离 tarball 安装、Node ESM/声明/内部路径 smoke，并验证隐藏相邻源码后仍自包含。（T010、T013-T015、T033-T038）
+- [x] 4.3 `[P0S1-TASK016]` 实现 UI tarball 的入口、声明、SFC 路径、样式和依赖图 smoke，SFC 运行交由消费者 webpack 验证。（T019-T021、T032-T038）
 - [ ] 4.4 `[P0S1-TASK017]` 让 yalc 与 npm pack 复用同一构建、入口和文件白名单，并加入人为漂移失败检查。（T052、T098）
 - [ ] 4.5 `[P0S1-TASK018]` 集成 ESLint、Stylelint、Prettier、publint、TypeScript 5.0.4/开发版本声明解析、模块图和 sourcemap 检查。（T064-T070、T095-T096）
 - [ ] 4.6 `[P0S1-TASK019]` 从安装图和 bundle 图生成依赖/许可证清单，记录依赖审计元数据并按真实条件处理漏洞库和许可证规则。（T071-T074）
