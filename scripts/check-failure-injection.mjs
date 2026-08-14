@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workspace = resolve(root, '..')
@@ -30,29 +30,18 @@ const copies = Object.fromEntries(
 )
 const results = []
 
-function run(command, args, options = {}) {
-  return new Promise((resolveRun, reject) => {
-    const child = spawn(command, args, {
+async function run(command, args, options = {}) {
+  try {
+    return await runProcess(command, args, {
       cwd: options.cwd,
       env: { ...process.env, ...options.env },
-      shell: false,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      capture: true,
+      timeoutMs: options.timeoutMs ?? 180_000,
     })
-    let stdout = ''
-    let stderr = ''
-    child.stdout.setEncoding('utf8')
-    child.stderr.setEncoding('utf8')
-    child.stdout.on('data', (chunk) => {
-      stdout += chunk
-    })
-    child.stderr.on('data', (chunk) => {
-      stderr += chunk
-    })
-    child.once('error', reject)
-    child.once('exit', (code, signal) => {
-      resolveRun({ code, signal, stdout, stderr })
-    })
-  })
+  } catch (error) {
+    if (!(error instanceof ProcessFailure)) throw error
+    return error
+  }
 }
 
 async function runNpm(args, cwd, env) {
@@ -77,6 +66,7 @@ async function expectFailure({ id, testId, repository, command, pattern }) {
   const result = await command()
   const output = diagnostic(result)
   assert.notEqual(result.code, 0, `${id} unexpectedly passed`)
+  assert.equal(result.timedOut, false, `${id} timed out instead of failing`)
   assert.match(output, pattern, `${id} did not expose the expected diagnostic`)
   results.push({
     id,

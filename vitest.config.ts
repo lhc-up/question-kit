@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [vue()],
   test: {
     environment: 'jsdom',
+    sequence: { seed: 20260814, shuffle: false },
     watch: false,
   },
 })

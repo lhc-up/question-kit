@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   cp,
@@ -14,6 +13,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
+import { runProcess } from './process-runner.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workspace = resolve(root, '..')
@@ -53,33 +53,13 @@ const packages = [
   { name: '@liyun-fe/wj-ui', root },
 ]
 
-function runNpm(args, cwd, capture = false) {
-  return new Promise((resolveRun, reject) => {
-    const child = spawn(process.execPath, [npmCli, ...args], {
-      cwd,
-      shell: false,
-      stdio: capture ? ['ignore', 'pipe', 'inherit'] : 'inherit',
-    })
-    let stdout = ''
-    if (capture) {
-      child.stdout.setEncoding('utf8')
-      child.stdout.on('data', (chunk) => {
-        stdout += chunk
-      })
-    }
-    child.once('error', reject)
-    child.once('exit', (code, signal) => {
-      if (code === 0) {
-        resolveRun(stdout)
-        return
-      }
-      reject(
-        new Error(
-          `npm ${args.join(' ')} failed in ${cwd} with code ${code ?? 'null'} and signal ${signal ?? 'none'}`,
-        ),
-      )
-    })
+async function runNpm(args, cwd, capture = false) {
+  const result = await runProcess(process.execPath, [npmCli, ...args], {
+    cwd,
+    capture,
+    timeoutMs: 120_000,
   })
+  return result.stdout
 }
 
 async function hashTree(directory) {
