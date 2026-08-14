@@ -12,6 +12,8 @@ const stages = Object.freeze([
   'check:changeset',
   'check:changeset:behavior',
   'check:release',
+  'check:release:completion',
+  'check:release:recovery',
   'check:regressions',
   'build',
   'check:build',
