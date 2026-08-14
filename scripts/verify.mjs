@@ -10,6 +10,7 @@ const stages = Object.freeze([
   'test',
   'check:changeset',
   'check:changeset:behavior',
+  'check:release',
   'build',
   'check:build',
   'pack',

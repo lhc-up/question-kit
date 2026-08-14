@@ -102,6 +102,13 @@ export const dependencyPolicy = {
     alternatives:
       'tsup or Vite library mode would add wrappers not required by the frozen contract.',
   },
+  semver: {
+    purpose:
+      'Parse and compare release versions for the local release state machine.',
+    alternatives:
+      'Handwritten SemVer parsing was rejected because version precedence and prerelease syntax are standardized behavior.',
+    expectedLicense: 'ISC',
+  },
   stylelint: {
     purpose: 'Lint the unique UI CSS source.',
     alternatives: 'ESLint does not parse CSS with equivalent rule coverage.',
