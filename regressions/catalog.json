@@ -254,7 +254,7 @@
       "firstFailingVersion": "0.0.0",
       "fixedVersion": "0.0.0",
       "versionContext": "temporary-injection",
-      "fixedCommit": "7558bca",
+      "fixedCommit": "e122132",
       "gate": "check:failure-injection",
       "status": "pass",
       "lastExecuted": "2026-08-14"
