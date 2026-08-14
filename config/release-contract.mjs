@@ -24,6 +24,15 @@ export const releaseContract = Object.freeze({
     { id: 'git-tag-plan', capability: 'local' },
     { id: 'npm-access', capability: 'external', task: 'TASK033' },
   ],
+  postPublishStages: [
+    {
+      id: 'registry-verification',
+      command: 'npm run release:verify-published',
+      task: 'TASK035',
+    },
+    { id: 'git-tag', after: 'registry-verification', task: 'TASK035' },
+    { id: 'remote-release', after: 'git-tag', task: 'TASK035' },
+  ],
 })
 
 function releaseError(message) {
@@ -158,5 +167,6 @@ export function planRelease({
     distTag: target.channel,
     gitTag: `v${targetVersion}`,
     preflightStages: releaseContract.preflightStages,
+    postPublishStages: releaseContract.postPublishStages,
   }
 }

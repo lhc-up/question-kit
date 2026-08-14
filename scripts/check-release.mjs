@@ -34,6 +34,7 @@ function expectPlan(currentVersion, targetVersion, distTag) {
       'npm-access',
     ],
   )
+  assert.deepEqual(plan.postPublishStages, releaseContract.postPublishStages)
   results.push({ currentVersion, targetVersion, distTag, status: 'pass' })
 }
 
@@ -80,6 +81,11 @@ assert.equal(
     .task,
   'TASK034',
 )
+assert.deepEqual(
+  releaseContract.postPublishStages.map((stage) => stage.id),
+  ['registry-verification', 'git-tag', 'remote-release'],
+)
+assert.equal(releaseContract.postPublishStages[0].task, 'TASK035')
 
 await mkdir(join(root, 'reports'), { recursive: true })
 await writeFile(
