@@ -9,6 +9,8 @@ const stages = Object.freeze([
   'format:check',
   'typecheck',
   'test',
+  'check:changeset',
+  'check:changeset:behavior',
   'check:regressions',
   'build',
   'check:build',
