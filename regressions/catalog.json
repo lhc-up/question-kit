@@ -306,6 +306,39 @@
       "gate": "check:cross-package",
       "status": "pass",
       "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T085-partial-release-recovery",
+      "source": "frozen-test-design:P0S1-T085",
+      "requirements": ["P0S1-R016"],
+      "affectedRepository": "wj-core/editor/wj-ui release sequence",
+      "command": "npm run check:release:recovery",
+      "fixture": "synthetic cross-repository attempt ledger with published, failed, pending, and unknown states",
+      "minimalReproduction": "Mark Core published, Editor failed, and UI pending; plan recovery and verify only Editor retries while Core is retained.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "cross-repository-simulation",
+      "fixedCommit": "fdc11b3",
+      "gate": "check:release:recovery",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T100-public-registry-reinstall",
+      "source": "frozen-test-design:P0S1-T100",
+      "requirements": ["P0S1-R010", "P0S1-R016"],
+      "affectedRepository": "wj-core/editor/wj-ui public release",
+      "command": "npm run release:verify-published -- --version <exact> --integrity <sha512>",
+      "fixture": "exact public npm version reinstall and post-publish verification report",
+      "minimalReproduction": "After a real publish, reinstall the exact version from public npm and verify registry source, integrity, exports, and minimal resolution before finalization.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "pending-public-onboarding",
+      "versionContext": "external-public-release",
+      "gate": "check:release:completion",
+      "status": "blocked",
+      "lastExecuted": "2026-08-14",
+      "blocker": "All three packages remain private and UNLICENSED; no public npm artifact exists.",
+      "unblockCondition": "Complete legal/npm onboarding, publish from protected CI, then run each repository's exact-version verification command before tag/release."
     }
   ]
 }
