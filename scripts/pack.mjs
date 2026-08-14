@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
 import { packageContract } from '../config/package-contract.mjs'
+import { consumerPublicationFields } from '../config/publish-contract.mjs'
 
 await import('./build.mjs')
 
@@ -35,7 +36,7 @@ for (const path of packageContract.consumerFiles) {
 const consumerManifest = {
   name: packageContract.name,
   version: sourceManifest.version,
-  private: sourceManifest.private,
+  ...consumerPublicationFields(sourceManifest),
   description: sourceManifest.description,
   type: 'module',
   main: packageContract.entries['.'].import,
