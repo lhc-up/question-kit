@@ -30,6 +30,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node ./scripts/run-tests.mjs",
     "test:watch": "vitest",
+    "changeset": "changeset",
+    "changeset:status": "changeset status",
+    "changeset:version": "changeset version",
+    "check:changeset": "node ./scripts/check-changeset.mjs",
+    "check:changeset:behavior": "node ./scripts/check-changeset-behavior.mjs",
     "check:foundation": "node ./scripts/check-foundation.mjs",
     "check:ci": "node ./scripts/check-ci.mjs",
     "ci:local": "node ./scripts/ci.mjs",
@@ -47,6 +52,7 @@
     "verify": "node ./scripts/verify.mjs"
   },
   "devDependencies": {
+    "@changesets/cli": "3.0.0",
     "@eslint/js": "10.0.1",
     "@rollup/plugin-typescript": "12.3.0",
     "@types/node": "24.13.3",

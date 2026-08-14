@@ -1,4 +1,11 @@
 export const dependencyPolicy = {
+  '@changesets/cli': {
+    purpose:
+      'Manage independent package versions and changelog entries in temporary and release workflows.',
+    alternatives:
+      'Custom version and changelog mutation was rejected because Changesets provides an established, auditable release model.',
+    expectedLicense: 'MIT',
+  },
   '@eslint/js': {
     purpose: 'ESLint JavaScript rule baseline.',
     alternatives:
