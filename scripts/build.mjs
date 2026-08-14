@@ -35,8 +35,26 @@ await run(process.execPath, [
 ])
 
 const bundle = await rollup(rollupConfig)
-await bundle.write(rollupConfig.output)
+const generated = await bundle.write(rollupConfig.output)
 await bundle.close()
+
+await mkdir(new URL('../reports', import.meta.url), { recursive: true })
+await writeFile(
+  new URL('../reports/bundle-modules.json', import.meta.url),
+  `${JSON.stringify(
+    generated.output
+      .filter((output) => output.type === 'chunk')
+      .map((chunk) => ({
+        file: chunk.fileName,
+        modules: Object.entries(chunk.modules).map(([id, module]) => ({
+          id,
+          renderedLength: module.renderedLength,
+        })),
+      })),
+    null,
+    2,
+  )}\n`,
+)
 
 const componentTarget = new URL(
   '../dist/components/QuestionShell.vue',

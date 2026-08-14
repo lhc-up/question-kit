@@ -1,5 +1,6 @@
 export const packageContract = {
   name: '@liyun-fe/wj-ui',
+  inlineDependencies: [],
   entries: {
     '.': {
       source: 'src/index.ts',
