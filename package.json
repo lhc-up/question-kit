@@ -47,6 +47,8 @@
     "build": "node ./scripts/build.mjs",
     "check:build": "node ./scripts/check-build.mjs",
     "pack": "node ./scripts/pack.mjs",
+    "yalc:publish": "node ./scripts/yalc-publish.mjs",
+    "check:yalc": "node ./scripts/check-yalc.mjs",
     "check:package": "publint .staging/package",
     "package:smoke": "node ./scripts/package-smoke.mjs",
     "fixtures:consumers": "node ./scripts/run-consumer-fixtures.mjs",
@@ -64,9 +66,9 @@
     "eslint-plugin-vue": "10.10.0",
     "globals": "17.11.0",
     "jsdom": "30.0.1",
+    "playwright": "1.62.1",
     "postcss": "8.5.26",
     "prettier": "3.9.6",
-    "playwright": "1.62.1",
     "publint": "0.3.23",
     "rollup": "4.62.4",
     "stylelint": "17.14.1",
@@ -76,6 +78,7 @@
     "typescript-eslint": "8.67.0",
     "vitest": "4.1.10",
     "vue": "3.5.41",
-    "vue-eslint-parser": "10.4.1"
+    "vue-eslint-parser": "10.4.1",
+    "yalc": "1.0.0-pre.53"
   }
 }
