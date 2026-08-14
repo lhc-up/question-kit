@@ -1,0 +1,9 @@
+:root {
+  --wj-font-family: inherit;
+  --wj-text-color: #1f2328;
+}
+
+.wj-shell {
+  color: var(--wj-text-color);
+  font-family: var(--wj-font-family);
+}
