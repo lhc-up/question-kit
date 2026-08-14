@@ -16,6 +16,7 @@ const stages = Object.freeze([
   'build',
   'check:build',
   'pack',
+  'check:publish',
   'check:package',
   'check:quality',
   'check:dependencies',
