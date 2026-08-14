@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process'
+import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const npmCli = process.env.npm_execpath
 const stages = Object.freeze([
@@ -25,21 +25,14 @@ if (!npmCli) {
 }
 
 for (const stage of stages) {
-  const result = await new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [npmCli, 'run', stage], {
-      stdio: 'inherit',
-      shell: false,
-    })
-    child.once('error', reject)
-    child.once('exit', (code, signal) => {
-      resolve({ code, signal })
-    })
-  })
-  if (result.code !== 0) {
+  try {
+    await runProcess(process.execPath, [npmCli, 'run', stage])
+  } catch (error) {
+    if (!(error instanceof ProcessFailure)) throw error
     console.error(
-      `verify stage ${stage} failed with code ${result.code ?? 'null'} and signal ${result.signal ?? 'none'}`,
+      `verify stage ${stage} failed with code ${error.code ?? 'null'} and signal ${error.signal ?? 'none'}${error.timedOut ? ` after ${error.timeoutMs}ms timeout` : ''}`,
     )
-    process.exitCode = result.code ?? 1
+    process.exitCode = error.code ?? 1
     break
   }
 }
