@@ -17,6 +17,6 @@
 
 - Core、Editor、UI 的 `npm run check:yalc`：pass。
 - Core、Editor、UI 的完整 `npm run verify`：pass；正式 package smoke 与 publint 在 yalc 检查之前执行。
-- ignored 原始摘要：各仓 `.artifacts/yalc-check.json`，分别记录正式文件集、`yalc.sig` 元数据、漂移拒绝状态和 `formalAcceptance: false`。
+- ignored 原始摘要：各仓 `reports/yalc-check.json`，分别记录正式文件集、`yalc.sig` 元数据、漂移拒绝状态和 `formalAcceptance: false`。
 
 该顺序和报告字段明确限定 yalc 只用于本地联调，不能把 yalc 成功替代 tarball、消费者 fixture 或发布验收结果。
