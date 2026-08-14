@@ -1,5 +1,6 @@
 export const packageContract = {
   name: '@liyun-fe/editor',
+  inlineDependencies: [],
   entries: {
     '.': {
       source: 'src/index.ts',
