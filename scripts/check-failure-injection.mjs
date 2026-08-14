@@ -100,6 +100,16 @@ async function withChangedFile(path, change, action) {
   }
 }
 
+async function withRemovedFile(path, action) {
+  const original = await readFile(path, 'utf8')
+  await rm(path)
+  try {
+    await action()
+  } finally {
+    await writeFile(path, original)
+  }
+}
+
 async function markRestored(id, command) {
   await expectSuccess(`${id} recovery`, command)
   const result = results.find((entry) => entry.id === id)
@@ -295,6 +305,156 @@ try {
   await markRestored(consumerId, () =>
     runNpm(['run', 'fixtures:consumers'], copies.ui, consumerEnvironment),
   )
+
+  const dependencyId = 'P0S1-T091-dependency-pollution'
+  const coreManifest = join(copies.core, 'package.json')
+  await withChangedFile(
+    coreManifest,
+    (content) => {
+      const manifest = JSON.parse(content)
+      manifest.dependencies = { 'injected-runtime': '1.0.0' }
+      return `${JSON.stringify(manifest, null, 2)}\n`
+    },
+    () =>
+      expectFailure({
+        id: dependencyId,
+        testId: 'P0S1-T091',
+        repository: 'wj-core',
+        command: () => runNpm(['run', 'check:dependencies'], copies.core),
+        pattern: /dependencies|package-lock|deep-equal|injected-runtime/iu,
+      }),
+  )
+  await markRestored(dependencyId, () =>
+    runNpm(['run', 'check:dependencies'], copies.core),
+  )
+
+  const peerId = 'P0S1-T091-peer-pollution'
+  const uiManifest = join(copies.ui, 'package.json')
+  await withChangedFile(
+    uiManifest,
+    (content) => {
+      const manifest = JSON.parse(content)
+      manifest.peerDependencies.vue = '^4.0.0'
+      return `${JSON.stringify(manifest, null, 2)}\n`
+    },
+    () =>
+      expectFailure({
+        id: peerId,
+        testId: 'P0S1-T091',
+        repository: 'wj-ui',
+        command: () => runNpm(['run', 'check:dependencies'], copies.ui),
+        pattern: /peerDependencies|package-lock|deep-equal|vue/iu,
+      }),
+  )
+  await markRestored(peerId, () =>
+    runNpm(['run', 'check:dependencies'], copies.ui),
+  )
+
+  const changesetId = 'P0S1-T081-changeset-missing'
+  const coreSource = join(copies.core, 'src', 'index.ts')
+  const coreChangeset = join(
+    copies.core,
+    '.changeset',
+    'public-onboarding-guard.md',
+  )
+  await withChangedFile(
+    coreSource,
+    (content) => `${content}\nexport const injectedPublicChange = true\n`,
+    () =>
+      withRemovedFile(coreChangeset, () =>
+        expectFailure({
+          id: changesetId,
+          testId: 'P0S1-T081',
+          repository: 'wj-core',
+          command: () => runNpm(['run', 'check:changeset'], copies.core),
+          pattern: /require a Changeset/iu,
+        }),
+      ),
+  )
+  await markRestored(changesetId, () =>
+    runNpm(['run', 'check:changeset'], copies.core),
+  )
+
+  const releaseId = 'P0S1-T083-release-protection'
+  await withChangedFile(
+    coreManifest,
+    (content) => content.replace('"private": true', '"private": false'),
+    () =>
+      expectFailure({
+        id: releaseId,
+        testId: 'P0S1-T083',
+        repository: 'wj-core',
+        command: () => runNpm(['run', 'release:publish'], copies.core),
+        pattern: /public packages must target|publishConfig|registry/iu,
+      }),
+  )
+  const privateRelease = await runNpm(['run', 'release:publish'], copies.core)
+  assert.notEqual(privateRelease.code, 0)
+  assert.equal(privateRelease.timedOut, false)
+  assert.match(diagnostic(privateRelease), /private|blocked before network/iu)
+  results.find((entry) => entry.id === releaseId).restored = true
+
+  const penetrationId = 'P0S1-T052-source-penetration'
+  await withChangedFile(
+    uiManifest,
+    (content) => {
+      const manifest = JSON.parse(content)
+      manifest.dependencies = { '@liyun-fe/wj-core': 'file:../wj-core' }
+      return `${JSON.stringify(manifest, null, 2)}\n`
+    },
+    () =>
+      expectFailure({
+        id: penetrationId,
+        testId: 'P0S1-T052',
+        repository: 'wj-ui',
+        command: () => runNpm(['run', 'check:foundation'], copies.ui),
+        pattern: /file|link|workspace/iu,
+      }),
+  )
+  await markRestored(penetrationId, () =>
+    runNpm(['run', 'check:foundation'], copies.ui),
+  )
+
+  const skipId = 'P0S1-T062-skip-bypass'
+  await withAddedFile(
+    join(copies.ui, 'tests', '__skipped_required.test.ts'),
+    "import { test } from 'vitest'\n\ntest.skip('required behavior', () => {})\n",
+    () =>
+      expectFailure({
+        id: skipId,
+        testId: 'P0S1-T062',
+        repository: 'wj-ui',
+        command: () => runNpm(['run', 'check:regressions'], copies.ui),
+        pattern: /must not focus or skip required tests|test\.skip/iu,
+      }),
+  )
+  await markRestored(skipId, () =>
+    runNpm(['run', 'check:regressions'], copies.ui),
+  )
+
+  const fakeRedId = 'P0S1-T102-fake-red'
+  await withAddedFile(
+    join(copies.editor, 'tests', '__fake_red.test.ts'),
+    "import { test } from 'vitest'\n\ntest('invalid syntax is not RED', () => {\n  const = true\n})\n",
+    async () => {
+      const result = await runNpm(['run', 'test'], copies.editor)
+      const output = diagnostic(result)
+      assert.notEqual(result.code, 0, `${fakeRedId} unexpectedly passed`)
+      assert.equal(result.timedOut, false)
+      assert.match(output, /syntax|parse|transform|Expected identifier/iu)
+      assert.doesNotMatch(output, /AssertionError|expected .* to/iu)
+      results.push({
+        id: fakeRedId,
+        testId: 'P0S1-T102',
+        repository: 'editor',
+        exitCode: result.code,
+        signal: result.signal,
+        diagnostic: output.slice(-2000),
+        restored: false,
+      })
+    },
+  )
+  await markRestored(fakeRedId, () => runNpm(['run', 'test'], copies.editor))
 
   assert.equal(
     results.every((result) => result.restored),
