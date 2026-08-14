@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 
 const npmCli = process.env.npm_execpath
 const stages = [
+  'check:foundation',
   'lint',
   'format:check',
   'typecheck',
