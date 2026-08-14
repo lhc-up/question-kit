@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+} from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -93,8 +100,9 @@ try {
     assert.AssertionError,
   )
 
+  await mkdir(join(root, 'reports'), { recursive: true })
   await writeFile(
-    join(root, '.artifacts', 'yalc-check.json'),
+    join(root, 'reports', 'yalc-check.json'),
     `${JSON.stringify(
       {
         package: packResult.name,
