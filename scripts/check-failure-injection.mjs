@@ -52,6 +52,29 @@ function diagnostic(result) {
   return `${result.stdout}\n${result.stderr}`.trim()
 }
 
+function validateTddEvidence({
+  redDiagnostic,
+  greenSource,
+  requiredAssertion,
+}) {
+  if (!/AssertionError|expected .* to/iu.test(redDiagnostic)) {
+    throw new Error('RED must be caused by the intended assertion')
+  }
+  if (/syntax|parse|transform|dependency|configuration/iu.test(redDiagnostic)) {
+    throw new Error(
+      'RED must not be caused by syntax, dependency, or configuration',
+    )
+  }
+  if (!greenSource.includes(requiredAssertion)) {
+    throw new Error('GREEN must retain the required assertion')
+  }
+  if (
+    /\b(?:describe|it|test)\.(?:only|skip|skipIf|todo)\s*\(/u.test(greenSource)
+  ) {
+    throw new Error('GREEN must not skip or focus the required test')
+  }
+}
+
 async function expectSuccess(id, command) {
   const result = await command()
   assert.equal(
@@ -443,6 +466,15 @@ try {
       assert.equal(result.timedOut, false)
       assert.match(output, /syntax|parse|transform|Expected identifier/iu)
       assert.doesNotMatch(output, /AssertionError|expected .* to/iu)
+      assert.throws(
+        () =>
+          validateTddEvidence({
+            redDiagnostic: output,
+            greenSource: 'expect(actual).toBe(false)',
+            requiredAssertion: 'expect(actual).toBe(false)',
+          }),
+        /RED must be caused by the intended assertion/iu,
+      )
       results.push({
         id: fakeRedId,
         testId: 'P0S1-T102',
@@ -455,6 +487,30 @@ try {
     },
   )
   await markRestored(fakeRedId, () => runNpm(['run', 'test'], copies.editor))
+  const assertionRed = 'AssertionError: expected true to be false'
+  assert.throws(
+    () =>
+      validateTddEvidence({
+        redDiagnostic: assertionRed,
+        greenSource: "test('behavior', () => {})",
+        requiredAssertion: 'expect(actual).toBe(false)',
+      }),
+    /retain the required assertion/iu,
+  )
+  assert.throws(
+    () =>
+      validateTddEvidence({
+        redDiagnostic: assertionRed,
+        greenSource: 'expect(actual).toBe(true)',
+        requiredAssertion: 'expect(actual).toBe(false)',
+      }),
+    /retain the required assertion/iu,
+  )
+  validateTddEvidence({
+    redDiagnostic: assertionRed,
+    greenSource: 'expect(actual).toBe(false)',
+    requiredAssertion: 'expect(actual).toBe(false)',
+  })
 
   assert.equal(
     results.every((result) => result.restored),
