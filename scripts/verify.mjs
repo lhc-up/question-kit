@@ -11,6 +11,7 @@ const stages = [
   'check:build',
   'package:smoke',
   'check:package',
+  'check:yalc',
 ]
 
 if (!npmCli) {

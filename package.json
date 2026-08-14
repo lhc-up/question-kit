@@ -34,6 +34,8 @@
     "build": "node ./scripts/build.mjs",
     "check:build": "node ./scripts/check-build.mjs",
     "pack": "node ./scripts/pack.mjs",
+    "yalc:publish": "node ./scripts/yalc-publish.mjs",
+    "check:yalc": "node ./scripts/check-yalc.mjs",
     "check:package": "publint .staging/package",
     "package:smoke": "node ./scripts/package-smoke.mjs",
     "verify": "node ./scripts/verify.mjs"
@@ -52,6 +54,7 @@
     "typescript": "5.9.3",
     "typescript-5-0": "npm:typescript@5.0.4",
     "typescript-eslint": "8.67.0",
-    "vitest": "4.1.10"
+    "vitest": "4.1.10",
+    "yalc": "1.0.0-pre.53"
   }
 }
