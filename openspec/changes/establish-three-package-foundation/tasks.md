@@ -48,7 +48,7 @@
 
 ## 7. 版本、Changesets 与发布保护
 
-- [ ] 7.1 `[P0S1-TASK031]` 在三仓独立配置 Changesets、版本/changelog 和无变更行为，在临时副本验证缺失 Changeset 阻断与文档/测试豁免。（T055、T080-T082）
+- [x] 7.1 `[P0S1-TASK031]` 在三仓独立配置 Changesets、版本/changelog 和无变更行为，在临时副本验证缺失 Changeset 阻断与文档/测试豁免。（T055、T080-T082）
 - [ ] 7.2 `[P0S1-TASK032]` 实现 alpha/rc/latest 状态机、dist-tag、tag 计划和发布预检，阻断 beta 及不符合阶段的版本。（T053-T056）
 - [ ] 7.3 `[P0S1-TASK033]` 实现 private/onboarding、公共 npm、CI 身份、secret 和权限保护，确保网络副作用前失败且外部不可用项保持 blocked。（T056-T057、T078、T083-T084、T105）
 - [ ] 7.4 `[P0S1-TASK034]` 实现 Core/Editor 先形成可安装版本、UI 后升级并联合验证的跨包流程，阻断源码复制和未交付契约。（T058-T060）
