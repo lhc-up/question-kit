@@ -23,6 +23,7 @@ const stages = Object.freeze([
   'check:quality',
   'check:dependencies',
   'check:api',
+  'check:api:compatibility',
   'check:yalc',
   'package:smoke',
   'check:cross-package',
