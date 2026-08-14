@@ -1,7 +1,16 @@
 import { spawn } from 'node:child_process'
 
 const npmCli = process.env.npm_execpath
-const stages = ['lint', 'format:check', 'typecheck', 'test', 'build']
+const stages = [
+  'lint',
+  'format:check',
+  'typecheck',
+  'test',
+  'build',
+  'check:build',
+  'package:smoke',
+  'check:package',
+]
 
 if (!npmCli) {
   throw new Error(

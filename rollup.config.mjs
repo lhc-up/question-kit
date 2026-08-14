@@ -1,4 +1,5 @@
 import typescript from '@rollup/plugin-typescript'
+import { packageContract } from './config/package-contract.mjs'
 
 const external = (id) =>
   id === 'vue' ||
@@ -8,8 +9,8 @@ const external = (id) =>
 
 export default {
   input: {
-    index: 'src/index.ts',
-    shell: 'src/shell.ts',
+    index: packageContract.entries['.'].source,
+    shell: packageContract.entries['./shell'].source,
   },
   external,
   output: {

@@ -64,3 +64,5 @@ if (cssResult.map) {
     cssResult.map.toString(),
   )
 }
+
+await import('./check-build.mjs')
