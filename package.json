@@ -31,6 +31,8 @@
     "test": "node ./scripts/run-tests.mjs",
     "test:watch": "vitest",
     "check:foundation": "node ./scripts/check-foundation.mjs",
+    "check:ci": "node ./scripts/check-ci.mjs",
+    "ci:local": "node ./scripts/ci.mjs",
     "build": "node ./scripts/build.mjs",
     "check:build": "node ./scripts/check-build.mjs",
     "pack": "node ./scripts/pack.mjs",
