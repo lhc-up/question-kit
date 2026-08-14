@@ -1,0 +1,64 @@
+{
+  "format": "wj-public-api-baseline/v1",
+  "package": "@liyun-fe/wj-ui",
+  "releaseStatus": "private-unreleased-candidate",
+  "previousRelease": null,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./shell": { "types": "./dist/shell.d.ts", "import": "./dist/shell.js" },
+    "./style.css": "./dist/style.css"
+  },
+  "runtimeExports": [
+    { "publicPath": ".", "file": "dist/index.js", "names": ["QuestionShell"] },
+    {
+      "publicPath": "./shell",
+      "file": "dist/shell.js",
+      "names": ["QuestionShell"]
+    }
+  ],
+  "declarations": [
+    {
+      "publicPath": ".",
+      "file": "dist/index.d.ts",
+      "sha256": "45f54398bc6235dbfd3f26c36a0da9d5502743acac6f8230b643e95eea3c35ed",
+      "symbols": [
+        {
+          "name": "CompatibleComponent",
+          "kind": "Interface",
+          "type": "CompatibleComponent"
+        },
+        {
+          "name": "QuestionShell",
+          "kind": "BlockScopedVariable",
+          "type": "CompatibleComponent"
+        }
+      ]
+    },
+    {
+      "publicPath": "./shell",
+      "file": "dist/shell.d.ts",
+      "sha256": "46db2f16b277cda214c6109d04f15e440cf7517e470277ce0cf387f6c3cc1c47",
+      "symbols": [
+        {
+          "name": "CompatibleComponent",
+          "kind": "Interface",
+          "type": "CompatibleComponent"
+        },
+        {
+          "name": "QuestionShell",
+          "kind": "BlockScopedVariable",
+          "type": "CompatibleComponent"
+        }
+      ]
+    }
+  ],
+  "cssEntries": [
+    {
+      "publicPath": "./style.css",
+      "file": "dist/style.css",
+      "sha256": "e50f7f544900bbcf24e409457e4afd7ce9dd876dffb24c7ea349397e627ff6a5"
+    }
+  ],
+  "peerDependencies": { "vue": "~2.6.14 || ~2.7.16 || ^3.5.41" },
+  "sideEffects": ["./dist/style.css", "./style.css"]
+}

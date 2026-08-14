@@ -13,6 +13,7 @@ const stages = [
   'check:package',
   'check:quality',
   'check:dependencies',
+  'check:api',
   'check:yalc',
 ]
 
