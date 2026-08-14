@@ -38,12 +38,14 @@
     "check:yalc": "node ./scripts/check-yalc.mjs",
     "check:package": "publint .staging/package",
     "package:smoke": "node ./scripts/package-smoke.mjs",
+    "check:quality": "node ./scripts/check-quality.mjs",
     "verify": "node ./scripts/verify.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@rollup/plugin-typescript": "12.3.0",
     "@types/node": "24.13.3",
+    "es-module-lexer": "2.3.1",
     "eslint": "10.8.1",
     "eslint-config-prettier": "10.1.8",
     "globals": "17.11.0",

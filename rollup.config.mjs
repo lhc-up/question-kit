@@ -15,6 +15,7 @@ export default {
       declarationMap: false,
       noEmit: false,
       sourceMap: true,
+      inlineSources: true,
     }),
   ],
 }
