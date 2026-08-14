@@ -99,6 +99,12 @@ export const dependencyPolicy = {
     purpose: 'Lint the unique UI CSS source.',
     alternatives: 'ESLint does not parse CSS with equivalent rule coverage.',
   },
+  tar: {
+    purpose:
+      'Extract the actual npm tarball for API and documentation verification.',
+    alternatives:
+      'Shell tar commands were rejected to keep cross-platform Node orchestration.',
+  },
   tslib: {
     purpose: 'Support TypeScript helper emission when required by compilation.',
     alternatives: 'Inlining helpers can duplicate code across outputs.',
