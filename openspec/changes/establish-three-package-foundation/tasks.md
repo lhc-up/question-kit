@@ -32,10 +32,10 @@
 
 ## 5. 三版本真实消费者
 
-- [ ] 5.1 `[P0S1-TASK021]` 建立 Vue 2.6.14 + webpack 4 独立 fixture，安装本次三包 tarball并完成 Playwright 最小渲染。（T039、T042-T045）
-- [ ] 5.2 `[P0S1-TASK022]` 建立 Vue 2.7.16 + webpack 4 独立 fixture，安装本次三包 tarball并完成 Playwright 最小渲染。（T040、T042-T045）
-- [ ] 5.3 `[P0S1-TASK023]` 建立 Vue 3.5.41 + webpack 5 独立 fixture和 Vue 3 主组件测试，安装本次三包 tarball并完成 Playwright 最小渲染。（T041-T045、T065）
-- [ ] 5.4 `[P0S1-TASK024]` 实现三套 fixture 的临时 manifest/tarball lockfile/`npm ci` 编排，证明源 fixture 无写回、依赖图不共享且隔离副本结果一致。（T043-T045、T099）
+- [x] 5.1 `[P0S1-TASK021]` 建立 Vue 2.6.14 + webpack 4 独立 fixture，安装本次三包 tarball并完成 Playwright 最小渲染。（T039、T042-T045）
+- [x] 5.2 `[P0S1-TASK022]` 建立 Vue 2.7.16 + webpack 4 独立 fixture，安装本次三包 tarball并完成 Playwright 最小渲染。（T040、T042-T045）
+- [x] 5.3 `[P0S1-TASK023]` 建立 Vue 3.5.41 + webpack 5 独立 fixture和 Vue 3 主组件测试，安装本次三包 tarball并完成 Playwright 最小渲染。（T041-T045、T065）
+- [x] 5.4 `[P0S1-TASK024]` 实现三套 fixture 的临时 manifest/tarball lockfile/`npm ci` 编排，证明源 fixture 无写回、依赖图不共享且隔离副本结果一致。（T043-T045、T099）
 
 ## 6. 统一门禁、故障注入与持续回归
 
