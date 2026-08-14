@@ -40,6 +40,8 @@
     "package:smoke": "node ./scripts/package-smoke.mjs",
     "check:quality": "node ./scripts/check-quality.mjs",
     "check:dependencies": "node ./scripts/check-dependencies.mjs",
+    "api:baseline:update": "node ./scripts/check-api.mjs --update",
+    "check:api": "node ./scripts/check-api.mjs",
     "verify": "node ./scripts/verify.mjs"
   },
   "devDependencies": {
@@ -53,6 +55,7 @@
     "prettier": "3.9.6",
     "publint": "0.3.23",
     "rollup": "4.62.4",
+    "tar": "7.5.22",
     "tslib": "2.8.1",
     "typescript": "5.9.3",
     "typescript-5-0": "npm:typescript@5.0.4",

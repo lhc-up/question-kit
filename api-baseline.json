@@ -1,0 +1,23 @@
+{
+  "format": "wj-public-api-baseline/v1",
+  "package": "@liyun-fe/wj-core",
+  "releaseStatus": "private-unreleased-candidate",
+  "previousRelease": null,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "runtimeExports": [
+    { "publicPath": ".", "file": "dist/index.js", "names": [] }
+  ],
+  "declarations": [
+    {
+      "publicPath": ".",
+      "file": "dist/index.d.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "symbols": []
+    }
+  ],
+  "cssEntries": [],
+  "peerDependencies": {},
+  "sideEffects": false
+}
