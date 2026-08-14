@@ -1,0 +1,145 @@
+export const dependencyPolicy = {
+  '@eslint/js': {
+    purpose: 'ESLint JavaScript rule baseline.',
+    alternatives:
+      'Biome; not selected because the current Vue and TypeScript lint stack uses ESLint plugins.',
+  },
+  '@liyun-fe/editor': {
+    purpose: 'First-party editor contract consumed by the UI package.',
+    alternatives:
+      'No source-copy fallback; consume the formal package contract.',
+    expectedLicense: 'UNLICENSED',
+  },
+  '@liyun-fe/wj-core': {
+    purpose:
+      'First-party questionnaire runtime contract consumed by the UI package.',
+    alternatives:
+      'No source-copy fallback; consume the formal package contract.',
+    expectedLicense: 'UNLICENSED',
+  },
+  '@rollup/plugin-typescript': {
+    purpose: 'Compile TypeScript modules in the Rollup build.',
+    alternatives:
+      'A separate tsc transform; not selected to keep one Rollup module graph.',
+  },
+  '@types/node': {
+    purpose: 'Type the Node-based build and verification scripts.',
+    alternatives: 'Handwritten Node declarations are not maintainable.',
+  },
+  '@vitejs/plugin-vue': {
+    purpose: 'Compile Vue SFCs in the Vue 3 component test environment.',
+    alternatives:
+      'Direct compiler-sfc wiring; not selected because Vitest already uses Vite.',
+  },
+  '@vue/compiler-sfc': {
+    purpose: 'Compile Vue 3 SFCs for component tests.',
+    alternatives: 'No compatible SFC test compilation without a Vue compiler.',
+  },
+  '@vue/test-utils': {
+    purpose: 'Mount Vue 3 components in focused unit tests.',
+    alternatives:
+      'Browser-only tests are slower and provide less focused diagnostics.',
+  },
+  'es-module-lexer': {
+    purpose: 'Parse ESM imports for the published module graph.',
+    alternatives:
+      'Regular-expression parsing was rejected because it is not a structured module parser.',
+  },
+  eslint: {
+    purpose: 'Run static JavaScript and TypeScript checks.',
+    alternatives:
+      'Biome; not selected because the current Vue plugin coverage is required.',
+  },
+  'eslint-config-prettier': {
+    purpose: 'Disable ESLint formatting rules that conflict with Prettier.',
+    alternatives:
+      'Manual rule duplication would drift across independent repositories.',
+  },
+  'eslint-plugin-vue': {
+    purpose: 'Lint the cross-version Vue SFC source.',
+    alternatives:
+      'Manual template checks do not provide equivalent Vue AST coverage.',
+  },
+  globals: {
+    purpose: 'Declare standard Node and browser globals in flat ESLint config.',
+    alternatives: 'Maintaining global name lists locally would be error-prone.',
+  },
+  jsdom: {
+    purpose: 'Provide a DOM for Vue 3 component unit tests.',
+    alternatives:
+      'A real browser is reserved for consumer fixtures and is slower for unit tests.',
+  },
+  playwright: {
+    purpose: 'Verify real rendering in the three isolated consumer fixtures.',
+    alternatives:
+      'DOM emulation cannot validate webpack output in a real browser.',
+  },
+  postcss: {
+    purpose: 'Emit the single CSS artifact and its source map.',
+    alternatives:
+      'Manual source-map generation would duplicate established parsing behavior.',
+  },
+  prettier: {
+    purpose: 'Enforce deterministic source formatting.',
+    alternatives:
+      'dprint; not selected to preserve the established JavaScript toolchain.',
+  },
+  publint: {
+    purpose: 'Validate the staged npm package contract.',
+    alternatives:
+      'Local assertions remain complementary but do not replace publint coverage.',
+  },
+  rollup: {
+    purpose:
+      'Build ESM/ES2015 package artifacts and expose bundle module metadata.',
+    alternatives:
+      'tsup or Vite library mode would add wrappers not required by the frozen contract.',
+  },
+  stylelint: {
+    purpose: 'Lint the unique UI CSS source.',
+    alternatives: 'ESLint does not parse CSS with equivalent rule coverage.',
+  },
+  tslib: {
+    purpose: 'Support TypeScript helper emission when required by compilation.',
+    alternatives: 'Inlining helpers can duplicate code across outputs.',
+  },
+  typescript: {
+    purpose:
+      'Develop, typecheck, emit declarations, and parse the current public API.',
+    alternatives:
+      'No equivalent compiler can validate the TypeScript declaration contract.',
+  },
+  'typescript-5-0': {
+    purpose:
+      'Verify the public declarations against the frozen TypeScript 5.0.4 lower bound.',
+    alternatives:
+      'Using only the development compiler would miss lower-bound regressions.',
+  },
+  'typescript-eslint': {
+    purpose: 'Parse and lint TypeScript with ESLint flat config.',
+    alternatives:
+      'Biome; not selected because the established ESLint stack is shared with Vue linting.',
+  },
+  vitest: {
+    purpose: 'Run deterministic non-watch package unit tests.',
+    alternatives:
+      'Jest; not selected because Vitest integrates with the ESM/Vite toolchain.',
+  },
+  vue: {
+    purpose:
+      'Provide the host peer contract and Vue 3 unit-test runtime for the UI package.',
+    alternatives:
+      'The package exists specifically to support the frozen Vue compatibility matrix.',
+  },
+  'vue-eslint-parser': {
+    purpose: 'Parse Vue SFC templates for ESLint.',
+    alternatives:
+      'No generic JavaScript parser provides equivalent SFC template parsing.',
+  },
+  yalc: {
+    purpose:
+      'Distribute staged packages for local-only cross-repository development.',
+    alternatives:
+      'Tarballs remain the formal acceptance path; npm link was rejected due to symlink behavior.',
+  },
+}

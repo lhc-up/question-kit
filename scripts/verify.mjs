@@ -12,6 +12,7 @@ const stages = [
   'package:smoke',
   'check:package',
   'check:quality',
+  'check:dependencies',
   'check:yalc',
 ]
 

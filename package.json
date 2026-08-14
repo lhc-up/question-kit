@@ -39,6 +39,7 @@
     "check:package": "publint .staging/package",
     "package:smoke": "node ./scripts/package-smoke.mjs",
     "check:quality": "node ./scripts/check-quality.mjs",
+    "check:dependencies": "node ./scripts/check-dependencies.mjs",
     "verify": "node ./scripts/verify.mjs"
   },
   "devDependencies": {
