@@ -9,7 +9,7 @@
 - [x] 2.2 `[P0S1-TASK004]` 建立 `wj-core` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
 - [x] 2.3 `[P0S1-TASK005]` 建立 `editor` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
 - [x] 2.4 `[P0S1-TASK006]` 建立 `wj-ui` 目录、真实 README/CHANGELOG、精确 Node/npm、独立 lockfile、统一脚本和基础工具配置，并完成干净 `npm ci`。（T003-T007）
-- [ ] 2.5 `[P0S1-TASK007]` 为三仓提交 EditorConfig、gitattributes、ignore 和跨平台 Node 编排基线，验证路径、换行和独立工具升级边界。（T086-T090、T094）
+- [x] 2.5 `[P0S1-TASK007]` 为三仓提交 EditorConfig、gitattributes、ignore 和跨平台 Node 编排基线，验证路径、换行和独立工具升级边界。（T086-T090、T094）
 
 ## 3. 构建、公开入口与依赖契约
 
