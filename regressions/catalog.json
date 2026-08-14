@@ -339,6 +339,38 @@
       "lastExecuted": "2026-08-14",
       "blocker": "All three packages remain private and UNLICENSED; no public npm artifact exists.",
       "unblockCondition": "Complete legal/npm onboarding, publish from protected CI, then run each repository's exact-version verification command before tag/release."
+    },
+    {
+      "id": "P0S1-T076-api-compatibility",
+      "source": "frozen-test-design:P0S1-T076",
+      "requirements": ["P0S1-R015"],
+      "affectedRepository": "wj-core/editor/wj-ui public API baselines",
+      "command": "npm run check:api:compatibility",
+      "fixture": "structured previous/current API baselines with export, declaration, CSS, and peer mutations",
+      "minimalReproduction": "Remove a runtime export/subpath/CSS entry, narrow a declaration type or peer range, and compare the baseline against a patch Changeset.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "synthetic-baseline-diff",
+      "fixedCommit": "b9740c8",
+      "gate": "check:api:compatibility",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T081-api-changeset-level",
+      "source": "frozen-test-design:P0S1-T081",
+      "requirements": ["P0S1-R015", "P0S1-R016"],
+      "affectedRepository": "wj-core/editor/wj-ui release metadata",
+      "command": "npm run check:api:compatibility",
+      "fixture": "0.x breaking API diff paired with an insufficient patch Changeset",
+      "minimalReproduction": "Classify a breaking API diff at version 0.4.0 and validate it against a patch Changeset.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "synthetic-baseline-diff",
+      "fixedCommit": "b9740c8",
+      "gate": "check:api:compatibility",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
     }
   ]
 }
