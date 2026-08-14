@@ -300,6 +300,14 @@ try {
     results.every((result) => result.restored),
     true,
   )
+  const regressionCatalog = JSON.parse(
+    await readFile(join(root, 'regressions', 'catalog.json'), 'utf8'),
+  )
+  const expectedScenarioIds = regressionCatalog.cases
+    .filter((entry) => entry.gate === 'check:failure-injection')
+    .map((entry) => entry.id)
+    .sort()
+  assert.deepEqual(results.map((entry) => entry.id).sort(), expectedScenarioIds)
   for (const [name, directory] of Object.entries(sources)) {
     const status = await run(
       'git',

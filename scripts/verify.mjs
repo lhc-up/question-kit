@@ -8,6 +8,7 @@ const stages = Object.freeze([
   'format:check',
   'typecheck',
   'test',
+  'check:regressions',
   'build',
   'check:build',
   'pack',
