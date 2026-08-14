@@ -36,11 +36,14 @@
     "vue": "~2.6.14 || ~2.7.16 || ^3.5.41"
   },
   "scripts": {
-    "lint": "eslint . && stylelint \"src/**/*.css\"",
+    "lint": "node ./scripts/lint.mjs",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "check:foundation": "node ./scripts/check-foundation.mjs",
     "build": "node ./scripts/build.mjs",
     "check:build": "node ./scripts/check-build.mjs",
     "pack": "node ./scripts/pack.mjs",

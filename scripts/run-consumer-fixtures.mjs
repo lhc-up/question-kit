@@ -42,8 +42,14 @@ const fixtures = [
 ]
 
 const packages = [
-  { name: '@liyun-fe/wj-core', root: join(workspace, 'wj-core') },
-  { name: '@liyun-fe/editor', root: join(workspace, 'editor') },
+  {
+    name: '@liyun-fe/wj-core',
+    root: resolve(process.env.WJ_CORE_ROOT ?? join(workspace, 'wj-core')),
+  },
+  {
+    name: '@liyun-fe/editor',
+    root: resolve(process.env.WJ_EDITOR_ROOT ?? join(workspace, 'editor')),
+  },
   { name: '@liyun-fe/wj-ui', root },
 ]
 
