@@ -29,5 +29,23 @@ export default tseslint.config(
       globals: globals.browser,
     },
   },
+  {
+    files: ['fixtures/consumers/**/src/**/*.js'],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ['fixtures/consumers/**/webpack.config.cjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.commonjs,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
   prettier,
 )

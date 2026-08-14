@@ -24,7 +24,8 @@
     "CHANGELOG.md"
   ],
   "sideEffects": [
-    "./dist/style.css"
+    "./dist/style.css",
+    "./style.css"
   ],
   "license": "UNLICENSED",
   "engines": {
@@ -45,6 +46,7 @@
     "pack": "node ./scripts/pack.mjs",
     "check:package": "publint .staging/package",
     "package:smoke": "node ./scripts/package-smoke.mjs",
+    "fixtures:consumers": "node ./scripts/run-consumer-fixtures.mjs",
     "verify": "node ./scripts/verify.mjs"
   },
   "devDependencies": {
@@ -61,6 +63,7 @@
     "jsdom": "30.0.1",
     "postcss": "8.5.26",
     "prettier": "3.9.6",
+    "playwright": "1.62.1",
     "publint": "0.3.23",
     "rollup": "4.62.4",
     "stylelint": "17.14.1",

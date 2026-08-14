@@ -26,7 +26,7 @@ export const packageContract = {
     'README.md',
     'CHANGELOG.md',
   ],
-  sideEffects: ['./dist/style.css'],
+  sideEffects: ['./dist/style.css', './style.css'],
   dependencies: {
     '@liyun-fe/wj-core': '0.0.0',
     '@liyun-fe/editor': '0.0.0',
