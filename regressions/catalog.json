@@ -258,6 +258,54 @@
       "gate": "check:failure-injection",
       "status": "pass",
       "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T058-cross-package-upgrade",
+      "source": "frozen-test-design:P0S1-T058",
+      "requirements": ["P0S1-R011"],
+      "affectedRepository": "wj-core/editor -> wj-ui",
+      "command": "npm run check:cross-package",
+      "fixture": "temporary installable Core/Editor/UI tarballs with a synthetic public contract upgrade",
+      "minimalReproduction": "Deliver a provider alpha tarball, upgrade the UI formal dependency, and install all three tarballs in an isolated consumer.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "cross-package-simulation",
+      "fixedCommit": "3c7d3e1",
+      "gate": "check:cross-package",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T059-undelivered-contract",
+      "source": "frozen-test-design:P0S1-T059",
+      "requirements": ["P0S1-R011"],
+      "affectedRepository": "wj-ui",
+      "command": "npm run check:cross-package",
+      "fixture": "UI formal dependency requiring a provider contract without a delivery artifact",
+      "minimalReproduction": "Authorize a UI dependency upgrade before the matching provider version and contract receipt exist.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "cross-package-simulation",
+      "fixedCommit": "3c7d3e1",
+      "gate": "check:cross-package",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
+    },
+    {
+      "id": "P0S1-T060-source-boundary",
+      "source": "frozen-test-design:P0S1-T060",
+      "requirements": ["P0S1-R005", "P0S1-R011"],
+      "affectedRepository": "wj-ui",
+      "command": "npm run check:cross-package",
+      "fixture": "temporary UI source trees containing copied provider source or an unpublished deep import",
+      "minimalReproduction": "Copy an exact provider source file or import @liyun-fe/editor/src/internal.js and run the cross-package gate.",
+      "firstFailingVersion": "0.0.0",
+      "fixedVersion": "0.0.0",
+      "versionContext": "cross-package-simulation",
+      "fixedCommit": "3c7d3e1",
+      "gate": "check:cross-package",
+      "status": "pass",
+      "lastExecuted": "2026-08-14"
     }
   ]
 }
