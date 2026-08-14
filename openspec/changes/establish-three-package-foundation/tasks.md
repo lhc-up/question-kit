@@ -27,7 +27,7 @@
 - [x] 4.3 `[P0S1-TASK016]` 实现 UI tarball 的入口、声明、SFC 路径、样式和依赖图 smoke，SFC 运行交由消费者 webpack 验证。（T019-T021、T032-T038）
 - [x] 4.4 `[P0S1-TASK017]` 让 yalc 与 npm pack 复用同一构建、入口和文件白名单，并加入人为漂移失败检查。（T052、T098）
 - [x] 4.5 `[P0S1-TASK018]` 集成 ESLint、Stylelint、Prettier、publint、TypeScript 5.0.4/开发版本声明解析、模块图和 sourcemap 检查。（T064-T070、T095-T096）
-- [ ] 4.6 `[P0S1-TASK019]` 从安装图和 bundle 图生成依赖/许可证清单，记录依赖审计元数据并按真实条件处理漏洞库和许可证规则。（T071-T074）
+- [x] 4.6 `[P0S1-TASK019]` 从安装图和 bundle 图生成依赖/许可证清单，记录依赖审计元数据并按真实条件处理漏洞库和许可证规则。（T071-T074）
 - [ ] 4.7 `[P0S1-TASK020]` 从真实 tarball 生成 API 基线，验证三包 README、CHANGELOG、UNLICENSED/法律文件和未知元数据不被伪造。（T007、T075-T079）
 
 ## 5. 三版本真实消费者
