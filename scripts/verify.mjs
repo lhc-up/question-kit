@@ -3,6 +3,7 @@ import { ProcessFailure, runProcess } from './process-runner.mjs'
 const npmCli = process.env.npm_execpath
 const stages = Object.freeze([
   'check:foundation',
+  'check:ci',
   'check:process',
   'lint',
   'format:check',
