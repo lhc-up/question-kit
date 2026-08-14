@@ -51,7 +51,7 @@
 - [x] 7.1 `[P0S1-TASK031]` 在三仓独立配置 Changesets、版本/changelog 和无变更行为，在临时副本验证缺失 Changeset 阻断与文档/测试豁免。（T055、T080-T082）
 - [x] 7.2 `[P0S1-TASK032]` 实现 alpha/rc/latest 状态机、dist-tag、tag 计划和发布预检，阻断 beta 及不符合阶段的版本。（T053-T056）
 - [x] 7.3 `[P0S1-TASK033]` 实现 private/onboarding、公共 npm、CI 身份、secret 和权限保护，确保网络副作用前失败且外部不可用项保持 blocked。（T056-T057、T078、T083-T084、T105）
-- [ ] 7.4 `[P0S1-TASK034]` 实现 Core/Editor 先形成可安装版本、UI 后升级并联合验证的跨包流程，阻断源码复制和未交付契约。（T058-T060）
+- [x] 7.4 `[P0S1-TASK034]` 实现 Core/Editor 先形成可安装版本、UI 后升级并联合验证的跨包流程，阻断源码复制和未交付契约。（T058-T060）
 - [ ] 7.5 `[P0S1-TASK035]` 模拟跨仓局部发布失败与重跑语义，并为真实发布后精确重装、integrity/入口核对和 tag/release 后置建立条件式流程。（T085、T100）
 - [ ] 7.6 `[P0S1-TASK036]` 实现 API 基线差异与 Changeset 级别校验，覆盖导出/子路径删除、类型收窄、CSS 入口和 peer 下界变化。（T075-T076、T081）
 
