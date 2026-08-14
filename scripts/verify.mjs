@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 
 const npmCli = process.env.npm_execpath
-const stages = [
+const stages = Object.freeze([
   'check:foundation',
   'lint',
   'format:check',
@@ -9,13 +9,15 @@ const stages = [
   'test',
   'build',
   'check:build',
-  'package:smoke',
+  'pack',
   'check:package',
   'check:quality',
   'check:dependencies',
   'check:api',
   'check:yalc',
-]
+  'package:smoke',
+  'fixtures:consumers',
+])
 
 if (!npmCli) {
   throw new Error(
@@ -24,22 +26,21 @@ if (!npmCli) {
 }
 
 for (const stage of stages) {
-  await new Promise((resolve, reject) => {
+  const result = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [npmCli, 'run', stage], {
       stdio: 'inherit',
       shell: false,
     })
     child.once('error', reject)
     child.once('exit', (code, signal) => {
-      if (code === 0) {
-        resolve()
-        return
-      }
-      reject(
-        new Error(
-          `verify stage ${stage} failed with code ${code ?? 'null'} and signal ${signal ?? 'none'}`,
-        ),
-      )
+      resolve({ code, signal })
     })
   })
+  if (result.code !== 0) {
+    console.error(
+      `verify stage ${stage} failed with code ${result.code ?? 'null'} and signal ${result.signal ?? 'none'}`,
+    )
+    process.exitCode = result.code ?? 1
+    break
+  }
 }
