@@ -1,6 +1,6 @@
 # 03 Core 单选题详细设计
 
-> 状态：Step 2 设计进行中；问题 1-10 已确认并完成前两批落盘，尚未冻结。
+> 状态：Step 2 的 15 个设计问题已全部确认并落盘，等待完整性复检和冻结确认。
 
 本文档是 Step 2 Core（单选题）阶段的正式详细设计。正文按设计对象组织；已确认问题保留在末尾“决策追踪表”中，用于证明覆盖关系。尚未确认的内容不得视为既定契约。
 
@@ -26,6 +26,7 @@ Step 2 负责确定 Core 侧支持单选题垂直试点所需的最小公共模�
 - UI 组件的 props、events、交互和样式设计。
 - RichText 插件 API 或 DOM/HTML 解析行为。
 - 除单选题外其余题型的完整领域实现。
+- 正确答案、评分、判卷或成绩模型；本阶段只校验用户答案能否形成题型允许的合法答案。
 - 修改现有业务系统中数组形态的 `paperJson`。
 - 增加 `paper.rules` 或启动规则外置迁移。
 - 管理端、答题端真实业务代码接入。
@@ -40,6 +41,19 @@ Step 2 负责确定 Core 侧支持单选题垂直试点所需的最小公共模�
 interface PaperInput {
   pageList: PageInput[]
 }
+
+interface PageInput {
+  pageId?: string
+  questionList?: QuestionInput[]
+  [key: string]: unknown
+}
+
+interface QuestionInput {
+  id?: string
+  type?: QuestionTypeInput
+  questionList?: QuestionInput[]
+  [key: string]: unknown
+}
 ```
 
 当前只约定 `pageList`。Core 不认识业务字段名 `paperJson`，也不直接接收裸 Page 数组；业务调用方或宿主 Adapter 负责将现有 `paperJson: Page[]` 组织为 `{ pageList: paperJson }`。
@@ -53,7 +67,7 @@ Core 是通用引擎，不依赖未约定的业务字段约束自身行为。
 单选题输入字段以管理端 `develop` 分支出题组件和真实样本中的字段全集为初始依据：
 
 ```ts
-interface SingleChoiceQuestionInput {
+interface SingleChoiceQuestionInput extends QuestionInput {
   id?: string
   type: QuestionTypeInput
   index?: string
@@ -294,10 +308,14 @@ interface GetAnswersOptions {
   includeHidden?: boolean
 }
 
+interface SetAnswersResult {
+  diagnostics: readonly CoreDiagnostic[]
+}
+
 interface Paper {
   getAnswers(options?: GetAnswersOptions): AnswerMap
   getLegalAnswers(options?: GetAnswersOptions): AnswerMap
-  setAnswers(answerMap: AnswerMap): void
+  setAnswers(answerMap: AnswerMap): SetAnswersResult
 }
 ```
 
@@ -462,17 +480,200 @@ interface Question {
 - UI/宿主根据业务配置明确选择展示 `index` 或 `autoIndex`，不得通过 `autoIndex || index` 隐式混合两种模式。
 - 自动编号不写回规范数据、`raw` 或宿主输入。组合题、试题组等容器的编号规则在对应题型批次确认。
 
-## 10. 待确认问题
+## 10. 规则归一化与执行
 
-后续按以下顺序逐项确认：
+### 10.1 Adapter 与 RuleEngine 的边界
 
-11. `optionList[].rules`、`ruleList` 的兼容和执行边界。
-12. Core V0 乱序及其对答案和题号的影响。
-13. `getStatus`、`setStatus` 的最小续答状态和恢复顺序。
-14. Core 错误语义。
-15. Step 2 测试设计和追踪矩阵。
+历史规则仍从现有题型字段进入，包括 `optionList[].rules`、`ruleList` 及其等价字段。题型 Normalizer 负责识别这些历史物理结构并归一为 Core 内部的规范规则定义，但不创建运行时规则图，也不执行规则。
 
-## 11. 决策追踪表
+RuleEngine 接收规范题目和规范规则定义，在当前 Paper 实例内完成引用解析、规则索引、依赖图构建和执行。V0 不单独公开 `RuleCompiler`；编译是 RuleEngine 的内部阶段，避免调用方理解或维护两套生命周期。
+
+```text
+历史题型字段
+  -> 题型 Normalizer：兼容并生成规范规则定义
+  -> RuleEngine：解析引用并建立当前 Paper 的运行时规则图
+  -> 答案变化：计算受影响闭包并原子提交结果
+```
+
+- Adapter 不承担运行时图构建、级联顺序、答案清理或状态提交。
+- Question 不解析跨题规则，也不通过全局事件询问自己是否可见。
+- RuleEngine 只绑定当前 Paper；不同 Paper 的规则索引、订阅和执行状态完全隔离。
+- 规则引用未知题目或选项时跳过对应边并产生归一化诊断，不使整卷无法作答。
+- 循环或无法收敛的规则不得导致无限执行；RuleEngine 保持最近一次完整稳定状态并产生诊断。
+
+### 10.2 V0 规则语义
+
+单选题阶段保留旧业务中能够由现有 Schema 表达的规则语义，但不保留旧事件总线的执行机制：
+
+- 选项选中后显示目标题目。
+- 选项选中后隐藏目标题目。
+- 跳转或目标区间规则优先于普通显隐规则。
+- 选项关联规则可以禁用目标选项；已选选项变为禁用时，题型答案按当前规范重新校验和清理。
+
+同一目标同时收到多条规则时，执行优先级固定为：目标或跳转规则、已触发的显示规则、已触发的隐藏规则、题目初始可见状态。一次答案命令引发的规则级联完成后，Paper 才统一提交可见性、禁用状态、`HiddenAnswerPolicy` 副作用、进度和自动题号，对外不暴露中间状态。
+
+规则兼容必须通过特征测试证明语义，而不是对旧组件事件调用顺序逐行复刻。未来规则外置或新增 Paper 级持久化结构属于独立版本化变更。
+
+## 11. 运行时结构操作与乱序
+
+### 11.1 API 边界
+
+乱序是调用方主动调用的 Paper 能力，不通过 `PaperRuntimeOptions` 在初始化时隐式执行。V0 提供以下明确操作：
+
+```ts
+type RandomSource = () => number
+
+interface ShuffleOptions {
+  /** 每次返回 [0, 1)；省略时使用 Core 默认随机源 */
+  random?: RandomSource
+}
+
+interface ShuffleOptionsOptions extends ShuffleOptions {
+  excludeQuestionIds?: readonly QuestionId[]
+}
+
+interface Paper {
+  shufflePages(options?: ShuffleOptions): void
+  shuffleQuestions(options?: ShuffleOptions): void
+  shuffleOptions(options?: ShuffleOptionsOptions): void
+  moveExamplesToFront(): void
+  removeQuestionsByType(questionTypes: readonly QuestionType[]): void
+  removeParagraphs(): void
+}
+```
+
+`removeParagraphs()` 是 `removeQuestionsByType()` 的语法糖。Core 不因题目乱序自动删除段落说明，也不根据题型擅自把说明、例题或其他节点作为不可越过的业务锚点。
+
+选项乱序使用排除集合：默认处理所有当前支持选项乱序的题目，仅将少量例外题目 ID 放入 `excludeQuestionIds`。例如业务希望例题移动到页首且例题选项保持不变时，可以先取得例题 ID，调用 `moveExamplesToFront()`，再将这些 ID 传给 `shuffleOptions()`。
+
+V0 不提供逐节点 `true/false` 谓词来决定位置，也不实现任意分块排序。未来确有需求时，新增按 page、question、option 层级由调用方接管排序结果的专门 API，不把该能力伪装成乱序过滤器。
+
+### 11.2 确定性和状态保持
+
+- `shufflePages()` 只重排 Paper 的页面；`shuffleQuestions()` 分别重排每页直接题目；`shuffleOptions()` 分别重排适用题目的直接选项。
+- 乱序算法接受 Core 规定的随机源参数；测试和需要可复现结果的宿主可以传入确定性随机源。随机源返回非有限数或 `[0, 1)` 之外的值属于调用误用，命令抛异常且保持原子性。
+- 结构操作只改变运行时顺序或显式删除节点，不改变节点 `id`，答案始终随节点身份保留。
+- 所有结构操作在副本上完成并原子提交，不修改宿主输入、规范数据 `raw` 或调用方参数。
+- 操作完成后统一重建必要索引、规则引用、进度和 `autoIndex`。
+- 例题前置保持例题之间及普通题之间的相对顺序。
+- 页面、题目或选项数量为 0 或 1 时操作幂等。
+
+## 12. Paper 快照与内部时钟
+
+### 12.1 快照模型
+
+续答能力命名为 Snapshot，不再使用宽泛的 Status。快照保存当前 Paper 运行时树的一个完整、引用隔离的数据对象；页面、题目、子题和选项顺序按树形层级表达，不拆成页面顺序、题目顺序、选项顺序等多个平行 Map。
+
+快照当前只约定运行时恢复需要的数据和 `timestamp`，不增加 `version` 或卷子唯一指纹。快照不会长期跨版本保存；后续确有迁移需求时再增加版本协议。
+
+```ts
+interface PaperSnapshot {
+  timestamp: number
+  pageList: readonly PageSnapshot[]
+}
+
+interface PageSnapshot {
+  pageId: PageId
+  questionList: readonly QuestionSnapshot[]
+}
+
+interface QuestionSnapshot {
+  id: QuestionId
+  answer?: QuestionAnswer
+  optionIdList?: readonly OptionId[]
+  questionList?: readonly QuestionSnapshot[]
+}
+```
+
+V0 的树节点只保存恢复所需的身份、有序子节点、当前答案和适用题型的选项顺序。后续题型需要新增自身可恢复状态时，在对应 `QuestionSnapshot` 联合成员中增加类型化字段，不增加无约束状态容器。`visible`、`complete`、进度、`autoIndex`、规则执行结果、diagnostics 和 `raw` 都是派生值或输入事实，不写入快照。
+
+快照必须满足：
+
+- 结构、答案和其他可恢复运行时状态位于同一棵树中。
+- 快照不保存业务操作意图，例如“应删除段落说明”；业务必须在创建或恢复前主动调用相应结构 API。
+- 快照读取结果与 Paper 内部状态引用隔离，修改快照不得影响 Paper。
+- 创建快照、恢复快照和答案设置都不得修改调用方对象。
+
+### 12.2 恢复门槛和顺序
+
+结构恢复采用严格门槛：当前 Paper 与快照的全部 page ID 及各页全部 question ID 能够一一对应时，才恢复页面和题目结构顺序。不通过门槛时保持当前结构不变；不使用选项一致性来判断是否为同一道题。
+
+除结构外的状态采用按 ID 尽力恢复：
+
+- 题目答案能够匹配当前题目时恢复，不能匹配时忽略并记录诊断。
+- 选项顺序等题内状态按当前仍存在的选项 ID 尽力应用；新增、删除或未知选项不阻断其他状态恢复。
+- 一项状态不匹配只影响自身，不回滚已经成功匹配的其他非结构状态。
+
+恢复顺序固定为：校验结构门槛、可选恢复结构顺序、按 ID 恢复题型状态和答案、统一重算规则、可见性、进度及自动题号。恢复过程不对外暴露中间状态。
+
+```ts
+interface RestoreSnapshotResult {
+  structureRestored: boolean
+  diagnostics: readonly CoreDiagnostic[]
+}
+```
+
+### 12.3 Clock
+
+每个 Paper 只维护一个内部 Clock。宿主可以在创建 Paper 时传入服务器等可信来源的绝对时间基准，Paper 在此基准上持续维护当前绝对时间；未传入时使用运行环境的绝对时间。
+
+- 快照 `timestamp` 从该 Clock 读取，便于宿主比较本地和服务端快照的新旧。
+- Clock 是 Paper 内部实现，不作为 `paper.clock` 公开，也不再维护第二个“答题 Clock”。
+- 恢复旧快照不得让当前 Clock 或后续快照时间回退。
+- 临时计算两个操作的时间间隔可以在实现内部使用单调时间源，但不为此增加第二套领域时钟或公共 API。
+- 倒计时、最短作答时长、每页停留时长等业务计时策略不进入本阶段 Paper API。
+
+## 13. 校验、诊断与异常
+
+### 13.1 三类失败语义
+
+Core 明确区分三类结果：
+
+1. `QuestionValidationIssue`：用户答案不满足题型要求，是正常领域结果，不抛异常。
+2. `CoreDiagnostic`：输入兼容、未知引用、降级、答案或快照部分无法应用等可恢复问题。
+3. 异常：根输入违反调用契约、调用方明显误用 API，或 Core 内部不变量被破坏。
+
+ValidationIssue 与 Diagnostic 不互相转换。Paper 聚合校验时保留题型 issue；宿主记录诊断时不能把它当成用户应修改的答案错误。
+
+### 13.2 Diagnostic 契约
+
+```ts
+type DiagnosticPath = readonly (string | number)[]
+type DiagnosticPaths = readonly [DiagnosticPath, ...DiagnosticPath[]]
+
+interface CoreDiagnosticBase<Code extends string = string> {
+  code: Code
+  message: string
+  paths: DiagnosticPaths
+  pageId?: PageId
+  questionId?: QuestionId
+}
+```
+
+- `code` 是稳定判别字段，宿主不得根据 `message` 分类。
+- `paths` 至少包含一个路径；一项问题涉及多个输入位置时使用多个路径。
+- 具体 diagnostic 使用以 `code` 为判别字段的联合，并只在对应成员上增加有明确语义的类型化字段。
+- V0 不增加统一的 `severity`、`source`、时间、`raw` 或无约束 `details`。
+- 归一化诊断只通过 `paper.normalizationDiagnostics` 暴露。
+- `setAnswers()` 返回当前调用产生的只读 diagnostics。
+- `restoreSnapshot()` 返回 `structureRestored` 和当前调用产生的只读 diagnostics。
+- Paper 不维护累计诊断池，也不发送全局诊断事件。
+
+### 13.3 异常与原子性
+
+V0 不提前建立自定义 Error 继承体系或错误码。根输入不合法、调用参数违反公开契约或内部不变量失败时直接抛出常规异常，并保证操作原子性：创建失败不返回半成品 Paper，运行时命令失败保留命令前完整状态。
+
+题目局部脏数据、未知题型、未知规则引用、未知答案 key 和快照局部不匹配属于诊断，不得升级成使整个作答运行时崩溃的异常。
+
+## 14. 测试与追踪治理
+
+Step 2 的完整测试设计见 `03-Core单选题测试设计.md`，架构、设计、需求和测试的双向覆盖见 `03-Core单选题追踪矩阵.md`。
+
+测试按纯函数单元、Question 领域行为、Paper/RuleEngine 集成、公共契约与不变量、真实样本回放、发布包消费六层组织。测试数量不作为完成标准；全部适用需求、边界、异常、顺序和不变量必须有可执行断言，并对核心纯逻辑执行变异测试。
+
+初始版本发布后继续维护同一回归用例库。持续使用、宿主接入、真实数据回放或测试中发现的失败场景必须先归因；属于 Core 缺陷或新确认 Core 契约的，增加最小可复现用例、稳定测试编号、来源和修复版本，并进入后续所有版本的全量门禁。宿主业务、UI、网络或设备问题留在对应测试域，不得为扩大 Core 用例数量而错误下沉。
+
+## 15. 决策追踪表
 
 | # | 已确认问题 | 覆盖章节 |
 |---|---|---|
@@ -486,3 +687,8 @@ interface Question {
 | 8 | Paper 与 Question 同步答案 API | §7 |
 | 9 | Question 完成状态和结构化校验契约 | §8 |
 | 10 | 可见性、必答、进度、自定义序号和系统自动编号 | §9 |
+| 11 | 历史规则兼容、规范规则定义和 RuleEngine 执行边界 | §10 |
+| 12 | 主动结构操作、乱序、例题前置和显式删除 API | §11 |
+| 13 | 整树快照、按 ID 恢复门槛和单一内部 Clock | §12 |
+| 14 | ValidationIssue、CoreDiagnostic 和异常边界 | §13 |
+| 15 | Step 2 测试设计、追踪矩阵和持续回归机制 | §14；配套测试文档 |
