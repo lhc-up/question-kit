@@ -60,7 +60,7 @@ P0S2-TASKxxx OpenSpec Task，propose 时建立
 | P0S2-R004 | 未知字段透传 raw，所有入站处理不修改宿主输入 | A002 | D001、D003 | T006 | design | 已确认 |
 | P0S2-R005 | Paper 生命周期和全部运行时模块实例隔离 | A003 | D004 | T009 | design | 已确认 |
 | P0S2-R006 | 单选题普通选项和“其他”作答点具有统一、隔离的答案生命周期 | A004 | D005、D006 | T010、T011、T012、T013 | design + legacy/keep | 已确认 |
-| P0S2-R007 | complete、validate 和 legal answer 对同一状态一致 | A004、A008 | D005-D007 | T014、T015、T016、T017、T018、T019 | design + legacy/correct | 已确认 |
+| P0S2-R007 | complete、validate 和 legal answer 独立计算；legal answer 保留可独立成立的合法作答投影 | A004、A008 | D005-D007 | T014、T015、T016、T017、T018、T019 | design + legacy/keep | 已确认 |
 | P0S2-R008 | Paper 按可见范围聚合答案并原子执行全量替换 | A004、A005 | D006、D009 | T020、T021、T022、T023 | design | 已确认 |
 | P0S2-R009 | 两类历史规则字段归一为同一语义，Adapter 不创建运行时图 | A002、A005 | D003、D009 | T024 | design + legacy/keep | 已确认 |
 | P0S2-R010 | RuleEngine 按固定优先级原子执行级联、禁用和隐藏答案策略 | A003、A005、A008 | D008、D009、D012 | T025、T026、T027、T028、T029 | design + legacy/keep | 已确认 |
@@ -95,7 +95,7 @@ P0S2-TASKxxx OpenSpec Task，propose 时建立
 | `sources/questionnaire-answer-v3.0/src/views/examination/answerQuestion/questionFrame.vue` | 页级收集过滤说明、试题组和隐藏题 | 保留参与范围，废弃 DOM/ref 编排 | R008；T020-T023 |
 | `sources/questionnaire-answer-v3.0/src/views/examination/modules/navPanelUtil.js` | 必答、非必答、隐藏和组合题完成口径 | 保留语义，改为 Paper 派生 | R011；T030-T032 |
 | `sources/questionnaire-answer-v3.0/src/views/question/modules/richHtml/richHtmlShow.vue` | 作答点类型、为空、范围和小数约束 | 后续填空题复用证据；Step 2 只覆盖“其他”作答点接缝 | R006-R007；T012、T016-T018 |
-| `sources/questionnaire-answer-v3.0/src/views/examination/answerQuestion/completionQuestion.vue` | 非法空被过滤后仍返回部分答案 | 纠正为整题 legal answer 或 undefined | R007；T018 |
+| `sources/questionnaire-answer-v3.0/src/views/examination/answerQuestion/completionQuestion.vue` | 非法空被过滤后仍返回部分答案；失败跨空规则涉及的空整体过滤 | 提炼为通用合法答案投影语义 | R007；T018 |
 | `sources/questionnaire-answer-v3.0/src/libs/js/paperShuffleUtil.js` | 乱序、例题前置、删除说明和四层结构恢复 | 保留乱序/前置；纠正隐式删除和静默恢复 | R013-R014；T034-T046 |
 | `sources/questionnaire-answer-v3.0/src/libs/js/questionUtil.js` | 不同工具自行展开题树且深度不一致 | 登记公共遍历测试域，API 另行确认 | 测试设计 §11.2 |
 | `docs/data/测试卷全题型带code.json` 及答案样本 | 覆盖 17 个独立题型和多种答案形态 | 脱敏裁剪；Step 2 只激活单选相关 fixture | R002、R006-R010 |

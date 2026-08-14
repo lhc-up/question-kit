@@ -296,7 +296,9 @@ interface Question {
 ```
 
 - 所有答案 API 同步执行。
-- `getAnswer()` 返回当前过程态答案；`getLegalAnswer()` 仅在答案完全符合题型要求时返回答案，否则返回 `undefined`。
+- `getAnswer()` 返回当前过程态答案；`getLegalAnswer()` 返回其中当前可保留的合法答案投影，没有任何合法作答点时返回 `undefined`。
+- 单个作答点自身非法时只排除该点；依赖多个作答点的规则失败时排除该规则涉及的全部作答点，不影响未参与该规则的独立合法作答点。
+- 合法答案可以是不完整答案。例如选中“其他”选项但其内部必填空尚未完成时，合法投影可以保留已选择的有效选项并排除非法或未完成的内部作答点。
 - 返回结果与 Core 内部状态引用隔离。
 - `setAnswer(undefined)` 等价于 `clearAnswer()`。
 - `setAnswer()` 不保留调用方对象引用，也不修改调用方传入对象。
@@ -344,9 +346,19 @@ interface Question {
 - 未选择有效选项：未作答且未完成。
 - 选择普通有效选项：已作答且已完成。
 - 选择带内部必填作答点的“其他”选项，但内部作答点尚未完成：已作答但未完成。
-- `isComplete()`、`getLegalAnswer() !== undefined` 和 `validate().valid` 对同一状态给出一致结论。
+- `isComplete()` 判断题型要求的作答点是否答完；`validate()` 返回当前过程态的全部校验问题；`getLegalAnswer()` 提取当前可独立保留的合法作答。三者没有等价关系。
+- 部分作答合法但尚未答完时，`getLegalAnswer()` 可以返回部分答案，同时 `isComplete()` 为 `false`。
+- 全部作答点均已填写但存在格式或跨作答点规则错误时，完整性、校验结果和合法投影仍须分别计算，不能互相推断。
 
-Question 只判断“当前状态能否形成一份完整合法的本题答案”。Question 不根据自身 `required` 或 `visible` 决定是否必须参与交卷；参与范围由 Paper 统一确定。
+| 当前状态 | `isAnswered()` | `isComplete()` | `validate().valid` | `getLegalAnswer()` |
+|---|---:|---:|---:|---|
+| 未选择选项 | false | false | false | `undefined` |
+| 选择普通有效选项 | true | true | true | 完整答案 |
+| 选择“其他”，内部必填空未填写 | true | false | false | 保留有效选项、排除未完成作答点的部分答案 |
+| 选择“其他”，内部必填空已填写但格式非法 | true | true | false | 保留有效选项、排除非法作答点的部分答案 |
+| 选择“其他”，内部必填空合法 | true | true | true | 完整答案 |
+
+Question 分别判断当前过程态的作答情况、完整性和合法性。Question 不根据自身 `required` 或 `visible` 决定是否必须参与交卷；参与范围由 Paper 统一确定。
 
 ### 8.2 通用校验骨架
 

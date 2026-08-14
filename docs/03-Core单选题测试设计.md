@@ -115,11 +115,11 @@ test/fixtures/
 | P0S2-T011 | 未选、普通有效选项、未知选项和多选值分别得到正确过程态 | design |
 | P0S2-T012 | 选择“其他”选项后，内部空未答、非法、合法时的 answered/complete 状态正确 | design + legacy/keep |
 | P0S2-T013 | 未知 answer key、未知 option ID 和非法值不进入状态，并返回当前调用诊断 | design |
-| P0S2-T014 | 所有状态满足 `isComplete === validate.valid === (getLegalAnswer !== undefined)` | design |
+| P0S2-T014 | 未选、普通选项、“其他”空缺失/格式非法/合法分别覆盖 answered、complete、validate、legal answer 状态矩阵；格式非法但已填写时 complete=true、validate=false | design + legacy/keep |
 | P0S2-T015 | `validate()` 一次返回全部 issue，顺序和 paths 稳定，结果与内部引用隔离 | design |
 | P0S2-T016 | 必选、内部必填和内部格式错误使用对应联合成员及默认/自定义 message | design |
 | P0S2-T017 | 一条跨作答点规则可以返回多个 paths；Paper 只补 pageId，不改写题型路径 | design |
-| P0S2-T018 | 任一作答点非法时整题 legal answer 为 undefined，不过滤后返回残缺答案 | legacy/correct |
+| P0S2-T018 | legal answer 只排除自身非法作答点及失败跨点规则涉及的作答点，保留无关合法作答；无合法作答点时返回 undefined | design + legacy/keep |
 | P0S2-T019 | Question 不因自身 required/visible 改变题型合法性；参与范围由 Paper 决定 | design |
 
 ## 8. Paper 答案、规则与派生状态用例
@@ -182,7 +182,7 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 
 - normalize/create 不修改输入，raw 与规范字段分权正确。
 - 答案 set/get/clear、引用隔离和未知数据诊断。
-- answered/complete/validate/legal answer 一致性。
+- answered/complete/validate/legal answer 的独立状态矩阵及合法答案投影规则。
 - Paper 聚合、隐藏过滤、全量替换和快照恢复。
 - 多 Paper 实例隔离、稳定 paths 和确定性结果。
 
@@ -198,7 +198,7 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 
 - 对 ID 生成、乱序、进度、AnswerMap 和快照恢复使用固定 seed 的生成式测试。
 - 属性至少包含身份唯一、集合守恒、进度边界、引用隔离、相同输入确定、快照往返和命令原子。
-- 对规则优先级、必答范围、`getLegalAnswer` 完整性、结构恢复门槛和诊断分流执行变异测试。
+- 对规则优先级、必答范围、`getLegalAnswer` 投影边界、结构恢复门槛和诊断分流执行变异测试。
 - 对根输入错误、运行时命令中途失败、Clock 回退和规则循环执行故障注入，证明测试能阻断错误实现。
 - 变异存活项必须归因：补测试、证明等价或登记不适用，不以整体覆盖率数字掩盖核心分支缺口。
 
@@ -208,7 +208,7 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 |---|---|---|
 | 规则冲突优先级和隐藏后答案策略 | 保留语义，替换事件机制 | keep |
 | 必答、非必答、隐藏、例题的进度范围 | 保留可观察语义，统一由 Paper 派生 | keep |
-| 非法填空按空过滤后返回残缺 legal answer | 整题非法即返回 undefined | correct |
+| 非法填空按空过滤后返回部分 legal answer | 保留合法投影语义；跨空规则失败时过滤该规则涉及的全部空 | keep |
 | 查找失败返回 `Array.push()` 的数字结果 | Core 查找和设置使用明确结果，不保留该返回值 | correct |
 | 组合题 legal answer 构造后返回旧对象 | 后续组合题按统一合法答案契约实现 | correct |
 | 题目乱序时自动删除段落说明 | 删除必须由业务显式调用 | correct |
