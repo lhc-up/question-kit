@@ -60,10 +60,10 @@
 
 ## 8. Paper 派生状态与结构命令
 
-- [ ] 8.1 编写 P0S2-T020-T023、T030-T036、T039、T066 的答案聚合、必答、进度、双序号、统一 shuffle 和例题前置 RED
-- [ ] 8.2 实现 Paper/Page 有效参与范围、动态进度分母、零分母和跨页 autoIndex 派生
-- [ ] 8.3 实现 hasRules/removeAllRules、统一 `shuffle()`、excludeQuestionIds、moveExamplesToFront 和 removeEmptyPages 原子命令
-- [ ] 8.4 实现确定随机源验证、结构守恒、索引重建和结构变化后的规则/进度/autoIndex 一次重算
+- [x] 8.1 编写 P0S2-T020-T023、T030-T036、T039、T066 的答案聚合、必答、进度、双序号、统一 shuffle 和例题前置 RED
+- [x] 8.2 实现 Paper/Page 有效参与范围、动态进度分母、零分母和跨页 autoIndex 派生
+- [x] 8.3 实现 hasRules/removeAllRules、统一 `shuffle()`、excludeQuestionIds、moveExamplesToFront 和 removeEmptyPages 原子命令
+- [x] 8.4 实现确定随机源验证、结构守恒、索引重建和结构变化后的规则/进度/autoIndex 一次重算
 
 ## 9. Snapshot、Clock 与结果事件
 
