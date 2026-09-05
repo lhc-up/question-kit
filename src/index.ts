@@ -10,8 +10,20 @@ export { removeQuestionsByType, visitQuestions } from './traversal/questions.js'
 
 export type { CoreDiagnostic } from './diagnostics/types.js'
 export type { Paper } from './model/paper.js'
+export type {
+  AnswerMap,
+  GetAnswersOptions,
+  PaperValidationResult,
+} from './model/paper.js'
 export type { Page } from './model/page.js'
 export type { SingleChoiceQuestion as Question } from './questions/single-choice/model.js'
+export type {
+  AnswerCommandResult,
+  AnswerValue,
+  QuestionAnswer,
+  QuestionValidationIssue,
+  QuestionValidationResult,
+} from './questions/single-choice/model.js'
 export type {
   BlankId,
   ChoiceOptionInput,

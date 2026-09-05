@@ -15,6 +15,10 @@ type RuntimeQuestion = {
   readonly required: boolean
   readonly raw: Readonly<Record<string, unknown>>
   readonly optionList: readonly RuntimeOption[]
+  readonly stemModel?: {
+    readonly blanks: readonly { readonly id: string }[]
+    readonly relations: readonly unknown[]
+  }
 }
 type RuntimePage = {
   readonly pageId: string
@@ -282,5 +286,34 @@ describe('Paper schema ingestion RED', () => {
 
     expect(paper.pageList).toHaveLength(1)
     expect(paper.normalizationDiagnostics).toEqual([])
+  })
+
+  it('P0S2-T102 composes a parsed title StemModel in the question definition', async () => {
+    const createPaper = await getCreatePaper()
+    const paper = createPaper({
+      pageList: [
+        {
+          pageId: 'page-1',
+          questionList: [
+            singleChoice({
+              title: {
+                html: '<p>Title <span class="inputFrameBoxElement" inputid="title-blank">_</span></p>',
+              },
+            }),
+          ],
+        },
+      ],
+    })
+
+    expect(paper.pageList[0]?.questionList[0]?.stemModel).toEqual({
+      blanks: [
+        {
+          id: 'title-blank',
+          kind: 'text',
+          allowEmpty: false,
+        },
+      ],
+      relations: [],
+    })
   })
 })

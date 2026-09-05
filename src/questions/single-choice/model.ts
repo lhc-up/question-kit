@@ -1,6 +1,19 @@
 import type { CoreDiagnostic } from '../../diagnostics/types.js'
-import { freezeDeep, immutableClone } from '../../shared/immutable.js'
+import {
+  cloneDeep,
+  freezeDeep,
+  immutableClone,
+} from '../../shared/immutable.js'
 import { parseStemModel } from '../../stem/html/parse-stem-model.js'
+import {
+  validateBlankValue,
+  type BlankValidationRule,
+} from '../../stem/blank/validate.js'
+import { normalizeLegacyBlankRelations } from '../../stem/relation/compatibility.js'
+import {
+  compileBlankRelations,
+  evaluateBlankRelations,
+} from '../../stem/relation/relations.js'
 import type { StemModel } from '../../stem/types.js'
 import type {
   OptionId,
@@ -21,8 +34,44 @@ export interface SingleChoiceQuestionData {
   readonly type: QuestionType
   readonly required: boolean
   readonly raw: Readonly<Record<string, unknown>>
+  readonly stemModel: StemModel
   readonly optionList: readonly ChoiceOptionData[]
   readonly answerable: boolean
+}
+
+export type AnswerValue = string | string[] | number | boolean | null
+export type QuestionAnswer = Record<string, AnswerValue>
+
+export interface AnswerCommandResult {
+  readonly diagnostics: readonly CoreDiagnostic[]
+}
+
+export interface QuestionValidationIssue {
+  readonly rule: string
+  readonly questionId: QuestionId
+  readonly pageId?: PageId
+  readonly paths: readonly [
+    readonly (string | number)[],
+    ...(readonly (string | number)[])[],
+  ]
+  readonly message: string
+}
+
+export interface QuestionValidationResult {
+  readonly valid: boolean
+  readonly issues: readonly QuestionValidationIssue[]
+}
+
+const validationMessages: Record<BlankValidationRule, string> = {
+  'required-blank': 'This field is required',
+  'invalid-blank-value': 'Invalid value',
+  'blank-max-length': 'Value is too long',
+  'invalid-number': 'Enter a number',
+  'invalid-integer': 'Enter an integer',
+  'invalid-decimal-places': 'Invalid decimal places',
+  'blank-minimum': 'Value is below the minimum',
+  'blank-maximum': 'Value is above the maximum',
+  'invalid-selection': 'Select a valid option',
 }
 
 export class SingleChoiceQuestion {
@@ -30,14 +79,19 @@ export class SingleChoiceQuestion {
   readonly type: QuestionType
   readonly required: boolean
   readonly raw: Readonly<Record<string, unknown>>
+  readonly stemModel: StemModel
   readonly optionList: readonly ChoiceOptionData[]
   readonly answerable: boolean
+  readonly #optionIds: ReadonlySet<OptionId>
+  readonly #otherOption: ChoiceOptionData | undefined
+  #answer: QuestionAnswer | undefined
 
   constructor(data: SingleChoiceQuestionData) {
     this.id = data.id
     this.type = data.type
     this.required = data.required
     this.raw = data.raw
+    this.stemModel = data.stemModel
     this.optionList = Object.freeze(
       data.optionList.map((option) =>
         Object.freeze({
@@ -49,8 +103,237 @@ export class SingleChoiceQuestion {
       ),
     )
     this.answerable = data.answerable
+    this.#optionIds = new Set(this.optionList.map(({ id }) => id))
+    this.#otherOption = this.optionList.find(({ isOther }) => isOther)
     Object.freeze(this)
   }
+
+  get visible(): boolean {
+    return true
+  }
+
+  getAnswer(): QuestionAnswer | undefined {
+    return this.#answer === undefined ? undefined : cloneDeep(this.#answer)
+  }
+
+  setAnswer(answer?: QuestionAnswer): AnswerCommandResult {
+    if (answer === undefined) return this.clearAnswer()
+    if (
+      typeof answer !== 'object' ||
+      answer === null ||
+      Array.isArray(answer)
+    ) {
+      return this.commandResult([
+        this.answerDiagnostic('invalid-answer', 'answer must be an object', []),
+      ])
+    }
+
+    const selection = answer.default
+    if (
+      !Array.isArray(selection) ||
+      selection.length !== 1 ||
+      typeof selection[0] !== 'string'
+    ) {
+      return this.commandResult([
+        this.answerDiagnostic(
+          'invalid-selection',
+          'default must contain one option id',
+          ['default'],
+        ),
+      ])
+    }
+    const optionId = selection[0]
+    if (!this.#optionIds.has(optionId)) {
+      return this.commandResult([
+        this.answerDiagnostic(
+          'unknown-option',
+          'selected option does not exist',
+          ['default', 0],
+        ),
+      ])
+    }
+
+    const diagnostics: CoreDiagnostic[] = []
+    const next: QuestionAnswer = { default: [optionId] }
+    const blankIds = new Set(
+      optionId === this.#otherOption?.id
+        ? this.#otherOption.stemModel.blanks.map(({ id }) => id)
+        : [],
+    )
+    for (const key of Object.keys(answer)) {
+      if (key === 'default') continue
+      if (!blankIds.has(key)) {
+        diagnostics.push(
+          this.answerDiagnostic(
+            'unknown-answer-key',
+            'answer key does not belong to the selected option',
+            [key],
+          ),
+        )
+        continue
+      }
+      const value = answer[key]
+      if (typeof value !== 'string') {
+        diagnostics.push(
+          this.answerDiagnostic(
+            'invalid-blank-value',
+            'blank answer must be a string',
+            [key],
+          ),
+        )
+        continue
+      }
+      next[key] = value
+    }
+    this.#answer = immutableClone(next) as QuestionAnswer
+    return this.commandResult(diagnostics)
+  }
+
+  clearAnswer(): AnswerCommandResult {
+    this.#answer = undefined
+    return this.commandResult([])
+  }
+
+  isAnswered(): boolean {
+    return this.#answer !== undefined
+  }
+
+  isComplete(): boolean {
+    const answer = this.#answer
+    if (answer === undefined) return false
+    const selected = (answer.default as string[])[0]
+    const otherOption = this.#otherOption
+    if (otherOption === undefined || selected !== otherOption.id) return true
+    return otherOption.stemModel.blanks.every(
+      (blank) =>
+        blank.allowEmpty ||
+        (typeof answer[blank.id] === 'string' && answer[blank.id] !== ''),
+    )
+  }
+
+  validate(): QuestionValidationResult {
+    if (this.#answer === undefined) {
+      return freezeDeep({
+        valid: false,
+        issues: [
+          {
+            rule: 'required-selection',
+            questionId: this.id,
+            paths: [['default']],
+            message: 'Select an option',
+          },
+        ],
+      })
+    }
+    const answer = this.#answer
+    const selected = (answer.default as string[])[0]
+    const otherOption = this.#otherOption
+    if (otherOption === undefined || selected !== otherOption.id) {
+      return freezeDeep({ valid: true, issues: [] })
+    }
+
+    const atomicIssues = otherOption.stemModel.blanks.flatMap((blank) =>
+      validateBlankValue(blank, answer[blank.id]).issues.map((item) => ({
+        rule: item.rule,
+        questionId: this.id,
+        paths: [[blank.id]] as const,
+        message: validationMessages[item.rule],
+      })),
+    )
+    if (atomicIssues.length > 0) {
+      return freezeDeep({ valid: false, issues: atomicIssues })
+    }
+
+    const values = new Map<string, number>()
+    for (const blank of otherOption.stemModel.blanks) {
+      const value = numericAnswerValue(answer[blank.id])
+      if (value !== undefined) values.set(blank.id, value)
+    }
+    const relationIssues = evaluateBlankRelations(
+      otherOption.stemModel.relations,
+      values,
+    ).failures.map((failure) => ({
+      rule: 'blank-relation',
+      questionId: this.id,
+      paths: failure.blankIds.map((blankId) => [blankId]) as [
+        string[],
+        ...string[][],
+      ],
+      message: failure.message,
+    }))
+    const issues = [...atomicIssues, ...relationIssues]
+    return freezeDeep({ valid: issues.length === 0, issues })
+  }
+
+  getLegalAnswer(): QuestionAnswer | undefined {
+    if (this.#answer === undefined) return undefined
+    const selected = (this.#answer.default as string[])[0] as string
+    const legal: QuestionAnswer = { default: [selected] }
+    if (selected === this.#otherOption?.id) {
+      const values = new Map<string, number>()
+      let atomicValid = true
+      for (const blank of this.#otherOption.stemModel.blanks) {
+        const value = this.#answer[blank.id]
+        const validation = validateBlankValue(blank, value)
+        if (validation.valid && value !== undefined) {
+          legal[blank.id] = value
+          const numeric = numericAnswerValue(value)
+          if (numeric !== undefined) values.set(blank.id, numeric)
+        } else {
+          atomicValid = false
+        }
+      }
+      if (atomicValid) {
+        const failedBlankIds = new Set(
+          evaluateBlankRelations(
+            this.#otherOption.stemModel.relations,
+            values,
+          ).failures.flatMap(({ blankIds }) => blankIds),
+        )
+        for (const blankId of failedBlankIds) {
+          delete legal[blankId]
+        }
+      }
+    }
+    return cloneDeep(legal)
+  }
+
+  private answerDiagnostic(
+    code: string,
+    message: string,
+    path: readonly (string | number)[],
+  ): CoreDiagnostic {
+    return {
+      code,
+      message,
+      paths: [path],
+      questionId: this.id,
+    }
+  }
+
+  private commandResult(
+    diagnostics: readonly CoreDiagnostic[],
+  ): AnswerCommandResult {
+    return freezeDeep({ diagnostics: [...diagnostics] })
+  }
+}
+
+function numericAnswerValue(
+  value: AnswerValue | undefined,
+): number | undefined {
+  if (typeof value !== 'string') return undefined
+  let normalized = ''
+  for (const character of value) {
+    const code = character.charCodeAt(0)
+    normalized +=
+      code === 12_288
+        ? ' '
+        : code >= 65_281 && code <= 65_374
+          ? String.fromCharCode(code - 65_248)
+          : character
+  }
+  const number = Number(normalized)
+  return Number.isFinite(number) ? number : undefined
 }
 
 export interface NormalizeQuestionContext {
@@ -71,13 +354,12 @@ export interface NormalizeQuestionContext {
   ) => string
 }
 
-function normalizeOption(
+function composeStemModel(
   raw: Record<string, unknown>,
   path: readonly (string | number)[],
   questionId: QuestionId,
-  isOther: boolean,
   context: NormalizeQuestionContext,
-): ChoiceOptionData {
+): StemModel {
   const parsed = parseStemModel(raw)
   for (const item of parsed.diagnostics) {
     context.diagnostics.push({
@@ -100,11 +382,42 @@ function normalizeOption(
       'id',
     ]),
   }))
+  const legacy = normalizeLegacyBlankRelations(raw, path)
+  for (const item of legacy.diagnostics) {
+    context.diagnostics.push({
+      ...item,
+      pageId: context.pageId,
+      questionId,
+    })
+  }
+  const compiled = compileBlankRelations(legacy.inputs, blanks, {
+    questionId,
+    sourcePath: [...path, 'strideList'],
+  })
+  for (const item of compiled.issues) {
+    context.diagnostics.push({
+      code: item.code,
+      message: item.message,
+      paths: [item.path],
+      pageId: context.pageId,
+      questionId,
+    })
+  }
+  return freezeDeep({ blanks, relations: compiled.rules })
+}
+
+function normalizeOption(
+  raw: Record<string, unknown>,
+  path: readonly (string | number)[],
+  questionId: QuestionId,
+  isOther: boolean,
+  context: NormalizeQuestionContext,
+): ChoiceOptionData {
   return {
     id: context.claimOptionId(raw.id, [...path, 'id']),
     raw: immutableClone(raw),
     isOther,
-    stemModel: freezeDeep({ blanks, relations: [] }),
+    stemModel: composeStemModel(raw, path, questionId, context),
   }
 }
 
@@ -113,6 +426,30 @@ export function normalizeSingleChoice(
   context: NormalizeQuestionContext,
 ): SingleChoiceQuestionData {
   const id = context.claimQuestionId(input.id, [...context.path, 'id'])
+  let title: Record<string, unknown> = {}
+  if (input.title !== undefined) {
+    if (
+      typeof input.title === 'object' &&
+      input.title !== null &&
+      !Array.isArray(input.title)
+    ) {
+      title = input.title as Record<string, unknown>
+    } else {
+      context.diagnostics.push({
+        code: 'invalid-rich-text',
+        message: 'title must be a rich text object',
+        paths: [[...context.path, 'title']],
+        pageId: context.pageId,
+        questionId: id,
+      })
+    }
+  }
+  const stemModel = composeStemModel(
+    title,
+    [...context.path, 'title'],
+    id,
+    context,
+  )
   let required = true
   if (typeof input.isMustAnswer === 'boolean') required = input.isMustAnswer
   else if (input.isMustAnswer !== undefined) {
@@ -190,6 +527,7 @@ export function normalizeSingleChoice(
     type: 1,
     required,
     raw: immutableClone(input),
+    stemModel,
     optionList: Object.freeze(optionList),
     answerable,
   }

@@ -56,6 +56,54 @@ const context = {
 } as const
 
 describe('cross-blank relation compiler RED', () => {
+  it('P0S2-T085 normalizes legacy stride fields without retaining select', async () => {
+    const module: Record<string, unknown> =
+      await import('../../src/stem/relation/compatibility.js').catch(() => ({}))
+    expect(module.normalizeLegacyBlankRelations).toBeTypeOf('function')
+    const normalize = module.normalizeLegacyBlankRelations as (
+      input: Record<string, unknown>,
+      path: readonly (string | number)[],
+    ) => {
+      inputs: readonly RelationInput[]
+      diagnostics: readonly { code: string }[]
+    }
+
+    expect(
+      normalize(
+        {
+          isStrided: false,
+          strideList: [
+            { value: '【1】>0', select: '【1】', errorMessage: 'positive' },
+          ],
+        },
+        ['question'],
+      ),
+    ).toEqual({ inputs: [], diagnostics: [] })
+
+    const enabled = normalize(
+      {
+        isStrided: true,
+        strideList: [
+          { value: '【1】>0', select: '【1】', errorMessage: 'positive' },
+          null,
+        ],
+      },
+      ['question'],
+    )
+    expect(enabled.inputs).toEqual([
+      { expression: '【1】>0', message: 'positive' },
+    ])
+    expect(JSON.stringify(enabled.inputs)).not.toContain('select')
+    expect(enabled.diagnostics.map(({ code }) => code)).toEqual([
+      'invalid-blank-relation',
+    ])
+
+    expect(
+      normalize({ isStrided: true, strideList: 'invalid' }, ['question'])
+        .diagnostics[0]?.code,
+    ).toBe('invalid-blank-relations')
+  })
+
   it('P0S2-T085 normalizes historical operators and binds positions to blank ids', async () => {
     const { compileBlankRelations } = await relationApi()
     const result = compileBlankRelations(
