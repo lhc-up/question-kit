@@ -1,6 +1,6 @@
 # 03 Core 单选题测试设计
 
-> 状态：Step 2 测试设计已确认，等待与详细设计、追踪矩阵一并完成复检和冻结。
+> 状态：已冻结。项目负责人于 2026-09-05 确认；测试预期只能随已批准的契约变更调整。
 
 本文定义 Step 2 Core（单选题）的可执行测试范围、测试来源、用例目录、真实样本策略和持续回归机制。测试代码在 OpenSpec 保真评审通过后按 TDD RED、GREEN、REFACTOR 落地；本文不以测试数量或单一覆盖率代替需求覆盖。
 
@@ -8,7 +8,7 @@
 
 Step 2 必须证明：
 
-- `PaperInput -> normalize -> Paper/Page/SingleChoiceQuestion` 在零 DOM、Node 环境中稳定运行。
+- `PaperInput -> normalize -> Paper/Page/SingleChoiceQuestion` 在零 DOM、Node 环境中稳定运行，并由同一平台无关解析器从 HTML 提取 Core 作答语义。
 - 单选题答案、校验、规则、可见性、进度、自动编号、结构操作和快照恢复符合已确认契约。
 - 局部脏数据可以降级，根契约错误和内部不变量失败保持原子性。
 - 不同 Paper 实例无进程级共享状态。
@@ -23,9 +23,11 @@ Step 2 必须证明：
 - 单选题和“其他”选项内稳定作答点。
 - AnswerMap 全量读取、合法读取和全量替换。
 - QuestionValidationIssue、CoreDiagnostic 和异常边界。
-- 单选题涉及的显隐、跳转优先级和选项禁用规则。
+- `target`、`visible`、`relate` 的完整规则引擎，以及单选题当前可触发和应用的集成行为。
 - 必答范围、动态进度、`index` 与 `autoIndex`。
-- 页面、题目、选项乱序，例题前置和显式按类型删除。
+- 单一入口的页面、题目、选项乱序，例题前置，以及运行时创建前的 Schema Visitor 和按类型删除纯工具。
+- 包级 `parseStemModel()`、QuestionDefinition 集成和 Node/小程序等无 DOM 环境的一致语义解析。
+- Paper 实例级四类结果事件、通配订阅、事务合并顺序和销毁释放。
 - PaperSnapshot、结构恢复门槛、尽力恢复和内部 Clock。
 - 公共导出、声明、包产物和 Node 消费。
 
@@ -39,7 +41,7 @@ Step 2 必须证明：
 - iframe 交互安全、过程数据压缩上传和设备权限。
 - 倒计时、最短作答时长、强制提交和业务统计上报。
 - 正确答案核对、评分、判卷和成绩统计。
-- 其他 16 种题型的具体答案合法性；其公共扩展契约只保留测试模板。
+- 其他 16 种题型的具体答案合法性；规则引擎的题型无关边界现在验证，各题型产生触发事实和应用题内结果的测试随题型实现补齐。
 
 ## 3. 测试来源与元数据
 
@@ -99,7 +101,7 @@ test/fixtures/
 |---|---|---|
 | P0S2-T001 | 非对象输入、`pageList` 缺失或非数组时抛异常；不返回半成品 Paper | design |
 | P0S2-T002 | 非对象 page/question 被局部跳过，非法 `questionList` 降级为空并产生稳定诊断 | design |
-| P0S2-T003 | 数字和数字字符串题型归一为枚举；未知题型保留 raw 但不创建可作答题 | design + legacy/keep |
+| P0S2-T003 | **已由 T057 替代，不执行**：原未知题型保留运行时 raw 的断言与递归过滤契约冲突；保留编号用于追溯 | design + legacy/keep |
 | P0S2-T004 | 缺失 ID 按原始路径确定性生成；不同实例、进程和随机操作前结果一致 | design |
 | P0S2-T005 | 重复 ID 首项保留、后项按路径生成；保留前缀冲突不覆盖 questionMap | design |
 | P0S2-T006 | 未知字段完整进入只读 raw，不影响 Core 行为；任何归一化均不修改输入 | design |
@@ -130,7 +132,7 @@ test/fixtures/
 | P0S2-T021 | `setAnswers` 全量替换：先清空后设置，未出现题目为空，调用过程不暴露中间状态 | design |
 | P0S2-T022 | 批量设置完成后只统一执行一次规则闭包和派生重算，输入顺序不改变结果 | design |
 | P0S2-T023 | 每次答案聚合返回新 AnswerMap，题目和 Paper 层均无调用方引用泄漏 | design |
-| P0S2-T024 | 归一化后的两类历史规则入口产生相同规范语义，不依赖旧事件总线顺序 | design + legacy/keep |
+| P0S2-T024 | **已由 T062 替代，不执行**：原“两类规则入口”未区分跨题规则和多选题内部互斥规则；保留编号用于追溯 | design + legacy/keep |
 | P0S2-T025 | 目标/跳转、显示、隐藏和初始状态冲突时使用固定优先级 | legacy/keep |
 | P0S2-T026 | 多级规则级联原子完成；未知引用局部跳过；循环不无限执行并产生诊断 | design |
 | P0S2-T027 | 选项变为禁用时清理非法选中态，再继续规则和派生状态计算 | legacy/keep |
@@ -148,8 +150,8 @@ test/fixtures/
 | P0S2-T034 | 页面、题目和选项乱序在固定随机源下确定，节点不丢失、不重复 | design + legacy/keep |
 | P0S2-T035 | 0/1 个节点乱序幂等；乱序不改变 ID、答案和 raw | design |
 | P0S2-T036 | 例题稳定移动到页面首部，例题间和普通题间相对顺序不变 | design + legacy/keep |
-| P0S2-T037 | `shuffleOptions` 默认处理适用题，通过 excludeQuestionIds 保持指定题选项顺序 | design |
-| P0S2-T038 | 乱序不会自动删除说明题；只有显式 remove API 删除，语法糖与通用 API 结果一致 | design + legacy/correct |
+| P0S2-T037 | **已由 T066 替代，不执行**：原 `shuffleOptions` 独立入口已被确认删除；保留编号用于追溯 | design |
+| P0S2-T038 | **已由 T068 替代，不执行**：原运行时删除和 `removeParagraphs` 语法糖已被确认删除；保留编号用于追溯 | design + legacy/correct |
 | P0S2-T039 | 每个结构命令在副本上原子执行，失败时 Paper、参数和宿主输入均保持原状 | design |
 | P0S2-T040 | 快照使用一棵树同时表达结构、答案和运行时状态，结果完整且引用隔离 | design |
 | P0S2-T041 | 同一 Paper 创建快照再恢复，结构、可匹配答案和派生终态一致 | design |
@@ -174,9 +176,63 @@ test/fixtures/
 | P0S2-T055 | 公共导出、声明、参数和返回类型从包根可用；内部 RuleEngine 编译结构不被意外导出 | design |
 | P0S2-T056 | 实际 tarball 在空 Node 消费者中安装并完成 normalize、作答、校验、快照最小流程 | design |
 
-## 11. 通用能力与后续题型测试模板
+## 11. 冻结前联合复检追加用例
 
-### 11.1 QuestionDefinition 一致性套件
+下列编号承接已确认的冻结前联合复检 9 项。它们不复用既有编号；被替代用例仍保留原编号和替代理由，不再作为可执行门禁。
+
+| ID | 场景与主要断言 | 来源 |
+|---|---|---|
+| P0S2-T057 | `QuestionType` 精确导出 17 个长期编号；数字字符串正确归一，已知未实现题型不创建 Stub，枚举外未知题型递归过滤并诊断，过滤后空页面保留 | design + legacy/keep |
+| P0S2-T058 | Page、Question、Option、Blank ID 分别在整卷命名空间唯一；合法 UUID 保留，重复项首个保留、后项和缺失项按归一化前路径确定生成；跨类型同值允许且不回写 input/raw | design |
+| P0S2-T059 | 包根只公开原子 `createPaper(input, options?)`；不公开构造加 init；`hiddenAnswerPolicy` 默认 clear，`initialTimestamp` 可选且无规则开关；失败不返回半成品 | design |
+| P0S2-T060 | `question.setAnswer/clearAnswer` 和 `paper.setAnswers` 逐层返回只读 diagnostics；错误结构、question/option/blank ID、key 或局部值被忽略，合法部分继续应用，且不 throw、console.error 或发送全局事件 | design |
+| P0S2-T061 | `paper.validate()` 只聚合当前有效参与范围，稳定补齐 pageId 且无副作用；包根不导出 `validatePaperAnswers`/`ValidatePaperAnswersResult`，临时 Paper 流程与现有运行时结果一致 | design |
+| P0S2-T062 | Schema Adapter 从普通选项及 `otherOptionData.rules` 读取跨题规则；`visiable` 覆盖同目标 `show`，`show` 仅补 visible=true；规范 Schema/引擎/新输出只含 `target/visible/relate`，不含 `show/visiable` | design + legacy/keep |
+| P0S2-T063 | `target`、`visible`、`relate` 均覆盖激活、取消、冲突重聚合和多级级联；禁用已选选项产生新事实并继续收敛；完整引擎不依赖尚未实现题型对象 | design + legacy/keep |
+| P0S2-T064 | `optionLogic` 只作用于同一多选来源、同一目标、同一 visible 值的规则组；显示组和隐藏组分别按 and/or，混合后按 `target > 显示 > 隐藏 > 初始`；不同来源题同类规则天然 OR | design + legacy/keep |
+| P0S2-T065 | PaperRuntime 队列只传规则事实和待执行结果，不传 Question；RuleEngine 不读写题内状态；一次命令完成影响闭包、循环/收敛处理和原子提交，多 Paper 完全隔离 | design |
+| P0S2-T066 | `paper.shuffle({ page, question, option, random?, excludeQuestionIds? })` 三开关必填，多范围按 page→question→option 同副本执行；排除项只影响选项；旧三个 shuffle 入口不导出；`hasRules/removeAllRules` 不被 shuffle 隐式调用 | design |
+| P0S2-T067 | `visitQuestions()` 对 PaperInput/PaperSchema 按页面和同级顺序执行 DFS enter/exit；remove/replaceWith/skipChildren/stop、任意深度和空容器行为稳定；同次回溯重建且未变化分支引用复用，无第二套遍历或输入修改 | design |
+| P0S2-T068 | `removeQuestionsByType()` 是 `visitQuestions()+path.remove()` 的包级薄封装；删除节点连同子树、保留空页，Paragraph 无需运行时对象；悬空规则随后由 Adapter 诊断忽略；包根不导出 runtime 删除和 `removeParagraphs` | design + legacy/correct |
+| P0S2-T069 | `parseStemModel()` 从现有 `inputFrameBoxElement`、`inputid` 和 `data` 提取稳定 blankId、类型及约束；无作答语义的普通 HTML 返回空 blanks，不要求调用方预生成 StemModel | design + legacy/keep |
+| P0S2-T070 | 多空、重复/缺失 blankId、损坏 data 和不认识的语义节点产生稳定 diagnostics；可识别节点继续保留，输入对象及 HTML 字符串不被修改 | design + legacy/correct |
+| P0S2-T071 | 解析器相同输入结果确定且引用隔离；依赖扫描不含 window/document/DOMParser/querySelector、Vue、RichText 包或 Node 内置模块 | design |
+| P0S2-T072 | Compatibility Adapter 不解析 HTML；各 QuestionDefinition 只对本题型承载作答语义的位置调用解析器，Paper 不认识题型富文本字段，Question 运行时不重复解析 | design |
+| P0S2-T073 | 包根可独立调用 `parseStemModel()`；直接工具调用与 `createPaper()` 内部归一化产生相同 StemModel/diagnostics，并在隔离 Node 和小程序兼容消费者中运行 | design |
+| P0S2-T074 | `paper.subscribe()` 可分别订阅 answerChange、questionStateChange、progressChange、structureChange；`'*'` 接收四类事件但不是第五类事件，公共类型推断正确 | design |
+| P0S2-T075 | 单题设置、清空、setAnswers、规则或隐藏策略清理答案时，answerChange 在事务提交后至多发送一次，questionIds 去重且稳定；答案不变时不发送 | design |
+| P0S2-T076 | 显隐、禁用选项、完成状态、有效必答或 autoIndex 变化合并为一次 questionStateChange；不导出字段级事件或规则过程事件 | design |
+| P0S2-T077 | Page/Paper 进度实际变化时发送一次 progressChange，pageIds 稳定；零变化、只读调用、validate、diagnostics 和 Clock 自然流逝不发送 | design |
+| P0S2-T078 | shuffle、例题前置和 removeEmptyPages 等实际结构变化发送一次 structureChange；幂等命令不发送，受影响 page/question ID 稳定 | design |
+| P0S2-T079 | 同一事务多类事件按 structure→answer→questionState→progress 通知，回调读取稳定终态；subscribe 不立即调用，取消函数幂等，监听者快照稳定，dispose 后不再通知，多 Paper 订阅隔离 | design |
+| P0S2-T080 | 从 Paper 获取的 `question.setAnswer/clearAnswer` 通过所属 PaperRuntime 完成一个外层事务；规则、派生状态和订阅正常生效，Question 不直接调用 RuleEngine/emitter；`paper.setAnswers` 只调用内部局部原语，不递归产生逐题事务 | design |
+| P0S2-T081 | 历史填空 type 1-6 精确映射为 text/number/integer/decimal/select/match 判别联合；缺失 type 使用 text，未知 type 诊断并降级为 text | design + legacy/keep |
+| P0S2-T082 | `allowEmpty` 优先，缺失时由 `isNull` 单向兼容，均缺失为 false；规范模型、工具输出和新题数据不产生 `isNull` | design + legacy/keep |
+| P0S2-T083 | maxCharacter、min/max、number/decimal 小数位、decimalNum 和 selectList 精确映射；false/空值表示未设置，新字段优先旧字段；width/style/selectValueStr 不进入 StemModel | design + legacy/keep |
+| P0S2-T084 | 六类原子空分别覆盖空值、文本长度、数字格式、整数、小数、范围、小数位、下拉成员和匹配空基础语义；Core 校验不依赖 DOM maxlength 或输入控件限制 | design + legacy/keep |
+| P0S2-T085 | isStrided=false 产生空 relations；true 时 value/errorMessage 进入编译，select 被丢弃；历史【N】按 stem 顺序一次性绑定稳定 blankId，乱序和运行时求值不依赖序号 | design + legacy/keep |
+| P0S2-T086 | `jsep@1.4.0` 只用于解析，第三方 AST 经白名单转换为 Core AST 后丢弃；发布 API、Schema、快照和运行时不暴露 jsep 类型，依赖/许可证/包消费门禁覆盖该 dependency | design |
+| P0S2-T087 | 编译器只接受数字、数值空引用、正负号、四则运算、六种比较和括号，且根节点恰有一个比较；函数、属性、数组、对象、赋值、逻辑、字符串、任意标识符、多级比较和非有限数均拒绝 | design |
+| P0S2-T088 | 表达式长度、AST 深度/节点数/引用数及常量除零在编译阶段有固定边界；边界不可由调用方放宽，极端输入在确定时间内结束 | design + security |
+| P0S2-T089 | 管理端及独立出题工具保存前调用公共 compileBlankRelations；任一 issue 阻止保存并可稳定定位，不使用 eval/mathjs 或自建第二套校验器 | design + legacy/correct |
+| P0S2-T090 | createPaper 使用同一编译器二次防御；历史非法规则转 normalization diagnostic 并从 rules 排除，其他合法规则、题目和用户作答继续运行，不 throw/log/挂起 | design + legacy/correct |
+| P0S2-T091 | 原子填空全部合法后才执行跨空；可见非必答完全未答、全部 allowEmpty 且完全未答时跳过；其他参与态中缺失/非法数值、动态除零、NaN/Infinity 或非布尔结果均使关系失败 | design + legacy/keep |
+| P0S2-T092 | 所有关系均求值并稳定返回失败集合；validate 可展示首条但保留全部 issue，paths 覆盖各关系全部 blankId；legal answer 排除失败关系涉及的全部空并保留无关合法空 | design + legacy/keep |
+| P0S2-T093 | parseStemModel、compileBlankRelations、evaluateBlankRelations 均可脱离 Paper/Question 在 Node、小程序兼容消费者中调用；与 QuestionDefinition/runtime 使用相同 fixture 时结果一致 | design |
+| P0S2-T094 | 真实 strideList 样本、全角输入、重复引用、括号和各运算符完成旧新对拍；属性/模糊/变异测试证明无动态执行、结果确定、无死循环且测试能杀死优先级和过滤错误 | design + legacy/keep |
+| P0S2-T095 | jsep 固定版本进入显式 bundle allowlist 并私有内联，tarball 不产生 external jsep 运行时依赖或公开其类型；宿主安装、增删运算符或注册插件的 jsep 实例不能改变 Core 接受语法和求值结果 | design + security |
+| P0S2-T096 | compile 结果始终返回合法 rules 子集和全部稳定 code/path issues，且 ok 等价于 issues 为空；显式 context 中的 questionId、strideList 根路径和项索引确定 RuleId，结果不依赖全局状态、进程、环境或重复表达式 | design |
+| P0S2-T102 | parseStemModel 只从 HTML 生成 blanks 和空 relations；QuestionDefinition 使用显式上下文单独编译题级关系后组合最终 StemModel，HTML parser 不读取 strideList，编译器不反向解析 HTML | design |
+| P0S2-T103 | Rollup 完整输出转换覆盖 Core 及私有内联的 parse5/jsep，最终 tarball 语法不高于 ES2015、保持 ESM 和有效 sourcemap，不注入 core-js/全局 polyfill；移除转换步骤的故障样本必须被语法门禁杀死 | design + toolchain |
+| P0S2-T097 | `parse5@8.0.1` 固定版本进入显式 bundle allowlist 并私有内联；tarball 不产生 external parse5 依赖、不导出第三方 AST/类型，宿主同名依赖不能影响 Core | design + security |
+| P0S2-T098 | parseFragment 正确处理历史富文本片段、大小写属性、HTML entities、嵌套/包装节点和多个 inputFrameBoxElement，并按文档顺序输出稳定 blanks | design + legacy/keep |
+| P0S2-T099 | HTML 长度、AST 节点数/深度和 data 属性长度具有固定上限；超限或严重损坏只诊断当前富文本，其他题目继续创建，属性 JSON 不产生原型污染 | design + security |
+| P0S2-T100 | script/style、事件属性、URL、原型键和非语义节点不执行、不进入 BlankDefinition；Core parser 不被误当 sanitizer，发布包无 DOM/UI/Node builtin 依赖 | design + security |
+| P0S2-T101 | 全格式真实样本与最小畸形 HTML fixture 在 Node、浏览器和小程序兼容消费者中得到相同 StemModel/diagnostics，解析有界且不修改输入 | design + legacy/keep |
+
+## 12. 通用能力与后续题型测试模板
+
+### 12.1 QuestionDefinition 一致性套件
 
 Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题型 Definition 必须复用，并追加题型专属用例：
 
@@ -186,15 +242,15 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 - Paper 聚合、隐藏过滤、全量替换和快照恢复。
 - 多 Paper 实例隔离、稳定 paths 和确定性结果。
 
-后续填空题增加原子空约束和跨空规则；选择类增加数量、互斥和“其他”空；表格/量表增加行列聚合；容器题增加递归答案聚合；交互题只在 Core 保存不透明答案，异步采集与上传在宿主边界测试。当前不得为这些题型发布 Stub 或无行为占位测试。
+六类原子填空约束和跨空规则纯引擎已在本阶段由 T081-T094 冻结；后续填空题只补 QuestionDefinition 接入、题型参与范围和真实题型集成测试。选择类增加数量、互斥和“其他”空的题型适配；表格/量表增加行列聚合；容器题增加递归答案聚合；交互题只在 Core 保存不透明答案，异步采集与上传在宿主边界测试。当前不得为这些题型发布 Stub 或无行为占位测试。
 
-### 11.2 题树遍历测试预留
+### 12.2 题树遍历一致性套件
 
-源码复核已证明资源、规则、进度、答案和快照对题树存在重复遍历。公共遍历工具的 API、访问顺序、路径对象和提前终止语义需要单独完成详细设计；确定后至少覆盖任意深度、稳定顺序、路径、空容器、未知节点、不修改输入，以及 Core 内外使用同一遍历结果。
+`visitQuestions()` 是题树结构的唯一事实源。T067-T068 先覆盖其公共 API、访问控制和结构共享；后续题型新增子题字段时，必须先扩展该 Visitor 的 Schema-aware 子节点规则，并复跑所有依赖资源、规则、进度、答案和快照的遍历一致性套件。
 
-该项是已登记的公共能力测试域，但在 API 未确认前不编写会反向冻结接口的可执行测试，也不作为 Step 2 单选题实现的虚假完成项。
+任何模块出现自行递归 `questionList`、只遍历一层或建立第二个 transform/traverse 实现，均由架构测试直接失败。
 
-## 12. 属性、变异与故障注入
+## 13. 属性、变异与故障注入
 
 - 对 ID 生成、乱序、进度、AnswerMap 和快照恢复使用固定 seed 的生成式测试。
 - 属性至少包含身份唯一、集合守恒、进度边界、引用隔离、相同输入确定、快照往返和命令原子。
@@ -202,21 +258,22 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 - 对根输入错误、运行时命令中途失败、Clock 回退和规则循环执行故障注入，证明测试能阻断错误实现。
 - 变异存活项必须归因：补测试、证明等价或登记不适用，不以整体覆盖率数字掩盖核心分支缺口。
 
-## 13. 真实业务行为处理清单
+## 14. 真实业务行为处理清单
 
 | 旧行为 | 新测试结论 | 处理 |
 |---|---|---|
 | 规则冲突优先级和隐藏后答案策略 | 保留语义，替换事件机制 | keep |
 | 必答、非必答、隐藏、例题的进度范围 | 保留可观察语义，统一由 Paper 派生 | keep |
 | 非法填空按空过滤后返回部分 legal answer | 保留合法投影语义；跨空规则失败时过滤该规则涉及的全部空 | keep |
+| 跨空规则使用【N】字符串替换并由 eval/mathjs 重复求值 | 保留可表达能力与参与/过滤语义；改为出题和运行时共用的 jsep 解析、Core AST 编译及纯求值器 | correct |
 | 查找失败返回 `Array.push()` 的数字结果 | Core 查找和设置使用明确结果，不保留该返回值 | correct |
 | 组合题 legal answer 构造后返回旧对象 | 后续组合题按统一合法答案契约实现 | correct |
-| 题目乱序时自动删除段落说明 | 删除必须由业务显式调用 | correct |
+| 题目乱序时自动删除段落说明 | 创建运行时前由业务显式调用 Schema `removeQuestionsByType` | correct |
 | 旧四层 Map 恢复时静默丢失不匹配节点 | 整树结构严格门槛，其他状态按 ID 诊断式恢复 | correct |
-| 不同工具只遍历一层或各自递归 | 后续统一到公共遍历能力 | correct |
+| 不同工具只遍历一层或各自递归 | 统一到 `visitQuestions` 唯一遍历能力 | correct |
 | CDN、缓存、提交、音频、上传和设备逻辑 | 保留在宿主或 UI 测试 | discard |
 
-## 14. 持续回归用例机制
+## 15. 持续回归用例机制
 
 初始版本发布不是测试设计终点。开发、联调、真实宿主试点、线上使用、数据回放和后续题型扩展中发现的每个失败场景，按以下流程处理：
 
@@ -233,7 +290,7 @@ Step 2 为 SingleChoiceDefinition 建立参数化契约套件，后续每个题�
 
 Core 仓库的缺陷修复 PR 必须关联回归测试编号，并说明失败如何被复现、哪项断言证明修复。属于宿主或其他包的问题进入对应仓库的回归库，只在 Core 侧保留必要的边界契约测试。
 
-## 15. 进入与退出门禁
+## 16. 进入与退出门禁
 
 进入实现前：
 
