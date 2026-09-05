@@ -38,7 +38,7 @@ export function createPaper(
     throw new TypeError('PaperInput.pageList must be an array')
   }
 
-  normalizeOptions(options)
+  const normalizedOptions = normalizeOptions(options)
   const diagnostics: CoreDiagnostic[] = []
   const pageIds = new IdRegistry('page')
   const questionIds = new IdRegistry('question')
@@ -109,5 +109,5 @@ export function createPaper(
     pages.push(new Page(pageId, questions))
   }
 
-  return new Paper(pages, diagnostics)
+  return new Paper(pages, diagnostics, normalizedOptions.hiddenAnswerPolicy)
 }

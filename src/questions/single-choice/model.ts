@@ -21,12 +21,16 @@ import type {
   QuestionId,
   QuestionType,
 } from '../../schema/types.js'
+import { normalizeOptionRules } from '../../rules/compatibility.js'
+import type { NormalizedOptionRules } from '../../rules/types.js'
 
 export interface ChoiceOptionData {
   readonly id: OptionId
   readonly raw: Readonly<Record<string, unknown>>
   readonly isOther: boolean
   readonly stemModel: StemModel
+  readonly rules?: NormalizedOptionRules
+  readonly disabled?: boolean
 }
 
 export interface SingleChoiceQuestionData {
@@ -85,6 +89,10 @@ export class SingleChoiceQuestion {
   readonly #optionIds: ReadonlySet<OptionId>
   readonly #otherOption: ChoiceOptionData | undefined
   #answer: QuestionAnswer | undefined
+  #visible = true
+  #disabledOptionIds: ReadonlySet<OptionId> = new Set()
+  #runtimeCommand:
+    ((answer: QuestionAnswer | undefined) => AnswerCommandResult) | undefined
 
   constructor(data: SingleChoiceQuestionData) {
     this.id = data.id
@@ -92,15 +100,22 @@ export class SingleChoiceQuestion {
     this.required = data.required
     this.raw = data.raw
     this.stemModel = data.stemModel
+    const isDisabled = (optionId: OptionId) =>
+      this.#disabledOptionIds.has(optionId)
     this.optionList = Object.freeze(
-      data.optionList.map((option) =>
-        Object.freeze({
+      data.optionList.map((option) => {
+        const runtimeOption = {
           id: option.id,
           raw: option.raw,
           isOther: option.isOther,
           stemModel: option.stemModel,
-        }),
-      ),
+          ...(option.rules === undefined ? {} : { rules: option.rules }),
+          get disabled() {
+            return isDisabled(option.id)
+          },
+        }
+        return Object.freeze(runtimeOption)
+      }),
     )
     this.answerable = data.answerable
     this.#optionIds = new Set(this.optionList.map(({ id }) => id))
@@ -109,7 +124,7 @@ export class SingleChoiceQuestion {
   }
 
   get visible(): boolean {
-    return true
+    return this.#visible
   }
 
   getAnswer(): QuestionAnswer | undefined {
@@ -117,7 +132,21 @@ export class SingleChoiceQuestion {
   }
 
   setAnswer(answer?: QuestionAnswer): AnswerCommandResult {
-    if (answer === undefined) return this.clearAnswer()
+    if (this.#runtimeCommand !== undefined) {
+      return this.#runtimeCommand(answer)
+    }
+    return this.applyAnswer(answer)
+  }
+
+  clearAnswer(): AnswerCommandResult {
+    if (this.#runtimeCommand !== undefined) {
+      return this.#runtimeCommand(undefined)
+    }
+    return this.clearAnswerLocally()
+  }
+
+  applyAnswer(answer?: QuestionAnswer): AnswerCommandResult {
+    if (answer === undefined) return this.clearAnswerLocally()
     if (
       typeof answer !== 'object' ||
       answer === null ||
@@ -148,6 +177,15 @@ export class SingleChoiceQuestion {
         this.answerDiagnostic(
           'unknown-option',
           'selected option does not exist',
+          ['default', 0],
+        ),
+      ])
+    }
+    if (this.#disabledOptionIds.has(optionId)) {
+      return this.commandResult([
+        this.answerDiagnostic(
+          'disabled-option',
+          'selected option is disabled',
           ['default', 0],
         ),
       ])
@@ -189,9 +227,35 @@ export class SingleChoiceQuestion {
     return this.commandResult(diagnostics)
   }
 
-  clearAnswer(): AnswerCommandResult {
+  clearAnswerLocally(): AnswerCommandResult {
     this.#answer = undefined
     return this.commandResult([])
+  }
+
+  attachRuntime(
+    command: (answer: QuestionAnswer | undefined) => AnswerCommandResult,
+  ): void {
+    this.#runtimeCommand = command
+  }
+
+  selectedOptionId(): OptionId | undefined {
+    return (this.#answer?.default as string[] | undefined)?.[0]
+  }
+
+  applyRuleState(
+    visible: boolean,
+    disabledOptionIds: ReadonlySet<OptionId>,
+    clearHiddenAnswer: boolean,
+  ): void {
+    this.#visible = visible
+    this.#disabledOptionIds = new Set(disabledOptionIds)
+    const selected = this.selectedOptionId()
+    if (
+      (selected !== undefined && disabledOptionIds.has(selected)) ||
+      (!visible && clearHiddenAnswer)
+    ) {
+      this.#answer = undefined
+    }
   }
 
   isAnswered(): boolean {
@@ -413,11 +477,22 @@ function normalizeOption(
   isOther: boolean,
   context: NormalizeQuestionContext,
 ): ChoiceOptionData {
+  const normalizedRules = normalizeOptionRules(raw.rules, [...path, 'rules'])
+  for (const item of normalizedRules.diagnostics) {
+    context.diagnostics.push({
+      ...item,
+      pageId: context.pageId,
+      questionId,
+    })
+  }
   return {
     id: context.claimOptionId(raw.id, [...path, 'id']),
     raw: immutableClone(raw),
     isOther,
     stemModel: composeStemModel(raw, path, questionId, context),
+    ...(normalizedRules.rules === undefined
+      ? {}
+      : { rules: normalizedRules.rules }),
   }
 }
 
