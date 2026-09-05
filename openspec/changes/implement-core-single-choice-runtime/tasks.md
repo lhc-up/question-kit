@@ -47,16 +47,16 @@
 - [x] 6.2 实现 SingleChoiceDefinition 对题干、选项和启用 otherOptionData 的规范化及 StemModel 组合
 - [x] 6.3 实现 SingleChoiceQuestion 题内答案原语、引用隔离、无效部分忽略和逐层 AnswerCommandResult diagnostics
 - [x] 6.4 实现 isAnswered/isComplete/validate/getLegalAnswer 的独立计算和稳定全部 issues/paths/message
-- [ ] 6.5 实现 Paper getAnswers/getLegalAnswers/setAnswers/validate 的可见范围、全量替换、一次重算和临时运行时复用途径
+- [x] 6.5 实现 Paper getAnswers/getLegalAnswers/setAnswers/validate 的可见范围、全量替换、一次重算和临时运行时复用途径
 
 ## 7. 跨题 RuleEngine 与事务闭包
 
-- [ ] 7.1 编写 P0S2-T025-T029、T062-T065 的 target/visible/relate、otherOption、冲突、optionLogic、级联和隔离 RED
-- [ ] 7.2 实现 show/visiable 到 visible 的单向兼容，保留 target/visible/relate 规范名称并隔离 ruleList/isMutualRule
-- [ ] 7.3 实现规则定义提取、来源/目标索引、激活差分和按当前全部激活规则重聚合
-- [ ] 7.4 实现 target > 显示 > 隐藏 > 初始优先级、同源 optionLogic 分组和跨来源天然 OR
-- [ ] 7.5 实现 PaperRuntime 稳定事实队列、答案清理回馈、状态签名、收敛上限、循环诊断和最近稳定原子提交
-- [ ] 7.6 增加多 Paper 并行、未知引用、规则取消、禁用已选项和输入顺序无关的集成/变异测试
+- [x] 7.1 编写 P0S2-T025-T029、T062-T065 的 target/visible/relate、otherOption、冲突、optionLogic、级联和隔离 RED
+- [x] 7.2 实现 show/visiable 到 visible 的单向兼容，保留 target/visible/relate 规范名称并隔离 ruleList/isMutualRule
+- [x] 7.3 实现规则定义提取、来源/目标索引、激活差分和按当前全部激活规则重聚合
+- [x] 7.4 实现 target > 显示 > 隐藏 > 初始优先级、同源 optionLogic 分组和跨来源天然 OR
+- [x] 7.5 实现 PaperRuntime 稳定事实队列、答案清理回馈、状态签名、收敛上限、循环诊断和最近稳定原子提交
+- [x] 7.6 增加多 Paper 并行、未知引用、规则取消、禁用已选项和输入顺序无关的集成/变异测试
 
 ## 8. Paper 派生状态与结构命令
 
