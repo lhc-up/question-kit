@@ -34,19 +34,19 @@
 
 - [x] 5.1 将 `jsep@1.4.0` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
 - [x] 5.2 编写 P0S2-T085-T088、T096 的历史操作符、稳定 blankId、白名单 AST、固定资源边界和确定编译结果 RED
-- [ ] 5.3 实现 strideList Compatibility Adapter、全角/历史运算符归一和 `【N】` 到稳定 blankId 的单次绑定
+- [x] 5.3 实现 strideList Compatibility Adapter、全角/历史运算符归一和 `【N】` 到稳定 blankId 的单次绑定
 - [x] 5.4 实现 `compileBlankRelations()`：jsep parse、Core AST 白名单转换、稳定 RuleId、合法 rules 子集和全部结构化 issues
 - [x] 5.5 实现 `evaluateBlankRelations()`，覆盖固定数值语义、缺值、动态除零、NaN/Infinity、非布尔结果和全部失败集合
-- [ ] 5.6 编写并实现 P0S2-T091-T092 的原子优先、参与范围、全部 relation issues、paths 和 legal answer 过滤逻辑
+- [x] 5.6 编写并实现 P0S2-T091-T092 的原子优先、参与范围、全部 relation issues、paths 和 legal answer 过滤逻辑
 - [ ] 5.7 编写 P0S2-T089-T090、T093-T095 的出题硬门禁参考消费者、运行时脏规则降级、跨平台复用、旧新对拍及宿主 parser 隔离验证
 - [ ] 5.8 增加跨空表达式属性、模糊、变异和资源耗尽测试，证明无 eval/new Function/mathjs 动态执行或死循环
 
 ## 6. 单选题答案与校验
 
-- [ ] 6.1 编写 P0S2-T010-T019、T060-T061 的普通选项、“其他”填空、诊断、状态矩阵、合法投影和 Paper 校验 RED
-- [ ] 6.2 实现 SingleChoiceDefinition 对题干、选项和启用 otherOptionData 的规范化及 StemModel 组合
-- [ ] 6.3 实现 SingleChoiceQuestion 题内答案原语、引用隔离、无效部分忽略和逐层 AnswerCommandResult diagnostics
-- [ ] 6.4 实现 isAnswered/isComplete/validate/getLegalAnswer 的独立计算和稳定全部 issues/paths/message
+- [x] 6.1 编写 P0S2-T010-T019、T060-T061 的普通选项、“其他”填空、诊断、状态矩阵、合法投影和 Paper 校验 RED
+- [x] 6.2 实现 SingleChoiceDefinition 对题干、选项和启用 otherOptionData 的规范化及 StemModel 组合
+- [x] 6.3 实现 SingleChoiceQuestion 题内答案原语、引用隔离、无效部分忽略和逐层 AnswerCommandResult diagnostics
+- [x] 6.4 实现 isAnswered/isComplete/validate/getLegalAnswer 的独立计算和稳定全部 issues/paths/message
 - [ ] 6.5 实现 Paper getAnswers/getLegalAnswers/setAnswers/validate 的可见范围、全量替换、一次重算和临时运行时复用途径
 
 ## 7. 跨题 RuleEngine 与事务闭包
