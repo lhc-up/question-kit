@@ -13,7 +13,10 @@ export type { Paper } from './model/paper.js'
 export type {
   AnswerMap,
   GetAnswersOptions,
+  PaperShuffleOptions,
   PaperValidationResult,
+  RandomSource,
+  StructureOperationResult,
 } from './model/paper.js'
 export type { Page } from './model/page.js'
 export type { SingleChoiceQuestion as Question } from './questions/single-choice/model.js'
@@ -42,6 +45,7 @@ export type {
   SingleChoiceQuestionInput,
 } from './schema/types.js'
 export type { QuestionPath, QuestionVisitor } from './traversal/questions.js'
+export type { ProgressSnapshot } from './runtime/progress.js'
 export type {
   BlankArithmeticExpression,
   BlankArithmeticOperator,

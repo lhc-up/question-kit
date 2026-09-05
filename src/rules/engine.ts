@@ -23,6 +23,7 @@ export interface CreateRuleEngineInput {
 export interface RuleFacts {
   readonly selectedOptionIds: readonly string[]
   readonly activeSourceQuestionIds?: readonly string[]
+  readonly questionOrderIds?: readonly string[]
 }
 
 export interface RuleEvaluation {
@@ -218,6 +219,20 @@ export function createRuleEngine(input: CreateRuleEngineInput): RuleEngine {
   )
 
   const evaluate = (facts: RuleFacts): RuleEvaluation => {
+    const questionById = new Map(
+      input.questions.map((question) => [question.id, question]),
+    )
+    const orderedQuestions = (
+      facts.questionOrderIds ?? input.questions.map(({ id }) => id)
+    )
+      .map((id) => questionById.get(id))
+      .filter(
+        (question): question is RuleQuestionDefinition =>
+          question !== undefined,
+      )
+    const currentQuestionIndex = new Map(
+      orderedQuestions.map(({ id }, index) => [id, index]),
+    )
     const selected = new Set(facts.selectedOptionIds)
     const activeSources =
       facts.activeSourceQuestionIds === undefined
@@ -252,14 +267,13 @@ export function createRuleEngine(input: CreateRuleEngineInput): RuleEngine {
       }
       const targetId = source.rules.target
       if (targetId !== undefined) {
-        const targetIndex = questionIndex.get(targetId) as number
-        if (targetIndex > source.sourceQuestionIndex) {
-          for (
-            let index = source.sourceQuestionIndex + 1;
-            index < targetIndex;
-            index += 1
-          ) {
-            jumped.add((input.questions[index] as RuleQuestionDefinition).id)
+        const targetIndex = currentQuestionIndex.get(targetId) as number
+        const sourceIndex = currentQuestionIndex.get(
+          source.sourceQuestionId,
+        ) as number
+        if (targetIndex > sourceIndex) {
+          for (let index = sourceIndex + 1; index < targetIndex; index += 1) {
+            jumped.add((orderedQuestions[index] as RuleQuestionDefinition).id)
           }
         }
       }
@@ -268,7 +282,7 @@ export function createRuleEngine(input: CreateRuleEngineInput): RuleEngine {
       }
     }
 
-    const visibleQuestionIds = input.questions
+    const visibleQuestionIds = orderedQuestions
       .filter(({ id }) => {
         if (jumped.has(id)) return false
         if (activeShow.has(id)) return true
@@ -276,7 +290,7 @@ export function createRuleEngine(input: CreateRuleEngineInput): RuleEngine {
         return !initiallyHiddenQuestionIds.has(id)
       })
       .map(({ id }) => id)
-    const disabledOptionIds = input.questions.flatMap(({ optionIds }) =>
+    const disabledOptionIds = orderedQuestions.flatMap(({ optionIds }) =>
       optionIds.filter((id) => disabled.has(id)),
     )
     return freezeDeep({ visibleQuestionIds, disabledOptionIds })

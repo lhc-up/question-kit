@@ -37,6 +37,8 @@ export interface SingleChoiceQuestionData {
   readonly id: QuestionId
   readonly type: QuestionType
   readonly required: boolean
+  readonly index?: string
+  readonly isExample: boolean
   readonly raw: Readonly<Record<string, unknown>>
   readonly stemModel: StemModel
   readonly optionList: readonly ChoiceOptionData[]
@@ -82,49 +84,48 @@ export class SingleChoiceQuestion {
   readonly id: QuestionId
   readonly type: QuestionType
   readonly required: boolean
+  readonly index?: string
+  readonly isExample: boolean
   readonly raw: Readonly<Record<string, unknown>>
   readonly stemModel: StemModel
-  readonly optionList: readonly ChoiceOptionData[]
   readonly answerable: boolean
   readonly #optionIds: ReadonlySet<OptionId>
-  readonly #otherOption: ChoiceOptionData | undefined
+  #optionList: readonly ChoiceOptionData[]
+  #otherOption: ChoiceOptionData | undefined
   #answer: QuestionAnswer | undefined
   #visible = true
   #disabledOptionIds: ReadonlySet<OptionId> = new Set()
   #runtimeCommand:
     ((answer: QuestionAnswer | undefined) => AnswerCommandResult) | undefined
+  #autoIndex: string | undefined
 
   constructor(data: SingleChoiceQuestionData) {
     this.id = data.id
     this.type = data.type
     this.required = data.required
+    if (data.index !== undefined) this.index = data.index
+    this.isExample = data.isExample
     this.raw = data.raw
     this.stemModel = data.stemModel
-    const isDisabled = (optionId: OptionId) =>
-      this.#disabledOptionIds.has(optionId)
-    this.optionList = Object.freeze(
-      data.optionList.map((option) => {
-        const runtimeOption = {
-          id: option.id,
-          raw: option.raw,
-          isOther: option.isOther,
-          stemModel: option.stemModel,
-          ...(option.rules === undefined ? {} : { rules: option.rules }),
-          get disabled() {
-            return isDisabled(option.id)
-          },
-        }
-        return Object.freeze(runtimeOption)
-      }),
+    this.#optionList = Object.freeze(
+      data.optionList.map((option) => this.createRuntimeOption(option)),
     )
     this.answerable = data.answerable
-    this.#optionIds = new Set(this.optionList.map(({ id }) => id))
-    this.#otherOption = this.optionList.find(({ isOther }) => isOther)
+    this.#optionIds = new Set(this.#optionList.map(({ id }) => id))
+    this.#otherOption = this.#optionList.find(({ isOther }) => isOther)
     Object.freeze(this)
   }
 
   get visible(): boolean {
     return this.#visible
+  }
+
+  get optionList(): readonly ChoiceOptionData[] {
+    return Object.freeze([...this.#optionList])
+  }
+
+  get autoIndex(): string | undefined {
+    return this.#autoIndex
   }
 
   getAnswer(): QuestionAnswer | undefined {
@@ -258,6 +259,33 @@ export class SingleChoiceQuestion {
     }
   }
 
+  setAutoIndex(value: string | undefined): void {
+    this.#autoIndex = value
+  }
+
+  reorderOptions(optionIds: readonly OptionId[]): void {
+    const byId = new Map(this.#optionList.map((option) => [option.id, option]))
+    this.#optionList = Object.freeze(
+      optionIds.map((id) => byId.get(id) as ChoiceOptionData),
+    )
+  }
+
+  removeRules(): boolean {
+    if (!this.#optionList.some(({ rules }) => rules !== undefined)) return false
+    this.#optionList = Object.freeze(
+      this.#optionList.map((option) =>
+        this.createRuntimeOption({
+          id: option.id,
+          raw: option.raw,
+          isOther: option.isOther,
+          stemModel: option.stemModel,
+        }),
+      ),
+    )
+    this.#otherOption = this.#optionList.find(({ isOther }) => isOther)
+    return true
+  }
+
   isAnswered(): boolean {
     return this.#answer !== undefined
   }
@@ -379,6 +407,20 @@ export class SingleChoiceQuestion {
     diagnostics: readonly CoreDiagnostic[],
   ): AnswerCommandResult {
     return freezeDeep({ diagnostics: [...diagnostics] })
+  }
+
+  private createRuntimeOption(option: ChoiceOptionData): ChoiceOptionData {
+    const isDisabled = () => this.#disabledOptionIds.has(option.id)
+    return Object.freeze({
+      id: option.id,
+      raw: option.raw,
+      isOther: option.isOther,
+      stemModel: option.stemModel,
+      ...(option.rules === undefined ? {} : { rules: option.rules }),
+      get disabled() {
+        return isDisabled()
+      },
+    })
   }
 }
 
@@ -601,6 +643,8 @@ export function normalizeSingleChoice(
     id,
     type: 1,
     required,
+    ...(typeof input.index === 'string' ? { index: input.index } : {}),
+    isExample: input.isExample === true,
     raw: immutableClone(input),
     stemModel,
     optionList: Object.freeze(optionList),
