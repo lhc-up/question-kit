@@ -1,0 +1,24 @@
+{
+  "source": "Design-derived permanent malformed input baseline",
+  "paper": {
+    "pageList": [
+      null,
+      {
+        "pageId": "duplicate-page",
+        "questionList": [
+          {
+            "id": "duplicate-question",
+            "type": 999,
+            "questionList": [{ "id": "unknown-child", "type": 1 }]
+          },
+          {
+            "id": "duplicate-question",
+            "type": 1,
+            "optionList": "not-an-array"
+          }
+        ]
+      },
+      { "pageId": "duplicate-page", "questionList": "not-an-array" }
+    ]
+  }
+}

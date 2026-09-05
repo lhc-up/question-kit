@@ -19,6 +19,8 @@ const stages = Object.freeze([
   'check:package',
   'check:quality',
   'check:dependencies',
+  'check:question-tree-architecture',
+  'check:step2-traceability',
   'check:api',
   'check:api:compatibility',
   'check:yalc',

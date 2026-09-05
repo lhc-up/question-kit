@@ -1,6 +1,6 @@
 export const packageContract = {
   name: '@liyun-fe/wj-core',
-  inlineDependencies: [],
+  inlineDependencies: ['jsep', 'parse5'],
   entries: {
     '.': {
       source: 'src/index.ts',

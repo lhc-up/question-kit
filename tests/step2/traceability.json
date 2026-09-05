@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "requirements": {
+    "P0S2-R001": { "tests": ["P0S2-T001", "P0S2-T052"] },
+    "P0S2-R002": {
+      "tests": ["P0S2-T002", "P0S2-T007", "P0S2-T008", "P0S2-T053"]
+    },
+    "P0S2-R003": { "tests": ["P0S2-T004", "P0S2-T005", "P0S2-T058"] },
+    "P0S2-R004": { "tests": ["P0S2-T006"] },
+    "P0S2-R005": { "tests": ["P0S2-T009", "P0S2-T059"] },
+    "P0S2-R006": {
+      "tests": ["P0S2-T010", "P0S2-T011", "P0S2-T012", "P0S2-T013"]
+    },
+    "P0S2-R007": {
+      "tests": [
+        "P0S2-T014",
+        "P0S2-T015",
+        "P0S2-T016",
+        "P0S2-T017",
+        "P0S2-T018",
+        "P0S2-T019",
+        "P0S2-T061"
+      ]
+    },
+    "P0S2-R008": {
+      "tests": ["P0S2-T020", "P0S2-T021", "P0S2-T022", "P0S2-T023"]
+    },
+    "P0S2-R009": { "tests": ["P0S2-T062"] },
+    "P0S2-R010": {
+      "tests": [
+        "P0S2-T025",
+        "P0S2-T026",
+        "P0S2-T027",
+        "P0S2-T028",
+        "P0S2-T029",
+        "P0S2-T063",
+        "P0S2-T064",
+        "P0S2-T065"
+      ]
+    },
+    "P0S2-R011": { "tests": ["P0S2-T030", "P0S2-T031", "P0S2-T032"] },
+    "P0S2-R012": { "tests": ["P0S2-T033"] },
+    "P0S2-R013": {
+      "tests": [
+        "P0S2-T034",
+        "P0S2-T035",
+        "P0S2-T036",
+        "P0S2-T039",
+        "P0S2-T066",
+        "P0S2-T067",
+        "P0S2-T068"
+      ]
+    },
+    "P0S2-R014": {
+      "tests": [
+        "P0S2-T040",
+        "P0S2-T041",
+        "P0S2-T042",
+        "P0S2-T043",
+        "P0S2-T044",
+        "P0S2-T045",
+        "P0S2-T046"
+      ]
+    },
+    "P0S2-R015": { "tests": ["P0S2-T047", "P0S2-T048"] },
+    "P0S2-R016": {
+      "tests": [
+        "P0S2-T049",
+        "P0S2-T050",
+        "P0S2-T051",
+        "P0S2-T052",
+        "P0S2-T053",
+        "P0S2-T060",
+        "P0S2-T061"
+      ]
+    },
+    "P0S2-R017": { "tests": ["P0S2-T054", "P0S2-T055", "P0S2-T056"] },
+    "P0S2-R018": { "tests": [], "verification": "process-gate" },
+    "P0S2-R019": { "tests": ["P0S2-T057"] },
+    "P0S2-R020": { "tests": ["P0S2-T059"] },
+    "P0S2-R021": { "tests": ["P0S2-T060"] },
+    "P0S2-R022": { "tests": ["P0S2-T061"] },
+    "P0S2-R023": { "tests": ["P0S2-T006", "P0S2-T062"] },
+    "P0S2-R024": { "tests": ["P0S2-T064"] },
+    "P0S2-R025": { "tests": ["P0S2-T063", "P0S2-T065"] },
+    "P0S2-R026": { "tests": ["P0S2-T067", "P0S2-T068"] },
+    "P0S2-R027": {
+      "tests": ["P0S2-T034", "P0S2-T035", "P0S2-T036", "P0S2-T066"]
+    },
+    "P0S2-R028": { "tests": ["P0S2-T069", "P0S2-T070", "P0S2-T071"] },
+    "P0S2-R029": { "tests": ["P0S2-T072", "P0S2-T102"] },
+    "P0S2-R030": {
+      "tests": ["P0S2-T054", "P0S2-T056", "P0S2-T071", "P0S2-T073"]
+    },
+    "P0S2-R031": { "tests": ["P0S2-T074"] },
+    "P0S2-R032": {
+      "tests": ["P0S2-T075", "P0S2-T076", "P0S2-T077", "P0S2-T078", "P0S2-T079"]
+    },
+    "P0S2-R033": {
+      "tests": ["P0S2-T075", "P0S2-T076", "P0S2-T077", "P0S2-T078"]
+    },
+    "P0S2-R034": { "tests": ["P0S2-T079"] },
+    "P0S2-R035": { "tests": ["P0S2-T022", "P0S2-T075", "P0S2-T080"] },
+    "P0S2-R036": {
+      "tests": [
+        "P0S2-T069",
+        "P0S2-T070",
+        "P0S2-T071",
+        "P0S2-T072",
+        "P0S2-T081",
+        "P0S2-T082",
+        "P0S2-T083",
+        "P0S2-T084"
+      ]
+    },
+    "P0S2-R037": {
+      "tests": [
+        "P0S2-T085",
+        "P0S2-T086",
+        "P0S2-T087",
+        "P0S2-T088",
+        "P0S2-T096",
+        "P0S2-T102"
+      ]
+    },
+    "P0S2-R038": { "tests": ["P0S2-T089", "P0S2-T093"] },
+    "P0S2-R039": { "tests": ["P0S2-T090"] },
+    "P0S2-R040": { "tests": ["P0S2-T084", "P0S2-T091"] },
+    "P0S2-R041": { "tests": ["P0S2-T017", "P0S2-T018", "P0S2-T092"] },
+    "P0S2-R042": {
+      "tests": [
+        "P0S2-T086",
+        "P0S2-T087",
+        "P0S2-T088",
+        "P0S2-T093",
+        "P0S2-T094",
+        "P0S2-T095"
+      ]
+    },
+    "P0S2-R043": {
+      "tests": [
+        "P0S2-T069",
+        "P0S2-T070",
+        "P0S2-T071",
+        "P0S2-T072",
+        "P0S2-T073",
+        "P0S2-T097",
+        "P0S2-T098"
+      ]
+    },
+    "P0S2-R044": {
+      "tests": ["P0S2-T070", "P0S2-T071", "P0S2-T099", "P0S2-T100"]
+    },
+    "P0S2-R045": {
+      "tests": ["P0S2-T073", "P0S2-T098", "P0S2-T099", "P0S2-T100", "P0S2-T101"]
+    },
+    "P0S2-R046": { "tests": ["P0S2-T095", "P0S2-T097", "P0S2-T103"] }
+  },
+  "testIds": [
+    "P0S2-T001",
+    "P0S2-T002",
+    "P0S2-T003",
+    "P0S2-T004",
+    "P0S2-T005",
+    "P0S2-T006",
+    "P0S2-T007",
+    "P0S2-T008",
+    "P0S2-T009",
+    "P0S2-T010",
+    "P0S2-T011",
+    "P0S2-T012",
+    "P0S2-T013",
+    "P0S2-T014",
+    "P0S2-T015",
+    "P0S2-T016",
+    "P0S2-T017",
+    "P0S2-T018",
+    "P0S2-T019",
+    "P0S2-T020",
+    "P0S2-T021",
+    "P0S2-T022",
+    "P0S2-T023",
+    "P0S2-T024",
+    "P0S2-T025",
+    "P0S2-T026",
+    "P0S2-T027",
+    "P0S2-T028",
+    "P0S2-T029",
+    "P0S2-T030",
+    "P0S2-T031",
+    "P0S2-T032",
+    "P0S2-T033",
+    "P0S2-T034",
+    "P0S2-T035",
+    "P0S2-T036",
+    "P0S2-T037",
+    "P0S2-T038",
+    "P0S2-T039",
+    "P0S2-T040",
+    "P0S2-T041",
+    "P0S2-T042",
+    "P0S2-T043",
+    "P0S2-T044",
+    "P0S2-T045",
+    "P0S2-T046",
+    "P0S2-T047",
+    "P0S2-T048",
+    "P0S2-T049",
+    "P0S2-T050",
+    "P0S2-T051",
+    "P0S2-T052",
+    "P0S2-T053",
+    "P0S2-T054",
+    "P0S2-T055",
+    "P0S2-T056",
+    "P0S2-T057",
+    "P0S2-T058",
+    "P0S2-T059",
+    "P0S2-T060",
+    "P0S2-T061",
+    "P0S2-T062",
+    "P0S2-T063",
+    "P0S2-T064",
+    "P0S2-T065",
+    "P0S2-T066",
+    "P0S2-T067",
+    "P0S2-T068",
+    "P0S2-T069",
+    "P0S2-T070",
+    "P0S2-T071",
+    "P0S2-T072",
+    "P0S2-T073",
+    "P0S2-T074",
+    "P0S2-T075",
+    "P0S2-T076",
+    "P0S2-T077",
+    "P0S2-T078",
+    "P0S2-T079",
+    "P0S2-T080",
+    "P0S2-T081",
+    "P0S2-T082",
+    "P0S2-T083",
+    "P0S2-T084",
+    "P0S2-T085",
+    "P0S2-T086",
+    "P0S2-T087",
+    "P0S2-T088",
+    "P0S2-T089",
+    "P0S2-T090",
+    "P0S2-T091",
+    "P0S2-T092",
+    "P0S2-T093",
+    "P0S2-T094",
+    "P0S2-T095",
+    "P0S2-T096",
+    "P0S2-T097",
+    "P0S2-T098",
+    "P0S2-T099",
+    "P0S2-T100",
+    "P0S2-T101",
+    "P0S2-T102",
+    "P0S2-T103"
+  ],
+  "superseded": [
+    {
+      "id": "P0S2-T003",
+      "replacedBy": "P0S2-T057",
+      "reason": "Unknown question types are recursively filtered instead of retained as runtime raw nodes."
+    },
+    {
+      "id": "P0S2-T024",
+      "replacedBy": "P0S2-T062",
+      "reason": "Cross-question option rules and multiple-choice mutual rules are separate systems."
+    },
+    {
+      "id": "P0S2-T037",
+      "replacedBy": "P0S2-T066",
+      "reason": "The three shuffle methods were replaced by one Paper shuffle command."
+    },
+    {
+      "id": "P0S2-T038",
+      "replacedBy": "P0S2-T068",
+      "reason": "Runtime removal and removeParagraphs were replaced by an immutable schema utility."
+    }
+  ]
+}

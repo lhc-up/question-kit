@@ -76,10 +76,24 @@ export const dependencyPolicy = {
     alternatives:
       'A real browser is reserved for consumer fixtures and is slower for unit tests.',
   },
+  jsep: {
+    purpose:
+      'Parse the frozen cross-blank expression syntax into a private tree before Core whitelist compilation.',
+    alternatives:
+      'A handwritten expression parser was rejected for precedence and error-location risk; mathjs was rejected because its execution language and runtime are much broader than the questionnaire contract.',
+    expectedLicense: 'MIT',
+  },
   playwright: {
     purpose: 'Verify real rendering in the three isolated consumer fixtures.',
     alternatives:
       'DOM emulation cannot validate webpack output in a real browser.',
+  },
+  parse5: {
+    purpose:
+      'Parse legacy questionnaire HTML fragments into a private syntax tree for bounded StemModel extraction.',
+    alternatives:
+      'Browser DOM APIs are unavailable in Node and mini-program runtimes; handwritten HTML parsing was rejected because entity decoding and malformed-fragment recovery are standardized behavior.',
+    expectedLicense: 'MIT',
   },
   postcss: {
     purpose: 'Emit the single CSS artifact and its source map.',

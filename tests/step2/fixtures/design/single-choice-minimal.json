@@ -1,0 +1,24 @@
+{
+  "pageList": [
+    {
+      "pageId": "page-1",
+      "questionList": [
+        {
+          "id": "question-1",
+          "type": 1,
+          "isMustAnswer": true,
+          "title": {
+            "text": "Choose one",
+            "html": "Choose one",
+            "isHtml": false
+          },
+          "optionList": [
+            { "id": "option-1", "text": "One", "html": "", "isHtml": false },
+            { "id": "option-2", "text": "Two", "html": "", "isHtml": false }
+          ],
+          "isShowOtherOption": false
+        }
+      ]
+    }
+  ]
+}
