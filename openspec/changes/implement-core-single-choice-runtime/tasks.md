@@ -1,42 +1,42 @@
 ## 1. 追踪与真实 RED 基线
 
-- [ ] 1.1 在 `wj-core` 建立 Step 2 测试元数据与追踪校验，录入 P0S2-R001-R046、P0S2-T001-T103，并将 T003/T024/T037/T038 标记为替代编号而非 skip 测试
-- [ ] 1.2 准备 design、legacy、regression、generated 四类 fixture，裁剪单选、规则、全格式富文本、跨空和脏数据真实样本并记录来源
-- [ ] 1.3 为首批公共导出和未实现行为建立真实 RED，证明失败来自能力缺失而非语法、依赖或配置错误
+- [x] 1.1 在 `wj-core` 建立 Step 2 测试元数据与追踪校验，录入 P0S2-R001-R046、P0S2-T001-T103，并将 T003/T024/T037/T038 标记为替代编号而非 skip 测试
+- [x] 1.2 准备 design、legacy、regression、generated 四类 fixture，裁剪单选、规则、全格式富文本、跨空和脏数据真实样本并记录来源
+- [x] 1.3 为首批公共导出和未实现行为建立真实 RED，证明失败来自能力缺失而非语法、依赖或配置错误
 
 ## 2. Schema、身份与原子创建
 
-- [ ] 2.1 编写 P0S2-T001-T002、T004-T009、T057-T059 的归一化、枚举、身份、raw、生命周期和实例隔离 RED
-- [ ] 2.2 实现 PaperInput/RichTextLike、17 种 QuestionType、Page/Question/Option/Blank ID 和规范 Schema 公共类型
-- [ ] 2.3 实现根严格、节点降级的 Paper/Page/Question Compatibility Adapter 和稳定 normalization diagnostics
-- [ ] 2.4 实现四类整卷 ID registry、原始路径确定生成、重复首项保留和输入/raw 不回写
-- [ ] 2.5 实现 QuestionDefinition 内部装配与只注册 SingleChoice 的 QuestionFactory，过滤未知类型且不创建 Stub
-- [ ] 2.6 实现原子 `createPaper()`、CreatePaperOptions、dispose 和创建失败不返回半成品的生命周期
+- [x] 2.1 编写 P0S2-T001-T002、T004-T009、T057-T059 的归一化、枚举、身份、raw、生命周期和实例隔离 RED
+- [x] 2.2 实现 PaperInput/RichTextLike、17 种 QuestionType、Page/Question/Option/Blank ID 和规范 Schema 公共类型
+- [x] 2.3 实现根严格、节点降级的 Paper/Page/Question Compatibility Adapter 和稳定 normalization diagnostics
+- [x] 2.4 实现四类整卷 ID registry、原始路径确定生成、重复首项保留和输入/raw 不回写
+- [x] 2.5 实现 QuestionDefinition 内部装配与只注册 SingleChoice 的 QuestionFactory，过滤未知类型且不创建 Stub
+- [x] 2.6 实现原子 `createPaper()`、CreatePaperOptions、dispose 和创建失败不返回半成品的生命周期
 
 ## 3. 唯一 Schema Visitor
 
-- [ ] 3.1 编写 P0S2-T067-T068 的任意深度、稳定顺序、Path 控制、空容器、结构共享和无第二次遍历 RED
-- [ ] 3.2 实现 PaperInput/PaperSchema 共用的 Schema-aware `visitQuestions()`，支持 enter/exit、remove、replaceWith、skipChildren 和 stop
-- [ ] 3.3 实现基于 Visitor 的 `removeQuestionsByType()`，验证删除子树、保留空页、悬空规则后续诊断和无 Paragraph runtime
-- [ ] 3.4 增加生产源码架构检查，阻止新增 walk/traverse/transform 或自行递归 questionList 的第二套题树实现
+- [x] 3.1 编写 P0S2-T067-T068 的任意深度、稳定顺序、Path 控制、空容器、结构共享和无第二次遍历 RED
+- [x] 3.2 实现 PaperInput/PaperSchema 共用的 Schema-aware `visitQuestions()`，支持 enter/exit、remove、replaceWith、skipChildren 和 stop
+- [x] 3.3 实现基于 Visitor 的 `removeQuestionsByType()`，验证删除子树、保留空页、悬空规则后续诊断和无 Paragraph runtime
+- [x] 3.4 增加生产源码架构检查，阻止新增 walk/traverse/transform 或自行递归 questionList 的第二套题树实现
 
 ## 4. HTML 语义解析与 Blank 兼容
 
-- [ ] 4.1 将 `parse5@8.0.1` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
+- [x] 4.1 将 `parse5@8.0.1` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
 - [ ] 4.2 编写 P0S2-T069-T073、T097-T102 的 HTML fragment、跨平台、职责分离、资源上限和第三方 AST 隔离 RED
-- [ ] 4.3 实现有界 `parseStemModel()`：parseFragment、Core AST visitor、inputFrameBoxElement/inputid/data 白名单提取和稳定 diagnostics
-- [ ] 4.4 编写 P0S2-T081-T084 的六类填空、allowEmpty 优先级、历史字段映射和原子约束 RED
-- [ ] 4.5 实现 BlankDefinition 判别联合和 Blank Compatibility Adapter，覆盖 isNull、maxCharacter、min/max、小数位、decimalNum 与 selectList
-- [ ] 4.6 实现六类原子填空校验，确保逻辑不依赖 DOM maxlength、控件状态或呈现字段
+- [x] 4.3 实现有界 `parseStemModel()`：parseFragment、Core AST visitor、inputFrameBoxElement/inputid/data 白名单提取和稳定 diagnostics
+- [x] 4.4 编写 P0S2-T081-T084 的六类填空、allowEmpty 优先级、历史字段映射和原子约束 RED
+- [x] 4.5 实现 BlankDefinition 判别联合和 Blank Compatibility Adapter，覆盖 isNull、maxCharacter、min/max、小数位、decimalNum 与 selectList
+- [x] 4.6 实现六类原子填空校验，确保逻辑不依赖 DOM maxlength、控件状态或呈现字段
 - [ ] 4.7 增加畸形 HTML、实体、大小写属性、script/事件属性、原型键和超限输入的安全/模糊回归
 
 ## 5. 跨空规则编译与求值
 
-- [ ] 5.1 将 `jsep@1.4.0` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
-- [ ] 5.2 编写 P0S2-T085-T088、T096 的历史操作符、稳定 blankId、白名单 AST、固定资源边界和确定编译结果 RED
+- [x] 5.1 将 `jsep@1.4.0` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
+- [x] 5.2 编写 P0S2-T085-T088、T096 的历史操作符、稳定 blankId、白名单 AST、固定资源边界和确定编译结果 RED
 - [ ] 5.3 实现 strideList Compatibility Adapter、全角/历史运算符归一和 `【N】` 到稳定 blankId 的单次绑定
-- [ ] 5.4 实现 `compileBlankRelations()`：jsep parse、Core AST 白名单转换、稳定 RuleId、合法 rules 子集和全部结构化 issues
-- [ ] 5.5 实现 `evaluateBlankRelations()`，覆盖固定数值语义、缺值、动态除零、NaN/Infinity、非布尔结果和全部失败集合
+- [x] 5.4 实现 `compileBlankRelations()`：jsep parse、Core AST 白名单转换、稳定 RuleId、合法 rules 子集和全部结构化 issues
+- [x] 5.5 实现 `evaluateBlankRelations()`，覆盖固定数值语义、缺值、动态除零、NaN/Infinity、非布尔结果和全部失败集合
 - [ ] 5.6 编写并实现 P0S2-T091-T092 的原子优先、参与范围、全部 relation issues、paths 和 legal answer 过滤逻辑
 - [ ] 5.7 编写 P0S2-T089-T090、T093-T095 的出题硬门禁参考消费者、运行时脏规则降级、跨平台复用、旧新对拍及宿主 parser 隔离验证
 - [ ] 5.8 增加跨空表达式属性、模糊、变异和资源耗尽测试，证明无 eval/new Function/mathjs 动态执行或死循环
