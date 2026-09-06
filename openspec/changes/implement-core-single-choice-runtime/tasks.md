@@ -78,15 +78,15 @@
 
 - [ ] 10.1 编写 P0S2-T049-T056 的失败通道、diagnostic 结构、无累计/全局事件、无 DOM 依赖、公共导出和 tarball 消费 RED
 - [ ] 10.2 完成 ValidationIssue、CoreDiagnostic、命令结果和不可恢复异常的类型与出口隔离
-- [ ] 10.3 收敛包根 exports 和 `.d.ts`，确保只公开冻结 API，不泄漏 Factory registry、第三方 AST、RuleEngine 图或事务内部类型
-- [ ] 10.4 更新 README、CHANGELOG、API baseline 和最小 Node 消费示例，文档调用由实际 tarball 测试执行
+- [x] 10.3 收敛包根 exports 和 `.d.ts`，确保只公开冻结 API，不泄漏 Factory registry、第三方 AST、RuleEngine 图或事务内部类型
+- [x] 10.4 更新 README、CHANGELOG、API baseline 和最小 Node 消费示例，文档调用由实际 tarball 测试执行
 
 ## 11. 构建、依赖与跨平台门禁
 
-- [ ] 11.1 为私有 parse5/jsep 增加 Rollup 模块解析与显式 bundle allowlist，证明发布 manifest 不要求消费者安装同名依赖
-- [ ] 11.2 增加完整 Rollup 输出 ES2015 转换，保持 ESM/sourcemap 且不注入 core-js 或全局 polyfill
-- [ ] 11.3 实现 P0S2-T103 的最终 tarball 语法检查和移除输出转换的负向故障样本
-- [ ] 11.4 扩展 dependency/license/bundle graph/publint/package smoke 门禁，覆盖两项私有依赖、传递依赖和公开声明隔离
+- [x] 11.1 为私有 parse5/jsep 增加 Rollup 模块解析与显式 bundle allowlist，证明发布 manifest 不要求消费者安装同名依赖
+- [x] 11.2 增加完整 Rollup 输出 ES2015 转换，保持 ESM/sourcemap 且不注入 core-js 或全局 polyfill
+- [x] 11.3 实现 P0S2-T103 的最终 tarball 语法检查和移除输出转换的负向故障样本
+- [x] 11.4 扩展 dependency/license/bundle graph/publint/package smoke 门禁，覆盖两项私有依赖、传递依赖和公开声明隔离
 - [ ] 11.5 建立隔离 Node、浏览器和小程序兼容消费者，执行 P0S2-T054-T056、T071、T073、T093、T098-T101 的同 fixture 对拍
 
 ## 12. 最终保真与交付
