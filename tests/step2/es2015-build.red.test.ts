@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 describe('ES2015 bundle gate RED', () => {
   it('P0S2-T103 accepts ES2015 ESM and rejects a missing-transform fixture', async () => {
-    const gate: Record<string, unknown> =
-      await import('../../scripts/check-es2015.mjs').catch(() => ({}))
+    const verificationScript = '../../scripts/check-es2015.mjs'
+    const gate: Record<string, unknown> = await import(
+      verificationScript
+    ).catch(() => ({}))
     expect(gate.assertEs2015Module).toBeTypeOf('function')
     expect(gate.assertNoCommonJs).toBeTypeOf('function')
     const assertEs2015Module = gate.assertEs2015Module as (

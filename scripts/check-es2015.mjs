@@ -6,7 +6,12 @@ export function assertEs2015Module(source, label = 'JavaScript output') {
   try {
     parse(source, { ecmaVersion: 2015, sourceType: 'module' })
   } catch (error) {
-    throw new SyntaxError(`${label} is not valid ES2015 ESM: ${error.message}`)
+    throw new SyntaxError(
+      `${label} is not valid ES2015 ESM: ${error.message}`,
+      {
+        cause: error,
+      },
+    )
   }
 }
 
