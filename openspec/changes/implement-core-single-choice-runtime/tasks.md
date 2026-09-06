@@ -67,12 +67,12 @@
 
 ## 9. Snapshot、Clock 与结果事件
 
-- [ ] 9.1 编写 P0S2-T040-T048 的整树快照、严格结构门槛、题内尽力恢复、引用隔离和 Clock 不回退 RED
-- [ ] 9.2 实现 PaperSnapshot 创建、page/question 严格结构恢复、option/答案按 ID 尽力恢复和统一派生重算
-- [ ] 9.3 实现单一内部 Clock、initialTimestamp、绝对 timestamp 和恢复不回退语义
-- [ ] 9.4 编写 P0S2-T074-T080 的四类事件、通配、合并顺序、无变化、取消、重入、dispose 和 Question 命令事务 RED
-- [ ] 9.5 实现 Paper 实例订阅注册表、监听者快照、幂等取消和 structure→answer→questionState→progress 提交通知
-- [ ] 9.6 实现附着 Question 公共命令到 PaperRuntime 的委托，并确保 setAnswers 只调用内部局部原语形成一个事务
+- [x] 9.1 编写 P0S2-T040-T048 的整树快照、严格结构门槛、题内尽力恢复、引用隔离和 Clock 不回退 RED
+- [x] 9.2 实现 PaperSnapshot 创建、page/question 严格结构恢复、option/答案按 ID 尽力恢复和统一派生重算
+- [x] 9.3 实现单一内部 Clock、initialTimestamp、绝对 timestamp 和恢复不回退语义
+- [x] 9.4 编写 P0S2-T074-T080 的四类事件、通配、合并顺序、无变化、取消、重入、dispose 和 Question 命令事务 RED
+- [x] 9.5 实现 Paper 实例订阅注册表、监听者快照、幂等取消和 structure→answer→questionState→progress 提交通知
+- [x] 9.6 实现附着 Question 公共命令到 PaperRuntime 的委托，并确保 setAnswers 只调用内部局部原语形成一个事务
 
 ## 10. 诊断、异常与公共契约
 
