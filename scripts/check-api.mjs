@@ -72,9 +72,10 @@ try {
   const documentationContracts = {
     '@liyun-fe/wj-core': [
       'npm install @liyun-fe/wj-core',
-      "import * as core from '@liyun-fe/wj-core'",
-      'accepts no questionnaire input and exposes no output contract',
-      'framework-neutral boundary',
+      "import { createPaper } from '@liyun-fe/wj-core'",
+      'framework-neutral questionnaire runtime',
+      'parseStemModel',
+      'All runtime APIs are synchronous',
     ],
     '@liyun-fe/editor': [
       'npm install @liyun-fe/editor',

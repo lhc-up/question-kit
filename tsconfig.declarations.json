@@ -4,7 +4,8 @@
     "declaration": true,
     "declarationMap": false,
     "emitDeclarationOnly": true,
-    "outDir": "./dist",
+    "outDir": "./.staging/declarations",
+    "stripInternal": true,
     "types": []
   },
   "include": ["src/**/*.ts"],

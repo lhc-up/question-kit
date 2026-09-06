@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
 import { packageContract } from '../config/package-contract.mjs'
+import { assertNoCommonJs } from './check-es2015.mjs'
 
 const manifest = JSON.parse(
   await readFile(new URL('../package.json', import.meta.url), 'utf8'),
@@ -43,8 +44,9 @@ const sourceMap = JSON.parse(
   await readFile(new URL('../dist/index.js.map', import.meta.url), 'utf8'),
 )
 
-assert.doesNotMatch(javascript, /\brequire\s*\(|module\.exports|exports\./u)
-assert.doesNotMatch(javascript, /\bVue\b|\bdocument\b|\bwindow\b/u)
+assertNoCommonJs(javascript, 'dist/index.js')
+assert.doesNotMatch(javascript, /\bVue\b/u)
+assert.doesNotMatch(javascript, /(?:core-js|regenerator-runtime)/u)
 assert.doesNotMatch(
   declaration,
   /\bVue\b|\bDocument\b|\bWindow\b|declare module ['"]\*\.vue/u,

@@ -1,8 +1,6 @@
 # @liyun-fe/wj-core
 
-Framework-neutral foundation for the questionnaire runtime.
-
-Step 1 establishes only the package, build, type and validation boundaries. No questionnaire domain API is exported yet; the first real runtime contract is introduced by the Core single-choice stage.
+Framework-neutral questionnaire runtime with a single-choice vertical slice.
 
 ## Install
 
@@ -13,10 +11,40 @@ npm install @liyun-fe/wj-core
 ## Import
 
 ```js
-import * as core from '@liyun-fe/wj-core'
+import { createPaper } from '@liyun-fe/wj-core'
+
+const paper = createPaper({
+  pageList: [
+    {
+      pageId: 'page-1',
+      questionList: [
+        {
+          id: 'question-1',
+          type: 1,
+          optionList: [{ id: 'option-1', text: 'One' }],
+        },
+      ],
+    },
+  ],
+})
+
+paper.setAnswers({
+  'question-1': { default: ['option-1'] },
+})
+const validation = paper.validate()
+const snapshot = paper.createSnapshot()
+paper.dispose()
 ```
 
-The root currently accepts no questionnaire input and exposes no output contract. It is an ESM-only, framework-neutral boundary with no Vue, DOM, Editor or UI dependency.
+All runtime APIs are synchronous and framework-neutral. HTML stem semantics are parsed without browser DOM APIs.
+
+The same parser can be used without creating a Paper:
+
+```js
+import { parseStemModel } from '@liyun-fe/wj-core'
+
+const stem = parseStemModel({ html: '<p>Presentation-only text</p>' })
+```
 
 ## Development
 
@@ -29,7 +57,7 @@ npm run verify
 
 - `@liyun-fe/wj-core`
 
-The root path intentionally exports no business symbols in Step 1. Package smoke imports this path and verifies that boundary.
+The package exposes the runtime factory, frozen question type values, Schema tree tools, and Stem/Blank parsing and relation tools from this path only.
 
 ## Legal status
 

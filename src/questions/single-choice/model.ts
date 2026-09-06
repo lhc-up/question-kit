@@ -146,6 +146,7 @@ export class SingleChoiceQuestion {
     return this.clearAnswerLocally()
   }
 
+  /** @internal */
   applyAnswer(answer?: QuestionAnswer): AnswerCommandResult {
     if (answer === undefined) return this.clearAnswerLocally()
     if (
@@ -228,21 +229,25 @@ export class SingleChoiceQuestion {
     return this.commandResult(diagnostics)
   }
 
+  /** @internal */
   clearAnswerLocally(): AnswerCommandResult {
     this.#answer = undefined
     return this.commandResult([])
   }
 
+  /** @internal */
   attachRuntime(
     command: (answer: QuestionAnswer | undefined) => AnswerCommandResult,
   ): void {
     this.#runtimeCommand = command
   }
 
+  /** @internal */
   selectedOptionId(): OptionId | undefined {
     return (this.#answer?.default as string[] | undefined)?.[0]
   }
 
+  /** @internal */
   applyRuleState(
     visible: boolean,
     disabledOptionIds: ReadonlySet<OptionId>,
@@ -259,10 +264,12 @@ export class SingleChoiceQuestion {
     }
   }
 
+  /** @internal */
   setAutoIndex(value: string | undefined): void {
     this.#autoIndex = value
   }
 
+  /** @internal */
   reorderOptions(optionIds: readonly OptionId[]): void {
     const byId = new Map(this.#optionList.map((option) => [option.id, option]))
     this.#optionList = Object.freeze(
@@ -270,6 +277,7 @@ export class SingleChoiceQuestion {
     )
   }
 
+  /** @internal */
   removeRules(): boolean {
     if (!this.#optionList.some(({ rules }) => rules !== undefined)) return false
     this.#optionList = Object.freeze(

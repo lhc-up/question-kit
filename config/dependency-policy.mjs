@@ -1,4 +1,16 @@
 export const dependencyPolicy = {
+  '@babel/core': {
+    purpose: 'Run the complete Rollup output syntax conversion.',
+    alternatives:
+      'Per-source transforms were rejected because private dependency output must satisfy the same ES2015 ceiling.',
+    expectedLicense: 'MIT',
+  },
+  '@babel/preset-env': {
+    purpose: 'Select syntax transforms required by the ES2015 output target.',
+    alternatives:
+      'A handwritten transform list would drift as private dependency syntax changes.',
+    expectedLicense: 'MIT',
+  },
   '@changesets/cli': {
     purpose:
       'Manage independent package versions and changelog entries in temporary and release workflows.',
@@ -29,9 +41,29 @@ export const dependencyPolicy = {
     alternatives:
       'A separate tsc transform; not selected to keep one Rollup module graph.',
   },
+  '@rollup/plugin-babel': {
+    purpose: 'Apply Babel to the complete generated Rollup chunk.',
+    alternatives:
+      'Source-only Babel would leave modern syntax from bundled parser dependencies untransformed.',
+    expectedLicense: 'MIT',
+  },
+  '@rollup/plugin-node-resolve': {
+    purpose:
+      'Resolve approved private parser dependencies into the bundle graph.',
+    alternatives:
+      'Leaving parser imports external would violate the consumer manifest and isolation contract.',
+    expectedLicense: 'MIT',
+  },
   '@types/node': {
     purpose: 'Type the Node-based build and verification scripts.',
     alternatives: 'Handwritten Node declarations are not maintainable.',
+  },
+  acorn: {
+    purpose:
+      'Parse the final ESM artifact with an exact ES2015 grammar ceiling.',
+    alternatives:
+      'Regular-expression syntax checks cannot reliably distinguish ECMAScript grammar versions.',
+    expectedLicense: 'MIT',
   },
   '@vitejs/plugin-vue': {
     purpose: 'Compile Vue SFCs in the Vue 3 component test environment.',
@@ -115,6 +147,13 @@ export const dependencyPolicy = {
       'Build ESM/ES2015 package artifacts and expose bundle module metadata.',
     alternatives:
       'tsup or Vite library mode would add wrappers not required by the frozen contract.',
+  },
+  'rollup-plugin-dts': {
+    purpose:
+      'Bundle internal declaration modules into the single package-root declaration.',
+    alternatives:
+      'Publishing the raw tsc declaration tree would expose private runtime and parser module paths.',
+    expectedLicense: 'LGPL-3.0-only',
   },
   semver: {
     purpose:

@@ -1,6 +1,7 @@
 export const packageContract = {
   name: '@liyun-fe/wj-core',
   inlineDependencies: ['jsep', 'parse5'],
+  bundleAllowlist: ['entities', 'jsep', 'parse5', 'tslib'],
   entries: {
     '.': {
       source: 'src/index.ts',

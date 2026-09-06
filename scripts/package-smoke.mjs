@@ -55,13 +55,31 @@ try {
 
   await writeFile(
     join(temporary, 'smoke.mjs'),
-    "import assert from 'node:assert/strict'\nconst api = await import('@liyun-fe/wj-core')\nassert.deepEqual(Object.keys(api), [])\nawait assert.rejects(import('@liyun-fe/wj-core/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
+    [
+      "import assert from 'node:assert/strict'",
+      "import { createPaper, parseStemModel, QuestionType } from '@liyun-fe/wj-core'",
+      'assert.equal(QuestionType.SingleChoice, 1)',
+      "assert.deepEqual(parseStemModel({ html: '<p>plain</p>' }).model.blanks, [])",
+      "const paper = createPaper({ pageList: [{ pageId: 'page-1', questionList: [{ id: 'question-1', type: 1, optionList: [{ id: 'option-1' }] }] }] })",
+      "paper.setAnswers({ 'question-1': { default: ['option-1'] } })",
+      'assert.deepEqual(paper.validate(), { valid: true, issues: [] })',
+      "assert.equal(paper.createSnapshot().pageList[0].questionList[0].answer.default[0], 'option-1')",
+      'paper.dispose()',
+      "await assert.rejects(import('@liyun-fe/wj-core/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')",
+      '',
+    ].join('\n'),
   )
   await run(process.execPath, ['smoke.mjs'])
 
   await writeFile(
     join(temporary, 'smoke.ts'),
-    "import * as api from '@liyun-fe/wj-core'\nvoid api\n",
+    [
+      "import { createPaper, type PaperSnapshot } from '@liyun-fe/wj-core'",
+      'const paper = createPaper({ pageList: [] })',
+      'const snapshot: PaperSnapshot = paper.createSnapshot()',
+      'void snapshot',
+      '',
+    ].join('\n'),
   )
   await writeFile(
     join(temporary, 'tsconfig.json'),

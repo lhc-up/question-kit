@@ -181,10 +181,7 @@ const bundledPackages = [
     ),
   ),
 ].sort()
-assert.deepEqual(
-  bundledPackages,
-  [...packageContract.inlineDependencies].sort(),
-)
+assert.deepEqual(bundledPackages, [...packageContract.bundleAllowlist].sort())
 
 const formalExternalPackages = new Set([
   ...Object.keys(consumerManifest.dependencies ?? {}),
@@ -249,7 +246,8 @@ const report = {
   ),
   bundle: {
     modules: bundleModules,
-    inlineDependencies: bundledPackages,
+    allowlist: packageContract.bundleAllowlist,
+    bundledPackages,
     externalImports: qualityReport.moduleGraph.externalImports,
   },
   lockfileConsistency: true,

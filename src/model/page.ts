@@ -19,6 +19,7 @@ export class Page {
     return Object.freeze([...this.#questionList])
   }
 
+  /** @internal */
   reorderQuestions(questions: readonly SingleChoiceQuestion[]): void {
     this.#questionList = Object.freeze([...questions])
   }
