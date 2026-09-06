@@ -10,7 +10,7 @@ export default {
     file: 'dist/index.js',
     format: 'es',
     sourcemap: true,
-    intro: `var atob = typeof globalThis.atob === 'function' ? globalThis.atob.bind(globalThis) : function (input) {
+    intro: `var atob = typeof globalThis !== 'undefined' && typeof globalThis.atob === 'function' ? globalThis.atob.bind(globalThis) : function (input) {
   var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
   var output = ''
   var buffer = 0

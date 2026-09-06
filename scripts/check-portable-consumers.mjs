@@ -59,7 +59,7 @@ try {
       "import { readFile } from 'node:fs/promises'",
       "import { runPortableFixture } from './portable-fixture.mjs'",
       "const source = await readFile('./package/dist/index.js', 'utf8')",
-      "const context = vm.createContext({ jsep: { parse: () => { throw new Error('host jsep used') } } })",
+      "const context = vm.createContext({ globalThis: undefined, jsep: { parse: () => { throw new Error('host jsep used') } } })",
       "const module = new vm.SourceTextModule(source, { context, identifier: 'wj-core' })",
       "await module.link(() => { throw new Error('unexpected external import') })",
       'await module.evaluate()',
