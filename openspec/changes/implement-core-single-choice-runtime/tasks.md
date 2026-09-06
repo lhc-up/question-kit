@@ -23,12 +23,12 @@
 ## 4. HTML 语义解析与 Blank 兼容
 
 - [x] 4.1 将 `parse5@8.0.1` 精确锁定为私有 bundle allowlist 依赖并更新 lockfile、许可证和依赖审计基线
-- [ ] 4.2 编写 P0S2-T069-T073、T097-T102 的 HTML fragment、跨平台、职责分离、资源上限和第三方 AST 隔离 RED
+- [x] 4.2 编写 P0S2-T069-T073、T097-T102 的 HTML fragment、跨平台、职责分离、资源上限和第三方 AST 隔离 RED
 - [x] 4.3 实现有界 `parseStemModel()`：parseFragment、Core AST visitor、inputFrameBoxElement/inputid/data 白名单提取和稳定 diagnostics
 - [x] 4.4 编写 P0S2-T081-T084 的六类填空、allowEmpty 优先级、历史字段映射和原子约束 RED
 - [x] 4.5 实现 BlankDefinition 判别联合和 Blank Compatibility Adapter，覆盖 isNull、maxCharacter、min/max、小数位、decimalNum 与 selectList
 - [x] 4.6 实现六类原子填空校验，确保逻辑不依赖 DOM maxlength、控件状态或呈现字段
-- [ ] 4.7 增加畸形 HTML、实体、大小写属性、script/事件属性、原型键和超限输入的安全/模糊回归
+- [x] 4.7 增加畸形 HTML、实体、大小写属性、script/事件属性、原型键和超限输入的安全/模糊回归
 
 ## 5. 跨空规则编译与求值
 
@@ -38,8 +38,8 @@
 - [x] 5.4 实现 `compileBlankRelations()`：jsep parse、Core AST 白名单转换、稳定 RuleId、合法 rules 子集和全部结构化 issues
 - [x] 5.5 实现 `evaluateBlankRelations()`，覆盖固定数值语义、缺值、动态除零、NaN/Infinity、非布尔结果和全部失败集合
 - [x] 5.6 编写并实现 P0S2-T091-T092 的原子优先、参与范围、全部 relation issues、paths 和 legal answer 过滤逻辑
-- [ ] 5.7 编写 P0S2-T089-T090、T093-T095 的出题硬门禁参考消费者、运行时脏规则降级、跨平台复用、旧新对拍及宿主 parser 隔离验证
-- [ ] 5.8 增加跨空表达式属性、模糊、变异和资源耗尽测试，证明无 eval/new Function/mathjs 动态执行或死循环
+- [x] 5.7 编写 P0S2-T089-T090、T093-T095 的出题硬门禁参考消费者、运行时脏规则降级、跨平台复用、旧新对拍及宿主 parser 隔离验证
+- [x] 5.8 增加跨空表达式属性、模糊、变异和资源耗尽测试，证明无 eval/new Function/mathjs 动态执行或死循环
 
 ## 6. 单选题答案与校验
 
@@ -76,8 +76,8 @@
 
 ## 10. 诊断、异常与公共契约
 
-- [ ] 10.1 编写 P0S2-T049-T056 的失败通道、diagnostic 结构、无累计/全局事件、无 DOM 依赖、公共导出和 tarball 消费 RED
-- [ ] 10.2 完成 ValidationIssue、CoreDiagnostic、命令结果和不可恢复异常的类型与出口隔离
+- [x] 10.1 编写 P0S2-T049-T056 的失败通道、diagnostic 结构、无累计/全局事件、无 DOM 依赖、公共导出和 tarball 消费 RED
+- [x] 10.2 完成 ValidationIssue、CoreDiagnostic、命令结果和不可恢复异常的类型与出口隔离
 - [x] 10.3 收敛包根 exports 和 `.d.ts`，确保只公开冻结 API，不泄漏 Factory registry、第三方 AST、RuleEngine 图或事务内部类型
 - [x] 10.4 更新 README、CHANGELOG、API baseline 和最小 Node 消费示例，文档调用由实际 tarball 测试执行
 
@@ -87,12 +87,12 @@
 - [x] 11.2 增加完整 Rollup 输出 ES2015 转换，保持 ESM/sourcemap 且不注入 core-js 或全局 polyfill
 - [x] 11.3 实现 P0S2-T103 的最终 tarball 语法检查和移除输出转换的负向故障样本
 - [x] 11.4 扩展 dependency/license/bundle graph/publint/package smoke 门禁，覆盖两项私有依赖、传递依赖和公开声明隔离
-- [ ] 11.5 建立隔离 Node、浏览器和小程序兼容消费者，执行 P0S2-T054-T056、T071、T073、T093、T098-T101 的同 fixture 对拍
+- [x] 11.5 建立隔离 Node、浏览器和小程序兼容消费者，执行 P0S2-T054-T056、T071、T073、T093、T098-T101 的同 fixture 对拍
 
 ## 12. 最终保真与交付
 
-- [ ] 12.1 执行全部 99 个适用 P0S2 测试并生成测试台账，明确 T003/T024/T037/T038 的替代依据且无 skip/pending/fail
-- [ ] 12.2 运行 lint、format check、typecheck、unit、mutation/fuzz、build、API、dependency/license、npm pack 和全部隔离消费者门禁
-- [ ] 12.3 对 P0S2-R001-R046、七份 capability specs、实现文件和 P0S2-T001-T103 做双向保真审计，修复所有缺口
-- [ ] 12.4 在干净工作树和全新安装环境复跑最终 tarball，记录提交、包哈希、测试数量、阻塞外部项和可恢复故障证据
-- [ ] 12.5 更新 OpenSpec tasks、追踪矩阵和当前进度，只在证据齐全且无未解释失败时提交 Step 2 完成确认
+- [x] 12.1 执行全部 99 个适用 P0S2 测试并生成测试台账，明确 T003/T024/T037/T038 的替代依据且无 skip/pending/fail
+- [x] 12.2 运行 lint、format check、typecheck、unit、mutation/fuzz、build、API、dependency/license、npm pack 和全部隔离消费者门禁
+- [x] 12.3 对 P0S2-R001-R046、七份 capability specs、实现文件和 P0S2-T001-T103 做双向保真审计，修复所有缺口
+- [x] 12.4 在干净工作树和全新安装环境复跑最终 tarball，记录提交、包哈希、测试数量、阻塞外部项和可恢复故障证据
+- [x] 12.5 更新 OpenSpec tasks、追踪矩阵和当前进度，只在证据齐全且无未解释失败时提交 Step 2 完成确认

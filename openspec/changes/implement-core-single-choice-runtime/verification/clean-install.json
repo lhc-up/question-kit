@@ -1,0 +1,47 @@
+{
+  "format": "wj-step2-clean-install/v1",
+  "status": "pass",
+  "environment": {
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "method": "local clean clone, npm ci, npm run verify"
+  },
+  "source": {
+    "repository": "wj-core",
+    "commit": "09a338b4c6e49ad43af385738461048daa1b145a",
+    "cleanWorktree": true
+  },
+  "tests": {
+    "vitestFiles": 19,
+    "vitestCases": 116,
+    "applicableIds": 99,
+    "supersededIds": 4,
+    "skipped": 0,
+    "pending": 0,
+    "failed": 0
+  },
+  "consumers": ["node", "chromium", "mini-program-vm"],
+  "tarball": {
+    "filename": "liyun-fe-wj-core-0.0.0.tgz",
+    "size": 287735,
+    "unpackedSize": 1392558,
+    "entryCount": 6,
+    "shasum": "f38d78b0ff60b5c996661c83daa1b2e8c94530bf",
+    "integrity": "sha512-W7kjq0iYaEk/ojaxNaHKuhMxqfexCaySh2pwh+UclIQ/uZweBjEhxNFqCGrM0WbSpy9riEvS/dHhG9i5yYFDLg=="
+  },
+  "externalBlockers": [
+    "The package remains private and UNLICENSED until public release approval.",
+    "No approved company license allowlist or exception register is configured.",
+    "Public npm scope permission and 2FA publication were not exercised.",
+    "Remote CI and branch protection remain external to this local verification."
+  ],
+  "recoveredFailures": [
+    "Parallel package gates collided on the shared staging directory; final gates run sequentially.",
+    "The bundled entity decoder required atob; a local non-global fallback was added.",
+    "The fallback initially assumed globalThis; a no-globalThis mini-program VM regression now guards it."
+  ],
+  "temporaryCleanup": {
+    "status": "blocked-by-execution-policy",
+    "path": "C:/Users/haoluo2/AppData/Local/Temp/wj-core-final-32915765de734ca7a2057945f04f6408"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "wj-step2-fidelity/v1",
+  "status": "pass",
+  "capabilities": [
+    {
+      "id": "cross-question-rule-runtime",
+      "implementation": [
+        "src/rules/compatibility.ts",
+        "src/rules/engine.ts",
+        "src/model/paper.ts"
+      ]
+    },
+    {
+      "id": "paper-derived-state-and-snapshot",
+      "implementation": [
+        "src/runtime/progress.ts",
+        "src/runtime/clock.ts",
+        "src/runtime/snapshot.ts",
+        "src/model/paper.ts"
+      ]
+    },
+    {
+      "id": "paper-schema-ingestion",
+      "implementation": [
+        "src/schema/types.ts",
+        "src/normalization/paper.ts",
+        "src/diagnostics/types.ts"
+      ]
+    },
+    {
+      "id": "paper-transaction-events",
+      "implementation": [
+        "src/runtime/events.ts",
+        "src/model/paper.ts"
+      ]
+    },
+    {
+      "id": "question-tree-schema-tools",
+      "implementation": [
+        "src/traversal/questions.ts"
+      ]
+    },
+    {
+      "id": "single-choice-answer-runtime",
+      "implementation": [
+        "src/questions/single-choice/model.ts",
+        "src/model/paper.ts"
+      ]
+    },
+    {
+      "id": "stem-blank-runtime",
+      "implementation": [
+        "src/stem/html/parse-stem-model.ts",
+        "src/stem/blank/validate.ts",
+        "src/stem/relation/relations.ts"
+      ]
+    }
+  ],
+  "requirements": {
+    "expected": 46,
+    "specs": 46,
+    "traceability": 46,
+    "matrix": 46
+  },
+  "tests": {
+    "totalIds": 103,
+    "applicable": 99,
+    "executable": 99,
+    "superseded": 4
+  },
+  "runtimeExports": [
+    "QuestionType",
+    "compileBlankRelations",
+    "createPaper",
+    "evaluateBlankRelations",
+    "parseStemModel",
+    "removeQuestionsByType",
+    "visitQuestions"
+  ]
+}

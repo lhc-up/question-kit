@@ -1,8 +1,8 @@
 # 03 Core 单选题追踪矩阵
 
-> 状态：已冻结。项目负责人于 2026-09-05 确认；后续 OpenSpec Scenario、Task 和实现测试必须保持本矩阵的稳定编号与覆盖关系。
+> 状态：设计已冻结，Step 2 本地实现于 2026-09-06 完成 63/63 tasks；后续 OpenSpec 归档、宿主接入和新增回归必须保持本矩阵的稳定编号与覆盖关系。
 
-本文证明 Step 2 Core（单选题）的架构约束、详细设计、可观察需求和测试设计之间双向闭合。OpenSpec change 尚未创建；后续 Scenario、Task 和可执行测试必须继续使用本矩阵中的稳定编号。
+本文证明 Step 2 Core（单选题）的架构约束、详细设计、可观察需求和测试设计之间双向闭合。OpenSpec change `implement-core-single-choice-runtime` 已创建并进入最终实现验收；Scenario、Task 和可执行测试继续使用本矩阵中的稳定编号。
 
 ## 1. 编号规则
 
@@ -175,3 +175,12 @@ P0S2-TASKxxx OpenSpec Task，propose 时建立
 - 同根因场景可以参数化，但失败事件到测试编号的映射不能丢失。
 - 契约变更导致测试替代时保留原编号和替代理由，新测试使用新编号。
 - 每次发布检查矩阵中的适用测试均存在且执行；缺失、跳过或无归因失败阻断发布。
+
+## 9. 实现验收证据
+
+- `wj-core` 最终实现提交：`09a338b4c6e49ad43af385738461048daa1b145a`。
+- OpenSpec 机械保真：7 个 capability、46 个 Requirement、99 个适用测试编号和 7 个 runtime exports 全部闭合，详见 change 内 `verification/fidelity.json`。
+- 测试台账：99 pass、4 superseded、0 skip/pending/fail；Vitest 实际执行 19 个文件、116 个测试。
+- 干净安装：独立 clone 执行 `npm ci` 与完整 `npm run verify` 退出 0；Node、Chromium、小程序 VM 消费相同 tarball 并得到一致结果。
+- 最终 tarball：`liyun-fe-wj-core-0.0.0.tgz`，SHA-1 `f38d78b0ff60b5c996661c83daa1b2e8c94530bf`，287735 bytes、6 个文件。
+- 公共发布外部门禁仍保持阻塞并单独记录，不影响本矩阵对 Step 2 本地实现行为的完成判定。
