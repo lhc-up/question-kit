@@ -116,9 +116,11 @@ export const dependencyPolicy = {
     expectedLicense: 'MIT',
   },
   playwright: {
-    purpose: 'Verify real rendering in the three isolated consumer fixtures.',
+    purpose:
+      'Run the isolated Chromium consumer for the framework-neutral Core tarball.',
     alternatives:
-      'DOM emulation cannot validate webpack output in a real browser.',
+      'Node DOM emulation cannot prove that the final ESM bundle loads in a real browser.',
+    expectedLicense: 'Apache-2.0',
   },
   parse5: {
     purpose:

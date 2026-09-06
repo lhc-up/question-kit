@@ -21,10 +21,12 @@ const stages = Object.freeze([
   'check:dependencies',
   'check:question-tree-architecture',
   'check:step2-traceability',
+  'check:step2-test-ledger',
   'check:api',
   'check:api:compatibility',
   'check:yalc',
   'package:smoke',
+  'check:portable-consumers',
 ])
 
 if (!npmCli) {
