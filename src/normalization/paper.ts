@@ -109,5 +109,10 @@ export function createPaper(
     pages.push(new Page(pageId, questions))
   }
 
-  return new Paper(pages, diagnostics, normalizedOptions.hiddenAnswerPolicy)
+  return new Paper(
+    pages,
+    diagnostics,
+    normalizedOptions.hiddenAnswerPolicy,
+    normalizedOptions.initialTimestamp,
+  )
 }

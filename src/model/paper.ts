@@ -10,12 +10,25 @@ import {
   calculateProgress,
   type ProgressSnapshot,
 } from '../runtime/progress.js'
+import { Clock } from '../runtime/clock.js'
+import type {
+  PaperEvent,
+  PaperEventMap,
+  PaperEventType,
+  Unsubscribe,
+} from '../runtime/events.js'
+import type {
+  PaperSnapshot,
+  QuestionSnapshot,
+  RestoreSnapshotResult,
+} from '../runtime/snapshot.js'
 import type {
   HiddenAnswerPolicy,
   OptionId,
   QuestionId,
 } from '../schema/types.js'
 import { freezeDeep } from '../shared/immutable.js'
+import { cloneDeep } from '../shared/immutable.js'
 import type { Page } from './page.js'
 
 export type AnswerMap = Record<QuestionId, QuestionAnswer>
@@ -48,6 +61,19 @@ interface IndexedQuestion {
   readonly question: Page['questionList'][number]
 }
 
+type EventListener = (event: PaperEvent) => void
+
+interface ObservableState {
+  readonly pageOrder: readonly string[]
+  readonly questionOrder: readonly string[]
+  readonly questionsByPage: ReadonlyMap<string, string>
+  readonly optionsByQuestion: ReadonlyMap<string, string>
+  readonly pageByQuestion: ReadonlyMap<string, string>
+  readonly answers: ReadonlyMap<string, string>
+  readonly questionStates: ReadonlyMap<string, string>
+  readonly progressByPage: ReadonlyMap<string, string>
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -59,14 +85,21 @@ export class Paper {
   #ruleEngine: RuleEngine
   readonly #hiddenAnswerPolicy: HiddenAnswerPolicy
   #hasRules: boolean
+  readonly #clock: Clock
+  readonly #listeners = new Map<PaperEventType | '*', Set<EventListener>>()
+  #disposed = false
+  #notifying = false
+  readonly #queuedCommands: (() => void)[] = []
 
   constructor(
     pageList: readonly Page[],
     diagnostics: readonly CoreDiagnostic[],
     hiddenAnswerPolicy: HiddenAnswerPolicy,
+    initialTimestamp: number,
   ) {
     this.#pageList = Object.freeze([...pageList])
     this.#hiddenAnswerPolicy = hiddenAnswerPolicy
+    this.#clock = new Clock(initialTimestamp)
     const questionsById = new Map<QuestionId, IndexedQuestion>()
     for (const page of this.#pageList) {
       for (const question of page.questionList) {
@@ -110,6 +143,193 @@ export class Paper {
     return Object.freeze([...this.#pageList])
   }
 
+  subscribe<K extends PaperEventType>(
+    type: K,
+    listener: (event: Readonly<PaperEventMap[K]>) => void,
+  ): Unsubscribe
+  subscribe(
+    type: '*',
+    listener: (event: Readonly<PaperEvent>) => void,
+  ): Unsubscribe
+  subscribe(type: PaperEventType | '*', listener: EventListener): Unsubscribe {
+    const types: readonly (PaperEventType | '*')[] = [
+      'answerChange',
+      'questionStateChange',
+      'progressChange',
+      'structureChange',
+      '*',
+    ]
+    if (!types.includes(type)) throw new TypeError('unknown Paper event type')
+    if (typeof listener !== 'function') {
+      throw new TypeError('Paper event listener must be a function')
+    }
+    if (this.#disposed) return () => undefined
+    let listeners = this.#listeners.get(type)
+    if (listeners === undefined) {
+      listeners = new Set()
+      this.#listeners.set(type, listeners)
+    }
+    listeners.add(listener)
+    let active = true
+    return () => {
+      if (!active) return
+      active = false
+      listeners?.delete(listener)
+    }
+  }
+
+  createSnapshot(): PaperSnapshot {
+    return cloneDeep({
+      timestamp: this.#clock.now(),
+      pageList: this.#pageList.map((page) => ({
+        pageId: page.pageId,
+        questionList: page.questionList.map((question) => {
+          const answer = question.getAnswer()
+          return {
+            id: question.id,
+            ...(answer === undefined ? {} : { answer }),
+            optionIdList: question.optionList.map(({ id }) => id),
+          }
+        }),
+      })),
+    })
+  }
+
+  restoreSnapshot(snapshot: PaperSnapshot): RestoreSnapshotResult {
+    if (!isRecord(snapshot) || !Array.isArray(snapshot.pageList)) {
+      throw new TypeError('snapshot must contain a pageList array')
+    }
+    if (!Number.isFinite(snapshot.timestamp)) {
+      throw new TypeError('snapshot timestamp must be finite')
+    }
+    if (this.#notifying) {
+      const queuedSnapshot = cloneDeep(snapshot)
+      this.#queuedCommands.push(() => {
+        this.restoreSnapshot(queuedSnapshot)
+      })
+      return freezeDeep({ structureRestored: false, diagnostics: [] })
+    }
+    const before = this.captureObservableState()
+
+    const diagnostics: CoreDiagnostic[] = []
+    const snapshotPages = snapshot.pageList.filter(
+      (page): page is PaperSnapshot['pageList'][number] =>
+        isRecord(page) &&
+        typeof page.pageId === 'string' &&
+        Array.isArray(page.questionList),
+    )
+    const currentPagesById = new Map(
+      this.#pageList.map((page) => [page.pageId, page]),
+    )
+    const snapshotPagesById = new Map(
+      snapshotPages.map((page) => [page.pageId, page]),
+    )
+    const structureRestored =
+      snapshotPages.length === this.#pageList.length &&
+      snapshotPagesById.size === currentPagesById.size &&
+      this.#pageList.every((page) => {
+        const snapshotPage = snapshotPagesById.get(page.pageId)
+        if (snapshotPage === undefined) return false
+        return sameStringSet(
+          page.questionList.map(({ id }) => id),
+          snapshotPage.questionList
+            .filter(isQuestionSnapshot)
+            .map(({ id }) => id),
+        )
+      })
+
+    if (structureRestored) {
+      const nextPages = snapshotPages.map(
+        ({ pageId }) => currentPagesById.get(pageId) as Page,
+      )
+      for (const snapshotPage of snapshotPages) {
+        const page = currentPagesById.get(snapshotPage.pageId) as Page
+        const byId = new Map(
+          page.questionList.map((question) => [question.id, question]),
+        )
+        page.reorderQuestions(
+          snapshotPage.questionList
+            .filter(isQuestionSnapshot)
+            .map(({ id }) => byId.get(id) as Page['questionList'][number]),
+        )
+      }
+      this.#pageList = Object.freeze(nextPages)
+    } else {
+      diagnostics.push(
+        diagnostic(
+          'snapshot-structure-mismatch',
+          'snapshot page or question structure does not match',
+          ['pageList'],
+        ),
+      )
+    }
+
+    const snapshotQuestions = new Map<string, QuestionSnapshot>()
+    for (const page of snapshotPages) {
+      for (const question of page.questionList) {
+        if (isQuestionSnapshot(question))
+          snapshotQuestions.set(question.id, question)
+      }
+    }
+    for (const question of this.currentQuestions()) {
+      const saved = snapshotQuestions.get(question.id)
+      if (saved === undefined) continue
+      if (saved.optionIdList !== undefined) {
+        if (!Array.isArray(saved.optionIdList)) {
+          diagnostics.push(
+            diagnostic(
+              'invalid-snapshot-options',
+              'snapshot optionIdList must be an array',
+              ['questions', question.id, 'optionIdList'],
+              { questionId: question.id },
+            ),
+          )
+        } else {
+          const currentIds = question.optionList.map(({ id }) => id)
+          const currentSet = new Set(currentIds)
+          const known: string[] = []
+          for (let index = 0; index < saved.optionIdList.length; index += 1) {
+            const optionId = saved.optionIdList[index]
+            if (typeof optionId !== 'string' || !currentSet.has(optionId)) {
+              diagnostics.push(
+                diagnostic(
+                  'unknown-snapshot-option',
+                  'snapshot option does not exist in the current question',
+                  ['questions', question.id, 'optionIdList', index],
+                  { questionId: question.id },
+                ),
+              )
+              continue
+            }
+            if (!known.includes(optionId)) known.push(optionId)
+          }
+          question.reorderOptions([
+            ...known,
+            ...currentIds.filter((id) => !known.includes(id)),
+          ])
+        }
+      }
+      if (saved.answer === undefined) question.clearAnswerLocally()
+      else {
+        const result = question.applyAnswer(saved.answer)
+        const pageId = this.#questionsById.get(question.id)?.pageId
+        for (const item of result.diagnostics) {
+          diagnostics.push(
+            freezeDeep({
+              ...item,
+              ...(pageId === undefined ? {} : { pageId }),
+              questionId: question.id,
+            }),
+          )
+        }
+      }
+    }
+    diagnostics.push(...this.recomputeRules())
+    const result = freezeDeep({ structureRestored, diagnostics })
+    this.emitChanges(before)
+    return result
+  }
+
   getAnswers(options: GetAnswersOptions = {}): AnswerMap {
     return this.collectAnswers(options, false)
   }
@@ -127,7 +347,14 @@ export class Paper {
   }
 
   removeAllRules(): StructureOperationResult {
+    if (this.#notifying) {
+      this.#queuedCommands.push(() => {
+        this.removeAllRules()
+      })
+      return freezeDeep({ changed: false })
+    }
     if (!this.#hasRules) return freezeDeep({ changed: false })
+    const before = this.captureObservableState()
     for (const question of this.currentQuestions()) question.removeRules()
     this.#hasRules = false
     this.#ruleEngine = createRuleEngine({
@@ -138,11 +365,28 @@ export class Paper {
       sources: [],
     })
     this.recomputeRules()
+    this.emitChanges(before)
     return freezeDeep({ changed: true })
   }
 
   shuffle(options: PaperShuffleOptions): StructureOperationResult {
     validateShuffleOptions(options)
+    if (this.#notifying) {
+      const queuedOptions: PaperShuffleOptions = {
+        page: options.page,
+        question: options.question,
+        option: options.option,
+        ...(options.random === undefined ? {} : { random: options.random }),
+        ...(options.excludeQuestionIds === undefined
+          ? {}
+          : { excludeQuestionIds: [...options.excludeQuestionIds] }),
+      }
+      this.#queuedCommands.push(() => {
+        this.shuffle(queuedOptions)
+      })
+      return freezeDeep({ changed: false })
+    }
+    const before = this.captureObservableState()
     const random = options.random ?? Math.random
     const excluded = new Set(options.excludeQuestionIds ?? [])
     const nextPages = options.page
@@ -194,10 +438,18 @@ export class Paper {
     }
     this.#pageList = Object.freeze(nextPages)
     this.recomputeRules()
+    this.emitChanges(before)
     return freezeDeep({ changed: true })
   }
 
   moveExamplesToFront(): StructureOperationResult {
+    if (this.#notifying) {
+      this.#queuedCommands.push(() => {
+        this.moveExamplesToFront()
+      })
+      return freezeDeep({ changed: false })
+    }
+    const before = this.captureObservableState()
     const replacements = new Map<
       Page,
       readonly Page['questionList'][number][]
@@ -213,20 +465,37 @@ export class Paper {
       page.reorderQuestions(questions)
     }
     this.recomputeRules()
+    this.emitChanges(before)
     return freezeDeep({ changed: true })
   }
 
   removeEmptyPages(): StructureOperationResult {
+    if (this.#notifying) {
+      this.#queuedCommands.push(() => {
+        this.removeEmptyPages()
+      })
+      return freezeDeep({ changed: false })
+    }
+    const before = this.captureObservableState()
     const next = this.#pageList.filter((page) => page.questionList.length > 0)
     if (next.length === this.#pageList.length) {
       return freezeDeep({ changed: false })
     }
     this.#pageList = Object.freeze(next)
     this.recomputeRules()
+    this.emitChanges(before)
     return freezeDeep({ changed: true })
   }
 
   setAnswers(answerMap: AnswerMap): AnswerCommandResult {
+    if (this.#notifying) {
+      const queuedAnswers = cloneDeep(answerMap)
+      this.#queuedCommands.push(() => {
+        this.setAnswers(queuedAnswers)
+      })
+      return freezeDeep({ diagnostics: [] })
+    }
+    const before = this.captureObservableState()
     for (const { question } of this.#questionsById.values()) {
       question.clearAnswerLocally()
     }
@@ -237,7 +506,9 @@ export class Paper {
         diagnostic('invalid-answer-map', 'answer map must be an object', []),
       )
       diagnostics.push(...this.recomputeRules())
-      return freezeDeep({ diagnostics })
+      const result = freezeDeep({ diagnostics })
+      this.emitChanges(before)
+      return result
     }
 
     for (const questionId of Object.keys(answerMap)) {
@@ -265,7 +536,9 @@ export class Paper {
       }
     }
     diagnostics.push(...this.recomputeRules())
-    return freezeDeep({ diagnostics })
+    const result = freezeDeep({ diagnostics })
+    this.emitChanges(before)
+    return result
   }
 
   validate(): PaperValidationResult {
@@ -288,7 +561,9 @@ export class Paper {
   }
 
   dispose(): void {
-    // Runtime-owned resources are added by their feature slices.
+    this.#disposed = true
+    this.#listeners.clear()
+    this.#queuedCommands.length = 0
   }
 
   private collectAnswers(
@@ -318,13 +593,23 @@ export class Paper {
     questionId: QuestionId,
     answer: QuestionAnswer | undefined,
   ): AnswerCommandResult {
+    if (this.#notifying) {
+      const queuedAnswer = answer === undefined ? undefined : cloneDeep(answer)
+      this.#queuedCommands.push(() => {
+        this.setQuestionAnswer(questionId, queuedAnswer)
+      })
+      return freezeDeep({ diagnostics: [] })
+    }
+    const before = this.captureObservableState()
     const indexed = this.#questionsById.get(questionId)
     if (indexed === undefined) {
       throw new Error('attached question is missing from its Paper')
     }
     const result = indexed.question.applyAnswer(answer)
     const diagnostics = [...result.diagnostics, ...this.recomputeRules()]
-    return freezeDeep({ diagnostics })
+    const commandResult = freezeDeep({ diagnostics })
+    this.emitChanges(before)
+    return commandResult
   }
 
   private recomputeRules(): readonly CoreDiagnostic[] {
@@ -405,6 +690,161 @@ export class Paper {
   private currentQuestions(): Page['questionList'][number][] {
     return this.#pageList.flatMap((page) => [...page.questionList])
   }
+
+  private captureObservableState(): ObservableState {
+    const pageOrder = this.#pageList.map(({ pageId }) => pageId)
+    const questionOrder: string[] = []
+    const questionsByPage = new Map<string, string>()
+    const optionsByQuestion = new Map<string, string>()
+    const pageByQuestion = new Map<string, string>()
+    const answers = new Map<string, string>()
+    const questionStates = new Map<string, string>()
+    const progressByPage = new Map<string, string>()
+    for (const page of this.#pageList) {
+      questionsByPage.set(
+        page.pageId,
+        JSON.stringify(page.questionList.map(({ id }) => id)),
+      )
+      progressByPage.set(page.pageId, JSON.stringify(page.getProgress()))
+      for (const question of page.questionList) {
+        questionOrder.push(question.id)
+        pageByQuestion.set(question.id, page.pageId)
+        optionsByQuestion.set(
+          question.id,
+          JSON.stringify(question.optionList.map(({ id }) => id)),
+        )
+        answers.set(question.id, JSON.stringify(question.getAnswer()))
+        questionStates.set(
+          question.id,
+          JSON.stringify({
+            visible: question.visible,
+            disabled: question.optionList
+              .filter(({ disabled }) => disabled)
+              .map(({ id }) => id),
+            complete: question.isComplete(),
+            participating:
+              question.visible &&
+              question.answerable &&
+              !question.isExample &&
+              (question.required || question.isAnswered()),
+            autoIndex: question.autoIndex,
+          }),
+        )
+      }
+    }
+    return {
+      pageOrder,
+      questionOrder,
+      questionsByPage,
+      optionsByQuestion,
+      pageByQuestion,
+      answers,
+      questionStates,
+      progressByPage,
+    }
+  }
+
+  private emitChanges(before: ObservableState): void {
+    if (this.#disposed || this.#listeners.size === 0) return
+    const after = this.captureObservableState()
+    const stableQuestionIds = stableIds(
+      after.questionOrder,
+      before.questionOrder,
+    )
+    const stablePageIds = stableIds(after.pageOrder, before.pageOrder)
+    const answerIds = stableQuestionIds.filter(
+      (id) => before.answers.get(id) !== after.answers.get(id),
+    )
+    const questionStateIds = stableQuestionIds.filter(
+      (id) => before.questionStates.get(id) !== after.questionStates.get(id),
+    )
+    const progressPageIds = stablePageIds.filter(
+      (id) => before.progressByPage.get(id) !== after.progressByPage.get(id),
+    )
+
+    const pageOrderChanged =
+      JSON.stringify(before.pageOrder) !== JSON.stringify(after.pageOrder)
+    const structurePageIds = stablePageIds.filter(
+      (id) =>
+        pageOrderChanged ||
+        before.questionsByPage.get(id) !== after.questionsByPage.get(id),
+    )
+    const structureQuestionIds = stableQuestionIds.filter((id) => {
+      const beforePage = before.pageByQuestion.get(id)
+      const afterPage = after.pageByQuestion.get(id)
+      return (
+        pageOrderChanged ||
+        beforePage !== afterPage ||
+        before.questionsByPage.get(beforePage ?? '') !==
+          after.questionsByPage.get(afterPage ?? '') ||
+        before.optionsByQuestion.get(id) !== after.optionsByQuestion.get(id)
+      )
+    })
+    for (const id of structureQuestionIds) {
+      const pageId =
+        after.pageByQuestion.get(id) ?? before.pageByQuestion.get(id)
+      if (pageId !== undefined && !structurePageIds.includes(pageId)) {
+        structurePageIds.push(pageId)
+      }
+    }
+
+    const events: PaperEvent[] = []
+    if (structurePageIds.length > 0 || structureQuestionIds.length > 0) {
+      events.push(
+        freezeDeep({
+          type: 'structureChange',
+          pageIds: structurePageIds,
+          questionIds: structureQuestionIds,
+        }),
+      )
+    }
+    if (answerIds.length > 0) {
+      events.push(freezeDeep({ type: 'answerChange', questionIds: answerIds }))
+    }
+    if (questionStateIds.length > 0) {
+      events.push(
+        freezeDeep({
+          type: 'questionStateChange',
+          questionIds: questionStateIds,
+        }),
+      )
+    }
+    if (progressPageIds.length > 0) {
+      events.push(
+        freezeDeep({ type: 'progressChange', pageIds: progressPageIds }),
+      )
+    }
+    if (events.length === 0) return
+
+    const snapshots = new Map<PaperEventType | '*', readonly EventListener[]>()
+    for (const [type, listeners] of this.#listeners) {
+      snapshots.set(type, [...listeners])
+    }
+    let firstError: unknown
+    this.#notifying = true
+    try {
+      for (const event of events) {
+        const listeners = [
+          ...(snapshots.get(event.type) ?? []),
+          ...(snapshots.get('*') ?? []),
+        ]
+        for (const listener of listeners) {
+          try {
+            listener(event)
+          } catch (error) {
+            firstError ??= error
+          }
+        }
+      }
+    } finally {
+      this.#notifying = false
+    }
+    while (this.#queuedCommands.length > 0 && !this.#disposed) {
+      const command = this.#queuedCommands.shift() as () => void
+      command()
+    }
+    if (firstError !== undefined) throw firstError
+  }
 }
 
 function validateShuffleOptions(options: PaperShuffleOptions): void {
@@ -445,4 +885,27 @@ function sameOrder<T>(left: readonly T[], right: readonly T[]): boolean {
     left.length === right.length &&
     left.every((item, index) => item === right[index])
   )
+}
+
+function isQuestionSnapshot(value: unknown): value is QuestionSnapshot {
+  return isRecord(value) && typeof value.id === 'string'
+}
+
+function sameStringSet(
+  left: readonly string[],
+  right: readonly string[],
+): boolean {
+  return (
+    left.length === right.length &&
+    new Set(left).size === left.length &&
+    new Set(right).size === right.length &&
+    left.every((id) => right.includes(id))
+  )
+}
+
+function stableIds(
+  current: readonly string[],
+  previous: readonly string[],
+): string[] {
+  return [...current, ...previous.filter((id) => !current.includes(id))]
 }

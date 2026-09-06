@@ -47,6 +47,22 @@ export type {
 export type { QuestionPath, QuestionVisitor } from './traversal/questions.js'
 export type { ProgressSnapshot } from './runtime/progress.js'
 export type {
+  AnswerChangeEvent,
+  PaperEvent,
+  PaperEventMap,
+  PaperEventType,
+  ProgressChangeEvent,
+  QuestionStateChangeEvent,
+  StructureChangeEvent,
+  Unsubscribe,
+} from './runtime/events.js'
+export type {
+  PageSnapshot,
+  PaperSnapshot,
+  QuestionSnapshot,
+  RestoreSnapshotResult,
+} from './runtime/snapshot.js'
+export type {
   BlankArithmeticExpression,
   BlankArithmeticOperator,
   BlankComparisonExpression,
