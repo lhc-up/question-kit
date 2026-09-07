@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import { runInThisContext } from 'node:vm'
 import { JSDOM } from 'jsdom'
 
 const dom = new JSDOM('<div id="app"></div>', { url: 'http://localhost/' })
@@ -11,7 +13,12 @@ Object.assign(globalThis, {
 })
 Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator })
 
-await import('./src/main.js')
+const bundle = await readFile(
+  new URL('dist/bundle.js', import.meta.url),
+  'utf8',
+)
+runInThisContext(bundle, { filename: 'dist/bundle.js' })
+await new Promise((resolve) => setTimeout(resolve, 0))
 const rendered = document.querySelector('[contenteditable="true"]')
 if (!rendered || !rendered.innerHTML.includes('Hello from Tiptap')) {
   throw new Error('Vue 2.6 editor did not render Tiptap content')

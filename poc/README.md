@@ -20,6 +20,13 @@ Each smoke command was run from the existing fixture `node_modules` and complete
 within the 30-second limit. Each `npm ls --all --json prosemirror-model` result
 had no `problems` entries and a single resolved model version.
 
+The compatibility test runs each fixture's `npm run build` before `npm run smoke`.
+The smoke script executes the generated `dist/bundle.js` in JSDOM and verifies
+that it mounts an editor containing `Hello from Tiptap`; each fixture's
+`src/main.js` is the webpack entry used to produce that bundle. The same test
+separately reads `dist/bundle.js` and asserts the marker is present. A direct
+post-run check also found all three bundles present with that marker.
+
 ## Verification context
 
 - Node: `v22.15.1` (npm `10.9.2`)
@@ -30,5 +37,12 @@ had no `problems` entries and a single resolved model version.
 - `npm run typecheck`: pass
 - `npm run format:check`: pass
 - `git diff --check`: pass
-- Full `npm test` was not used as a gate; the Step 3 RED tests are expected to
-  remain failing until the compatibility implementation is complete.
+- `vitest run tests/step3/tiptap-compatibility.red.test.ts`: 2 passed; the
+  compatibility case runs `npm ci`, fixture builds, smoke checks, and
+  `npm ls --all --json prosemirror-model` successfully.
+- `npm test`: 8 total, 2 passed and 6 expected Step 3 RED failures
+- Root ESM tarball loading is BLOCKED/DEFERRED for this PoC: no
+  packed/published editor tarball is available in the fixture workspace, so
+  that path has not yet been exercised and no import result is claimed.
+- Full `npm test` remains non-gating because the Step 3 RED tests are expected
+  to fail until the compatibility implementation is complete.

@@ -1,11 +1,14 @@
 import { execFile } from 'node:child_process'
 import { access, readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { describe, expect, it } from 'vitest'
 
 const run = promisify(execFile)
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
-const root = new URL('../../', import.meta.url)
+const npmCli = process.env.npm_execpath
+if (!npmCli)
+  throw new Error('npm_execpath is required; run this test through npm')
+const commandTimeoutMs = 30_000
 
 const matrix = [
   {
@@ -57,24 +60,27 @@ describe('Tiptap consumer compatibility RED contract', () => {
       matrix.map(async (entry) => {
         const fixture = await fixturePath(entry.id)
         await access(new URL('package.json', fixture))
-        const cwd = fixture.pathname
+        const cwd = fileURLToPath(fixture)
+        const runOptions = { cwd, timeout: commandTimeoutMs }
 
         await run(
-          npm,
-          ['install', '--ignore-scripts', '--no-audit', '--no-fund'],
-          { cwd },
+          process.execPath,
+          [npmCli, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'],
+          runOptions,
         )
-        await run(npm, ['run', 'build'], {
-          cwd,
+        await run(process.execPath, [npmCli, 'run', 'build'], {
+          ...runOptions,
           env: { ...process.env, NODE_OPTIONS: '--openssl-legacy-provider' },
         })
-        await run(npm, ['run', 'smoke'], { cwd })
+        await run(process.execPath, [npmCli, 'run', 'smoke'], runOptions)
 
         const tree = JSON.parse(
           (
-            await run(npm, ['ls', '--all', '--json', 'prosemirror-model'], {
-              cwd,
-            })
+            await run(
+              process.execPath,
+              [npmCli, 'ls', '--all', '--json', 'prosemirror-model'],
+              runOptions,
+            )
           ).stdout,
         ) as { problems?: string[]; dependencies?: Record<string, NpmNode> }
         expect(tree.problems ?? []).toEqual([])
