@@ -1,4 +1,6 @@
-# RichText/editor Implementation Plan
+# RichText/editor Implementation Plan (superseded draft)
+
+> This work-package draft is retained for history. The authoritative execution plan is [`2026-09-07-richtext-editor-implementation-v2.md`](./2026-09-07-richtext-editor-implementation-v2.md), which separates foundation tasks from capability tasks.
 
 > **For the agent:** REQUIRED SUB-SKILL: Use `sp-executing-plans` to implement this plan task-by-task.
 
