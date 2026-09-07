@@ -10,6 +10,27 @@
 
 ---
 
+## Capability Mapping
+
+The 15 tasks below are implementation work packages, not a one-to-one mapping to the 61 inventory rows. Rows are grouped where they share one runtime boundary, schema, dependency, or verification gate.
+
+| Capability rows | Work package | Why grouped |
+|---|---|---|
+| RT-B001–RT-B010 | Tasks 3–5, 7 | Value contract, runtime, parser/serializer, modes, and bindings form one data-flow boundary |
+| RT-B011–RT-B024 | Tasks 6–7 | Text editing, formatting, history, clipboard, and Vue surfaces share the default runtime |
+| RT-B025–RT-B026 | Tasks 6–8 | Plain-text mode is an Editor concern; mobile/zoom and media state are renderer/resource concerns |
+| RT-X001–RT-X002, RT-X004–RT-X005 | Task 10 | Small document capabilities with independent commands and migration rules |
+| RT-X003 | Task 9 | Official TableKit has its own schema, commands, and structural verification |
+| RT-X006–RT-X013 | Tasks 6 and 8 | Default media document/rendering plus host resource lifecycle and attachments |
+| RT-Q001–RT-Q007 | Task 11 | One Core-backed `blank` capability with three mode renderers |
+| RT-Q008 | Task 12 | Coding is a `wj-ui` product surface over the blank renderer |
+| RT-H001 | Tasks 3 and 5 | Object persistence contract and serializer boundary |
+| RT-H002–RT-H004 | Task 8 | Upload, batch prefetch, resolver, and reload share the host service boundary |
+| RT-H005 | Tasks 4 and 14 | Capability selection is validated at runtime and published through package exports |
+| RT-C001–RT-C008 | No implementation task | Explicitly not planned; future demand requires a new design decision |
+
+The first version of this plan intentionally uses 15 work packages for review. Before execution, Tasks 6, 8, 10, 11, and 15 must be expanded into atomic 2–5 minute TDD tasks (one RED, one implementation, one verification, one commit boundary where appropriate). The work-package grouping must not be interpreted as permission to implement an entire capability family without intermediate tests.
+
 ## Execution Constraints
 
 - Work in the existing `editor` repository and update `wj-ui` only at its integration boundary.
