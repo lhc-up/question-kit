@@ -37,7 +37,7 @@ describe('static capability registry RED contract', () => {
     editor.dispose()
   })
 
-  it('RT-S3-T003 rejects duplicate capability ids before runtime starts', async () => {
+  it('RT-S3-T004 rejects duplicate capability ids before runtime starts', async () => {
     const api: Record<string, unknown> = await import('../../src/index.js')
     expect(api.createEditor).toBeTypeOf('function')
     if (typeof api.createEditor !== 'function') return
@@ -50,7 +50,7 @@ describe('static capability registry RED contract', () => {
     ).toThrow(/duplicate|capability|id/iu)
   })
 
-  it('RT-S3-T003 keeps capability registration static after creation', async () => {
+  it('RT-S3-T005 keeps capability registration static after creation', async () => {
     const api: Record<string, unknown> = await import('../../src/index.js')
     expect(api.createEditor).toBeTypeOf('function')
     if (typeof api.createEditor !== 'function') return

@@ -30,6 +30,38 @@ const stages = Object.freeze([
   'package:smoke',
 ])
 
+const FOUNDATION_TEST_IDS = Object.freeze([
+  'RT-S3-T001',
+  'RT-S3-T002',
+  'RT-S3-T003',
+  'RT-S3-T004',
+  'RT-S3-T005',
+  'RT-S3-T006',
+])
+const FOUNDATION_REQUIREMENTS = Object.freeze({
+  'RT-S3-R001': Object.freeze(['RT-S3-T001']),
+  'RT-S3-R002': Object.freeze(['RT-S3-T002']),
+  'RT-S3-R003': Object.freeze(['RT-S3-T003']),
+  'RT-S3-R004': Object.freeze(['RT-S3-T004']),
+  'RT-S3-R005': Object.freeze(['RT-S3-T005']),
+  'RT-S3-R006': Object.freeze(['RT-S3-T006']),
+})
+const FOUNDATION_INVENTORY = Object.freeze({
+  'RT-B001': Object.freeze(['RT-S3-T001', 'RT-S3-T002']),
+})
+
+function assertUnique(ids, label) {
+  assert.equal(new Set(ids).size, ids.length, `${label} contains duplicate IDs`)
+}
+
+function sorted(ids) {
+  return [...ids].sort()
+}
+
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/\/\/.*$/gmu, '')
+}
+
 if (!npmCli) {
   throw new Error(
     'npm_execpath is required; run this command through npm run verify',
@@ -50,26 +82,68 @@ async function verifyStep3Traceability() {
   const sources = await Promise.all(
     step3Files.map((file) => readFile(file, 'utf8')),
   )
-  const executableTestIds = new Set(
-    sources.flatMap((source) =>
-      [...source.matchAll(/RT-S3-T\d{3}/gu)].map((m) => m[0]),
-    ),
+  const executableTestIds = sources.flatMap((source) =>
+    stripComments(source)
+      .split(/\r?\n/u)
+      .flatMap((line) => {
+        const testCall = line.trimStart()
+        if (!testCall.startsWith('it(') && !testCall.startsWith('test(')) {
+          return []
+        }
+        const titleSource = testCall.replace(/^(?:it|test)\(\s*/u, '')
+        const quote = titleSource[0]
+        if (quote !== "'" && quote !== '"') return []
+        const titleEnd = titleSource.indexOf(quote, 1)
+        if (titleEnd < 0) return []
+        const match = titleSource
+          .slice(1, titleEnd)
+          .match(/^(RT-S3-T\d{3})(?:\s|$)/u)
+        return match ? [match[1]] : []
+      }),
   )
-  const declaredTestIds = new Set(traceability.testIds)
-  assert.deepEqual([...declaredTestIds].sort(), [...executableTestIds].sort())
+  assertUnique(executableTestIds, 'executable test IDs')
+  assert.deepEqual(sorted(executableTestIds), sorted(FOUNDATION_TEST_IDS))
 
-  for (const [requirementId, mapping] of Object.entries({
-    ...traceability.requirements,
-    ...traceability.inventory,
-  })) {
-    assert.match(requirementId, /^RT-(?:S3-R|B|X|Q|H)\d{3}$/u)
-    assert.ok(Array.isArray(mapping.tests) && mapping.tests.length > 0)
-    for (const testId of mapping.tests) {
-      assert.ok(
-        declaredTestIds.has(testId) && executableTestIds.has(testId),
-        `${requirementId} references a non-executable test ${testId}`,
-      )
-    }
+  assert.ok(Array.isArray(traceability.testIds), 'testIds must be an array')
+  assertUnique(traceability.testIds, 'declared test IDs')
+  assert.deepEqual(sorted(traceability.testIds), sorted(FOUNDATION_TEST_IDS))
+
+  const requirementIds = Object.keys(traceability.requirements ?? {})
+  assert.deepEqual(
+    requirementIds.sort(),
+    Object.keys(FOUNDATION_REQUIREMENTS).sort(),
+  )
+  for (const [requirementId, expectedTests] of Object.entries(
+    FOUNDATION_REQUIREMENTS,
+  )) {
+    const mapping = traceability.requirements[requirementId]
+    assert.ok(
+      mapping && Array.isArray(mapping.tests),
+      `${requirementId} must map tests`,
+    )
+    assertUnique(mapping.tests, `${requirementId} tests`)
+    assert.deepEqual(sorted(mapping.tests), sorted(expectedTests))
+  }
+
+  assert.deepEqual(traceability.inventoryScope, {
+    kind: 'explicit',
+    ids: Object.keys(FOUNDATION_INVENTORY),
+  })
+  const inventoryIds = Object.keys(traceability.inventory ?? {})
+  assert.deepEqual(
+    inventoryIds.sort(),
+    Object.keys(FOUNDATION_INVENTORY).sort(),
+  )
+  for (const [inventoryId, expectedTests] of Object.entries(
+    FOUNDATION_INVENTORY,
+  )) {
+    const mapping = traceability.inventory[inventoryId]
+    assert.ok(
+      mapping && Array.isArray(mapping.tests),
+      `${inventoryId} must map tests`,
+    )
+    assertUnique(mapping.tests, `${inventoryId} tests`)
+    assert.deepEqual(sorted(mapping.tests), sorted(expectedTests))
   }
 
   const publicApiSource = await readFile(
