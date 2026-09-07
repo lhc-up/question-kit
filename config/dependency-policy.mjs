@@ -29,6 +29,27 @@ export const dependencyPolicy = {
     alternatives:
       'A separate tsc transform; not selected to keep one Rollup module graph.',
   },
+  '@tiptap/core': {
+    purpose:
+      'Freeze the framework-neutral Tiptap editor runtime used by the compatibility PoCs.',
+    alternatives:
+      'A different rich-text runtime was deferred until the real Vue consumer matrix is verified.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/pm': {
+    purpose:
+      'Provide the Tiptap-managed ProseMirror package line for the compatibility PoCs.',
+    alternatives:
+      'Directly selecting independent ProseMirror packages risks duplicate runtime versions.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/starter-kit': {
+    purpose:
+      'Provide the baseline Tiptap extension set for the real consumer mount smoke tests.',
+    alternatives:
+      'Hand-assembling extensions would not exercise the intended Tiptap consumer path.',
+    expectedLicense: 'MIT',
+  },
   '@types/node': {
     purpose: 'Type the Node-based build and verification scripts.',
     alternatives: 'Handwritten Node declarations are not maintainable.',

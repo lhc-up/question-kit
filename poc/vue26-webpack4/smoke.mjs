@@ -1,0 +1,19 @@
+import { JSDOM } from 'jsdom'
+
+const dom = new JSDOM('<div id="app"></div>', { url: 'http://localhost/' })
+Object.assign(globalThis, {
+  window: dom.window,
+  document: dom.window.document,
+  Node: dom.window.Node,
+  MutationObserver: dom.window.MutationObserver,
+  requestAnimationFrame: (callback) => setTimeout(callback, 0),
+  cancelAnimationFrame: (handle) => clearTimeout(handle),
+})
+Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator })
+
+await import('./src/main.js')
+const rendered = document.querySelector('[contenteditable="true"]')
+if (!rendered || !rendered.innerHTML.includes('Hello from Tiptap')) {
+  throw new Error('Vue 2.6 editor did not render Tiptap content')
+}
+console.log('vue26-webpack4 mount/render: pass')
