@@ -17,8 +17,13 @@
         "createReadonly",
         "createRichTextValue",
         "createViewer",
+        "defaultRichTextHtmlSchema",
         "deriveText",
-        "isRichTextValue"
+        "isRichTextValue",
+        "parseRichText",
+        "parseRichTextWithDiagnostics",
+        "sanitizeHtml",
+        "serializeRichText"
       ]
     }
   ],
@@ -26,7 +31,7 @@
     {
       "publicPath": ".",
       "file": "dist/index.d.ts",
-      "sha256": "72a2625e6ea5e5f2f497699ad596b8e27ca89811cf78b271204a706fdb274030",
+      "sha256": "345be5dea5d247936b78f664d877e1148c02ef2eefc5eaa77d57b484a909a24a",
       "symbols": [
         { "name": "Attachment", "kind": "Interface", "type": "Attachment" },
         {
@@ -75,6 +80,11 @@
           "type": "(options?: EditorRuntimeOptions) => EditorRuntime"
         },
         {
+          "name": "defaultRichTextHtmlSchema",
+          "kind": "BlockScopedVariable",
+          "type": "RichTextHtmlSchema"
+        },
+        {
           "name": "deriveText",
           "kind": "Function",
           "type": "(html: string) => string"
@@ -106,6 +116,21 @@
           "kind": "Function",
           "type": "(value: unknown) => value is RichTextValue"
         },
+        {
+          "name": "parseRichText",
+          "kind": "Function",
+          "type": "(input: string, options?: ParseRichTextOptions) => RichTextValue"
+        },
+        {
+          "name": "ParseRichTextOptions",
+          "kind": "Interface",
+          "type": "ParseRichTextOptions"
+        },
+        {
+          "name": "parseRichTextWithDiagnostics",
+          "kind": "Function",
+          "type": "(input: string, options?: ParseRichTextOptions) => SanitizedHtml & { readonly value: RichTextValue; }"
+        },
         { "name": "ResourceRef", "kind": "Interface", "type": "ResourceRef" },
         {
           "name": "ResourceResolver",
@@ -123,6 +148,11 @@
           "type": "RichTextDiagnostic"
         },
         {
+          "name": "RichTextHtmlSchema",
+          "kind": "Interface",
+          "type": "RichTextHtmlSchema"
+        },
+        {
           "name": "RichTextValue",
           "kind": "Interface",
           "type": "RichTextValue"
@@ -131,6 +161,31 @@
           "name": "RichTextValueInput",
           "kind": "Interface",
           "type": "RichTextValueInput"
+        },
+        {
+          "name": "SanitizedHtml",
+          "kind": "Interface",
+          "type": "SanitizedHtml"
+        },
+        {
+          "name": "sanitizeHtml",
+          "kind": "Function",
+          "type": "(input: string, options?: SanitizeOptions) => SanitizedHtml"
+        },
+        {
+          "name": "SanitizeOptions",
+          "kind": "Interface",
+          "type": "SanitizeOptions"
+        },
+        {
+          "name": "serializeRichText",
+          "kind": "Function",
+          "type": "(value: RichTextValue, options?: SerializeRichTextOptions) => RichTextValue"
+        },
+        {
+          "name": "SerializeRichTextOptions",
+          "kind": "Interface",
+          "type": "SerializeRichTextOptions"
         }
       ]
     }
