@@ -10,25 +10,69 @@
     {
       "publicPath": ".",
       "file": "dist/index.js",
-      "names": ["createRichTextValue", "deriveText", "isRichTextValue"]
+      "names": [
+        "EDITOR_PLUGIN_PROTOCOL_VERSION",
+        "createEditor",
+        "createInteractive",
+        "createReadonly",
+        "createRichTextValue",
+        "createViewer",
+        "deriveText",
+        "isRichTextValue"
+      ]
     }
   ],
   "declarations": [
     {
       "publicPath": ".",
       "file": "dist/index.d.ts",
-      "sha256": "9fbae85ca7e484e51a9be581081b0eba7e09c595e224cffd4e266a5d32e4185a",
+      "sha256": "72a2625e6ea5e5f2f497699ad596b8e27ca89811cf78b271204a706fdb274030",
       "symbols": [
         { "name": "Attachment", "kind": "Interface", "type": "Attachment" },
+        {
+          "name": "CapabilityDependency",
+          "kind": "Interface",
+          "type": "CapabilityDependency"
+        },
         {
           "name": "CapabilityDescriptor",
           "kind": "Interface",
           "type": "CapabilityDescriptor"
         },
         {
+          "name": "CapabilityRuntime",
+          "kind": "Interface",
+          "type": "CapabilityRuntime"
+        },
+        {
+          "name": "CapabilitySetupContext",
+          "kind": "Interface",
+          "type": "CapabilitySetupContext"
+        },
+        {
+          "name": "createEditor",
+          "kind": "Function",
+          "type": "(options?: EditorRuntimeOptions) => EditorRuntime"
+        },
+        {
+          "name": "createInteractive",
+          "kind": "BlockScopedVariable",
+          "type": "(options?: EditorRuntimeOptions) => EditorRuntime"
+        },
+        {
+          "name": "createReadonly",
+          "kind": "BlockScopedVariable",
+          "type": "(options?: EditorRuntimeOptions) => EditorRuntime"
+        },
+        {
           "name": "createRichTextValue",
           "kind": "Function",
           "type": "(input: RichTextValueInput) => RichTextValue"
+        },
+        {
+          "name": "createViewer",
+          "kind": "BlockScopedVariable",
+          "type": "(options?: EditorRuntimeOptions) => EditorRuntime"
         },
         {
           "name": "deriveText",
@@ -40,7 +84,22 @@
           "kind": "TypeAlias",
           "type": "DiagnosticPath"
         },
+        {
+          "name": "EDITOR_PLUGIN_PROTOCOL_VERSION",
+          "kind": "BlockScopedVariable",
+          "type": "1"
+        },
         { "name": "EditorMode", "kind": "TypeAlias", "type": "EditorMode" },
+        {
+          "name": "EditorRuntime",
+          "kind": "Interface",
+          "type": "EditorRuntime"
+        },
+        {
+          "name": "EditorRuntimeOptions",
+          "kind": "Interface",
+          "type": "EditorRuntimeOptions"
+        },
         { "name": "EditorValue", "kind": "Interface", "type": "EditorValue" },
         {
           "name": "isRichTextValue",

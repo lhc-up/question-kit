@@ -2,7 +2,7 @@
 
 Framework-neutral foundation for the shared editor package.
 
-The current foundation publishes immutable `RichTextValue` contracts and capability/resource types. The editor runtime (`createEditor`) is introduced in the next foundation task; its public shape is reserved now so consumers can adopt one stable entry point.
+The foundation publishes immutable `RichTextValue` contracts and a framework-neutral runtime. Editor, Viewer, Readonly, and Interactive modes share one static capability protocol; capabilities are validated before an instance is created and cannot be registered afterwards.
 
 ## Install
 
@@ -36,7 +36,7 @@ const editor = createEditor({ capabilities: [] })
 editor.dispose()
 ```
 
-Optional capabilities are imported explicitly and supplied through the same `capabilities` array (for example `@liyun-fe/editor/table` or `@liyun-fe/editor/blank`).
+Optional capabilities are imported explicitly and supplied through the same `capabilities` array (for example `@liyun-fe/editor/table` or `@liyun-fe/editor/blank`). Viewer modes are available as `createViewer`, `createReadonly`, and `createInteractive`; they do not load editing commands.
 
 ## Development
 
