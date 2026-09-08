@@ -1,20 +1,26 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 
 import {
   createRichTextValue,
+  deriveText,
   isRichTextValue,
 } from '../../src/value/factory.js'
-import type {
-  Attachment,
-  EditorValue,
-} from '../../src/value/types.js'
+import type { Attachment, EditorValue } from '../../src/value/types.js'
 import type { ResourceRef } from '../../src/resources/types.js'
-import type { CapabilityDescriptor, EditorMode } from '../../src/capabilities/types.js'
+import type {
+  CapabilityDescriptor,
+  EditorMode,
+} from '../../src/capabilities/types.js'
 
 describe('RichTextValue contracts', () => {
   it('derives plain text and deep-clones persisted collections', () => {
-    const resources: ResourceRef[] = [{ id: 'image-1', type: 'image', meta: { width: 20 } }]
-    const attachments: Attachment[] = [{ id: 'file-1', name: 'worksheet.pdf', meta: { size: 42 } }]
+    const resources: ResourceRef[] = [
+      { id: 'image-1', type: 'image', meta: { width: 20 } },
+    ]
+    const attachments: Attachment[] = [
+      { id: 'file-1', name: 'worksheet.pdf', meta: { size: 42 } },
+    ]
     const value = createRichTextValue({
       html: '<p>Hello <strong>world</strong><br>next &amp; last</p>',
       resources,
@@ -40,7 +46,9 @@ describe('RichTextValue contracts', () => {
   it('retains object-level resources and attachments without runtime fields', () => {
     const value = createRichTextValue({
       html: '<p>content</p>',
-      resources: [{ id: 'audio-1', type: 'audio', attributes: { align: 'center' } }],
+      resources: [
+        { id: 'audio-1', type: 'audio', attributes: { align: 'center' } },
+      ],
       attachments: [{ id: 'file-1', name: 'a.txt' }],
       version: 2,
       extensions: { legacy: { source: 'v1' } },
@@ -48,7 +56,16 @@ describe('RichTextValue contracts', () => {
 
     expect(value.version).toBe(2)
     expect(value.extensions).toEqual({ legacy: { source: 'v1' } })
-    for (const forbidden of ['doc', 'json', 'pmDoc', 'editor', 'answer', 'resourceUrls', 'token', 'runtime']) {
+    for (const forbidden of [
+      'doc',
+      'json',
+      'pmDoc',
+      'editor',
+      'answer',
+      'resourceUrls',
+      'token',
+      'runtime',
+    ]) {
       expect(value).not.toHaveProperty(forbidden)
     }
     expect(isRichTextValue(value)).toBe(true)
@@ -62,6 +79,44 @@ describe('RichTextValue contracts', () => {
         answer: { value: 'secret' },
       }),
     ).toBe(false)
+  })
+
+  it('keeps nested extension fields while removing only forbidden top-level runtime fields', () => {
+    const input = {
+      html: '<p>x</p>',
+      resources: [{ id: 'image-1', type: 'image', runtime: { hint: 'keep' } }],
+      extensions: { custom: { token: 'domain-data', answer: 'domain-data' } },
+      resourceUrls: { 'image-1': 'https://temporary.invalid' },
+      runtime: { editor: true },
+    } as never
+    const value = createRichTextValue(input)
+
+    expect(value).not.toHaveProperty('resourceUrls')
+    expect(value).not.toHaveProperty('runtime')
+    expect(value.resources[0]).toHaveProperty('runtime.hint', 'keep')
+    expect(value.extensions).toEqual({
+      custom: { token: 'domain-data', answer: 'domain-data' },
+    })
+  })
+
+  it('rejects circular or non JSON-compatible nested values', () => {
+    const circular: Record<string, unknown> = {}
+    circular.self = circular
+    expect(() =>
+      createRichTextValue({ html: '<p>x</p>', extensions: circular }),
+    ).toThrow(/circular|json/iu)
+    expect(() =>
+      createRichTextValue({
+        html: '<p>x</p>',
+        extensions: { callback: () => undefined },
+      }),
+    ).toThrow(/json|serializable|unsupported/iu)
+  })
+
+  it('derives text across quoted tag attributes and numeric entities', () => {
+    expect(deriveText('<p title=">">A</p><p>B &#169; &#x1F600;</p>')).toBe(
+      'A\nB © 😀',
+    )
   })
 
   it('describes runtime values, diagnostics, resources, capabilities, and modes', () => {
@@ -81,5 +136,16 @@ describe('RichTextValue contracts', () => {
     expect(runtime.mode).toBe('editor')
     expect(capability.nodes).toContain('table')
     expect(modes).toHaveLength(4)
+  })
+
+  it('documents the value contract and current root exports', () => {
+    const readme = readFileSync(
+      new URL('../../README.md', import.meta.url),
+      'utf8',
+    )
+    expect(readme).toContain('createRichTextValue')
+    expect(readme).toContain('RichTextValue')
+    expect(readme).toContain('createEditor')
+    expect(readme).toContain('capabilities')
   })
 })

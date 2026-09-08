@@ -20,19 +20,52 @@ const FORBIDDEN = new Set([
   'runtime',
 ])
 
-function clone<T>(value: T): T {
-  if (value === null || typeof value !== 'object') return value
-  if (Array.isArray(value)) return value.map((item) => clone(item)) as T
+function clone<T>(value: T, seen = new WeakSet<object>()): T {
+  if (value === null) return value
+  if (
+    typeof value === 'undefined' ||
+    typeof value === 'function' ||
+    typeof value === 'symbol' ||
+    typeof value === 'bigint'
+  ) {
+    throw new TypeError(
+      'RichTextValue extensions must contain JSON-compatible values',
+    )
+  }
+  if (typeof value !== 'object') {
+    if (typeof value === 'number' && !Number.isFinite(value)) {
+      throw new TypeError(
+        'RichTextValue extensions must contain JSON-compatible values',
+      )
+    }
+    return value
+  }
+  if (seen.has(value))
+    throw new TypeError('Circular RichTextValue data is not supported')
+  seen.add(value)
+  if (Array.isArray(value)) {
+    const output = value.map((item) => clone(item, seen)) as T
+    seen.delete(value)
+    return output
+  }
+  const prototype = Object.getPrototypeOf(value)
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new TypeError(
+      'RichTextValue extensions must contain JSON-compatible values',
+    )
+  }
   const output: Record<string, unknown> = {}
   for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-    if (!FORBIDDEN.has(key)) output[key] = clone(item)
+    output[key] = clone(item, seen)
   }
+  seen.delete(value)
   return output as T
 }
 
 function freezeDeep<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
-    for (const item of Object.values(value as Record<string, unknown>)) freezeDeep(item)
+    for (const item of Object.values(value as Record<string, unknown>))
+      freezeDeep(item)
     Object.freeze(value)
   }
   return value
@@ -46,6 +79,13 @@ function decodeEntities(value: string): string {
     .replace(/&gt;/giu, '>')
     .replace(/&quot;/giu, '"')
     .replace(/&#39;/giu, "'")
+    .replace(/&#(x[\da-f]+|\d+);/giu, (_, code: string) => {
+      const parsed =
+        code[0]?.toLowerCase() === 'x'
+          ? Number.parseInt(code.slice(1), 16)
+          : Number.parseInt(code, 10)
+      return Number.isFinite(parsed) ? String.fromCodePoint(parsed) : _
+    })
 }
 
 export function deriveText(html: string): string {
@@ -54,7 +94,7 @@ export function deriveText(html: string): string {
       .replace(/<br\s*\/?>/giu, '\n')
       .replace(/<\/p\s*>/giu, '\n')
       .replace(/<\/div\s*>/giu, '\n')
-      .replace(/<[^>]*>/gu, '')
+      .replace(/<!--[\s\S]*?-->|<(?:(?:"[^"]*"|'[^']*'|[^'">])*)>/gu, '')
       .replace(/[ \t]+/gu, ' ')
       .replace(/\n[ \t]+/gu, '\n')
       .replace(/[ \t]+\n/gu, '\n')

@@ -6,9 +6,12 @@ export interface ResourceRef {
   readonly [key: string]: unknown
 }
 
-export type ResourceStatus = 'idle' | 'uploading' | 'ready' | 'error' | 'canceled'
+export type ResourceStatus =
+  'idle' | 'uploading' | 'ready' | 'error' | 'canceled'
 
 export interface ResourceResolver {
   readonly resolve: (resource: ResourceRef) => string | undefined
-  readonly reload?: (resource: ResourceRef) => Promise<string | undefined> | string | undefined
+  readonly reload?: (
+    resource: ResourceRef,
+  ) => Promise<string | undefined> | string | undefined
 }
