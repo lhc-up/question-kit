@@ -113,10 +113,52 @@ describe('RichTextValue contracts', () => {
     ).toThrow(/json|serializable|unsupported/iu)
   })
 
+  it('copies an own __proto__ field as data without changing the output prototype', () => {
+    const extension = Object.create(null) as Record<string, unknown>
+    Object.defineProperty(extension, '__proto__', {
+      value: { marker: true },
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    })
+    const value = createRichTextValue({
+      html: '<p>x</p>',
+      extensions: extension,
+    })
+
+    expect(Object.getPrototypeOf(value.extensions)).toBe(Object.prototype)
+    expect(
+      (
+        (value.extensions as Record<string, unknown>).__proto__ as Record<
+          string,
+          unknown
+        >
+      ).marker,
+    ).toBe(true)
+    expect(
+      (Object.prototype as Record<string, unknown>).polluted,
+    ).toBeUndefined()
+  })
+
   it('derives text across quoted tag attributes and numeric entities', () => {
     expect(deriveText('<p title=">">A</p><p>B &#169; &#x1F600;</p>')).toBe(
       'A\nB © 😀',
     )
+    expect(deriveText('<p>bad &#x110000; &#999999999;</p>')).toBe(
+      'bad &#x110000; &#999999999;',
+    )
+  })
+
+  it('strictly validates derived text, versions, and nested JSON-compatible data', () => {
+    const valid = createRichTextValue({ html: '<p>x</p>', version: 2 })
+    expect(isRichTextValue(valid)).toBe(true)
+    expect(isRichTextValue({ ...valid, text: 'wrong' })).toBe(false)
+    expect(
+      isRichTextValue({ ...valid, version: Number.POSITIVE_INFINITY }),
+    ).toBe(false)
+    expect(
+      isRichTextValue({ ...valid, extensions: { callback: () => undefined } }),
+    ).toBe(false)
   })
 
   it('describes runtime values, diagnostics, resources, capabilities, and modes', () => {

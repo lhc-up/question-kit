@@ -7,14 +7,73 @@
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
   },
   "runtimeExports": [
-    { "publicPath": ".", "file": "dist/index.js", "names": [] }
+    {
+      "publicPath": ".",
+      "file": "dist/index.js",
+      "names": ["createRichTextValue", "deriveText", "isRichTextValue"]
+    }
   ],
   "declarations": [
     {
       "publicPath": ".",
       "file": "dist/index.d.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
-      "symbols": []
+      "sha256": "9fbae85ca7e484e51a9be581081b0eba7e09c595e224cffd4e266a5d32e4185a",
+      "symbols": [
+        { "name": "Attachment", "kind": "Interface", "type": "Attachment" },
+        {
+          "name": "CapabilityDescriptor",
+          "kind": "Interface",
+          "type": "CapabilityDescriptor"
+        },
+        {
+          "name": "createRichTextValue",
+          "kind": "Function",
+          "type": "(input: RichTextValueInput) => RichTextValue"
+        },
+        {
+          "name": "deriveText",
+          "kind": "Function",
+          "type": "(html: string) => string"
+        },
+        {
+          "name": "DiagnosticPath",
+          "kind": "TypeAlias",
+          "type": "DiagnosticPath"
+        },
+        { "name": "EditorMode", "kind": "TypeAlias", "type": "EditorMode" },
+        { "name": "EditorValue", "kind": "Interface", "type": "EditorValue" },
+        {
+          "name": "isRichTextValue",
+          "kind": "Function",
+          "type": "(value: unknown) => value is RichTextValue"
+        },
+        { "name": "ResourceRef", "kind": "Interface", "type": "ResourceRef" },
+        {
+          "name": "ResourceResolver",
+          "kind": "Interface",
+          "type": "ResourceResolver"
+        },
+        {
+          "name": "ResourceStatus",
+          "kind": "TypeAlias",
+          "type": "ResourceStatus"
+        },
+        {
+          "name": "RichTextDiagnostic",
+          "kind": "Interface",
+          "type": "RichTextDiagnostic"
+        },
+        {
+          "name": "RichTextValue",
+          "kind": "Interface",
+          "type": "RichTextValue"
+        },
+        {
+          "name": "RichTextValueInput",
+          "kind": "Interface",
+          "type": "RichTextValueInput"
+        }
+      ]
     }
   ],
   "cssEntries": [],

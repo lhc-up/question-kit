@@ -56,7 +56,17 @@ function clone<T>(value: T, seen = new WeakSet<object>()): T {
   }
   const output: Record<string, unknown> = {}
   for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-    output[key] = clone(item, seen)
+    const cloned = clone(item, seen)
+    if (key === '__proto__') {
+      Object.defineProperty(output, key, {
+        value: cloned,
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      })
+    } else {
+      output[key] = cloned
+    }
   }
   seen.delete(value)
   return output as T
@@ -84,7 +94,9 @@ function decodeEntities(value: string): string {
         code[0]?.toLowerCase() === 'x'
           ? Number.parseInt(code.slice(1), 16)
           : Number.parseInt(code, 10)
-      return Number.isFinite(parsed) ? String.fromCodePoint(parsed) : _
+      return Number.isInteger(parsed) && parsed >= 0 && parsed <= 0x10ffff
+        ? String.fromCodePoint(parsed)
+        : _
     })
 }
 
@@ -121,8 +133,15 @@ export function isRichTextValue(value: unknown): value is RichTextValue {
   const keys = Object.keys(candidate as object)
   return (
     !keys.some((key) => FORBIDDEN.has(key)) &&
+    isJsonCompatible(value) &&
     typeof candidate.html === 'string' &&
     typeof candidate.text === 'string' &&
+    candidate.text === deriveText(candidate.html) &&
+    (candidate.version === undefined ||
+      (typeof candidate.version === 'number' &&
+        Number.isInteger(candidate.version) &&
+        Number.isFinite(candidate.version) &&
+        candidate.version >= 0)) &&
     Array.isArray(candidate.resources) &&
     Array.isArray(candidate.attachments) &&
     candidate.resources.every(
@@ -140,4 +159,31 @@ export function isRichTextValue(value: unknown): value is RichTextValue {
         typeof (attachment as Attachment).name === 'string',
     )
   )
+}
+
+function isJsonCompatible(
+  value: unknown,
+  seen = new WeakSet<object>(),
+): boolean {
+  if (value === null) return true
+  if (typeof value === 'string' || typeof value === 'boolean') return true
+  if (typeof value === 'number') return Number.isFinite(value)
+  if (typeof value !== 'object') return false
+  if (seen.has(value)) return false
+  seen.add(value)
+  if (Array.isArray(value)) {
+    const valid = value.every((item) => isJsonCompatible(item, seen))
+    seen.delete(value)
+    return valid
+  }
+  const prototype = Object.getPrototypeOf(value)
+  if (prototype !== Object.prototype && prototype !== null) {
+    seen.delete(value)
+    return false
+  }
+  const valid = Object.values(value as Record<string, unknown>).every((item) =>
+    isJsonCompatible(item, seen),
+  )
+  seen.delete(value)
+  return valid
 }
