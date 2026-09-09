@@ -2,6 +2,7 @@ import type {
   CapabilityDescriptor,
   CapabilitySetupContext,
 } from '../capabilities/types.js'
+import { blankExtension } from './tiptap.js'
 export { createBlankNode } from './schema.js'
 export type { BlankNode, BlankNodeAttrs } from './schema.js'
 
@@ -11,6 +12,7 @@ export const blankCapability: CapabilityDescriptor = Object.freeze({
   version: '1.0.0',
   nodes: ['blank'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
+  extensions: Object.freeze([blankExtension]) as readonly unknown[],
   setup(context: CapabilitySetupContext) {
     const core = (context.context as { core?: unknown } | undefined)?.core
     if (

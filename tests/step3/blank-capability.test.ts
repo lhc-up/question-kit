@@ -13,6 +13,7 @@ import { migrateLegacyBlank } from '../../src/blank/migration.js'
 import { updateBlankNode } from '../../src/blank/editor-renderer.js'
 import { renderReadonlyBlank } from '../../src/blank/readonly-renderer.js'
 import { createInteractiveBlankRenderer } from '../../src/blank/interactive-renderer.js'
+import { blankExtension } from '../../src/blank/tiptap.js'
 
 const core = {
   parseStemModel: vi.fn(() => ({
@@ -40,6 +41,9 @@ describe('blank capability contract', () => {
       type: 'blank',
       attrs: { blankId: 'b1', inputType: 'number' },
     })
+    expect(blankExtension.name).toBe('blank')
+    expect(blankExtension.config.inline).toBe(true)
+    expect(blankExtension.config.atom).toBe(true)
   })
 
   it('requires an explicit Core runtime context when registered', () => {
