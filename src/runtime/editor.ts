@@ -101,6 +101,8 @@ class Runtime implements EditorRuntime {
     if (hasDocument && options.element !== undefined && mode !== 'editor') {
       const element = options.element as { innerHTML?: string }
       element.innerHTML = parseRichText(this.currentValue.html).html
+      if (mode === 'interactive')
+        this.installInteractiveListeners(options.element)
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
       this.tiptap = new TiptapEditor({
@@ -328,6 +330,29 @@ class Runtime implements EditorRuntime {
         node.setAttribute?.('data-error-message', String(diagnostic.message))
       }
     }
+  }
+
+  private installInteractiveListeners(element: unknown): void {
+    const host = element as {
+      addEventListener?: (
+        type: string,
+        listener: (event: unknown) => void,
+      ) => void
+    }
+    host.addEventListener?.('input', (event) => {
+      const target = (
+        event as {
+          target?: {
+            getAttribute?: (name: string) => string | null
+            value?: string
+            textContent?: string
+          }
+        }
+      ).target
+      const blankId = target?.getAttribute?.('data-blank-id')
+      if (!blankId) return
+      this.answerBlank(blankId, target?.value ?? target?.textContent ?? '')
+    })
   }
 
   dispose(): void {

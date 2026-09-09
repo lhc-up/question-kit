@@ -183,6 +183,51 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('submits input events from blank DOM nodes to Core', () => {
+    const element = (
+      globalThis as unknown as {
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            querySelector: (selector: string) => {
+              setAttribute: (name: string, value: string) => void
+              dispatchEvent: (event: unknown) => boolean
+              value?: string
+              textContent?: string
+            } | null
+          }
+        }
+      }
+    ).document.createElement('div')
+    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const runtime = createEditor({
+      mode: 'interactive',
+      element,
+      capabilities: [blankCapability],
+      context: {
+        core: {
+          parseStemModel: () => ({
+            model: { blanks: [], relations: [] },
+            diagnostics: [],
+          }),
+        },
+        question: {
+          getAnswer: () => ({ default: ['other-1'] }),
+          setAnswer,
+          validate: () => ({ valid: true, issues: [] }),
+        },
+      },
+      value: createRichTextValue({
+        html: '<p><span data-node="blank" data-blank-id="b1" contenteditable="true"></span></p>',
+      }),
+    })
+    const input = element.querySelector('[data-blank-id="b1"]')!
+    input.textContent = '42'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    expect(setAnswer).toHaveBeenCalledWith({ default: ['other-1'], b1: '42' })
+    runtime.dispose()
+  })
+
   it('consumes registered capability extensions and exposes serialized HTML', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>table</p>' }),
