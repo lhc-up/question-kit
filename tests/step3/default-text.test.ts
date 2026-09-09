@@ -16,7 +16,10 @@ describe('default text capability', () => {
       expect.arrayContaining(['doc', 'paragraph', 'text', 'heading']),
     )
     const runtime = createEditor({ capabilities: [defaultTextCapability] })
-    expect(runtime.capabilities[0]?.id).toBe('default-text')
+    expect(runtime.capabilities.map(({ id }) => id)).toEqual([
+      'default-text',
+      'media',
+    ])
     runtime.dispose()
   })
 

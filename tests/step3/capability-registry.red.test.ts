@@ -33,7 +33,11 @@ describe('static capability registry RED contract', () => {
     const textCapability = capability('text')
     const editor = createEditor({ capabilities: [textCapability] })
 
-    expect(editor.capabilities).toEqual([textCapability])
+    expect(editor.capabilities.map(({ id }) => id)).toEqual([
+      'default-text',
+      'media',
+      textCapability.id,
+    ])
     editor.dispose()
   })
 

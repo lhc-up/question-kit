@@ -428,15 +428,17 @@ export function createRuntime(
   mode: EditorMode = 'editor',
 ): EditorRuntime {
   const explicit = options.capabilities ?? []
-  const explicitIds = new Set(explicit.map((capability) => capability.id))
+  const explicitById = new Map(
+    explicit.map((capability) => [capability.id, capability]),
+  )
   const capabilities = [
-    ...(explicitIds.has(defaultTextCapability.id)
-      ? []
-      : [defaultTextCapability]),
-    ...(explicitIds.has(defaultMediaCapability.id)
-      ? []
-      : [defaultMediaCapability]),
-    ...explicit,
+    explicitById.get(defaultTextCapability.id) ?? defaultTextCapability,
+    explicitById.get(defaultMediaCapability.id) ?? defaultMediaCapability,
+    ...explicit.filter(
+      (capability) =>
+        capability.id !== defaultTextCapability.id &&
+        capability.id !== defaultMediaCapability.id,
+    ),
   ]
   return new Runtime({ ...options, capabilities }, mode)
 }
