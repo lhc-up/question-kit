@@ -8,13 +8,5 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": [
-    "tests",
-    "src/vue2.ts",
-    "src/vue3.ts",
-    "src/vue/**",
-    "src/resources/collect.ts",
-    "src/resources/resolver.ts",
-    "src/resources/state.ts"
-  ]
+  "exclude": ["tests", "src/vue/**"]
 }

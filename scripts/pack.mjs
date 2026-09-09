@@ -42,12 +42,12 @@ const consumerManifest = {
   main: packageContract.entries['.'].import,
   module: packageContract.entries['.'].import,
   types: packageContract.entries['.'].types,
-  exports: {
-    '.': {
-      types: packageContract.entries['.'].types,
-      import: packageContract.entries['.'].import,
-    },
-  },
+  exports: Object.fromEntries(
+    Object.entries(packageContract.entries).map(([publicPath, entry]) => [
+      publicPath,
+      { types: entry.types, import: entry.import },
+    ]),
+  ),
   files: packageContract.consumerFiles,
   sideEffects: packageContract.sideEffects,
   license: sourceManifest.license,

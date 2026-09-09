@@ -11,6 +11,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./vue2": {
+      "types": "./dist/vue2.d.ts",
+      "import": "./dist/vue2.js"
+    },
+    "./vue3": {
+      "types": "./dist/vue3.d.ts",
+      "import": "./dist/vue3.js"
     }
   },
   "files": [

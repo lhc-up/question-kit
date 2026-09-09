@@ -31,14 +31,19 @@ await run(process.execPath, [
   'tsconfig.declarations.json',
 ])
 
-const bundle = await rollup(rollupConfig)
-const generated = await bundle.write(rollupConfig.output)
-await bundle.close()
+const configs = Array.isArray(rollupConfig) ? rollupConfig : [rollupConfig]
+const generatedOutputs = []
+for (const config of configs) {
+  const bundle = await rollup(config)
+  const generated = await bundle.write(config.output)
+  generatedOutputs.push(...generated.output)
+  await bundle.close()
+}
 await mkdir(new URL('../reports', import.meta.url), { recursive: true })
 await writeFile(
   new URL('../reports/bundle-modules.json', import.meta.url),
   `${JSON.stringify(
-    generated.output
+    generatedOutputs
       .filter((output) => output.type === 'chunk')
       .map((chunk) => ({
         file: chunk.fileName,

@@ -55,7 +55,7 @@ try {
 
   await writeFile(
     join(temporary, 'smoke.mjs'),
-    "import assert from 'node:assert/strict'\nconst api = await import('@liyun-fe/editor')\nassert.deepEqual(Object.keys(api), [])\nawait assert.rejects(import('@liyun-fe/editor/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
+    "import assert from 'node:assert/strict'\nconst api = await import('@liyun-fe/editor')\nassert.equal(typeof api.createEditor, 'function')\nconst vue2 = await import('@liyun-fe/editor/vue2')\nconst vue3 = await import('@liyun-fe/editor/vue3')\nassert.equal(typeof vue2.createVue2Binding, 'function')\nassert.equal(typeof vue3.createVue3Binding, 'function')\nawait assert.rejects(import('@liyun-fe/editor/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
   )
   await run(process.execPath, ['smoke.mjs'])
 

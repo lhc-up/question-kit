@@ -48,8 +48,10 @@ npm run verify
 ## Public path
 
 - `@liyun-fe/editor`
+- `@liyun-fe/editor/vue2`
+- `@liyun-fe/editor/vue3`
 
-The package is ESM-only, framework-neutral, and has no questionnaire business dependency in its root entry. Vue bindings and optional capabilities use explicit subpath exports.
+The package is ESM-only, framework-neutral, and has no questionnaire business dependency in its root entry. Vue bindings and optional capabilities use explicit subpath exports. Vue 2 consumers import `createVue2Binding` (using `value`/`input`), while Vue 3 consumers import `createVue3Binding` (using `modelValue`/`update:modelValue`).
 
 ## Legal status
 

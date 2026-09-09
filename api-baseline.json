@@ -4,7 +4,9 @@
   "releaseStatus": "private-unreleased-candidate",
   "previousRelease": null,
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./vue2": { "types": "./dist/vue2.d.ts", "import": "./dist/vue2.js" },
+    "./vue3": { "types": "./dist/vue3.d.ts", "import": "./dist/vue3.js" }
   },
   "runtimeExports": [
     {
@@ -24,6 +26,26 @@
         "parseRichTextWithDiagnostics",
         "sanitizeHtml",
         "serializeRichText"
+      ]
+    },
+    {
+      "publicPath": "./vue2",
+      "file": "dist/vue2.js",
+      "names": [
+        "createVue2Binding",
+        "createVue2InteractiveBinding",
+        "createVue2ReadonlyBinding",
+        "createVue2ViewerBinding"
+      ]
+    },
+    {
+      "publicPath": "./vue3",
+      "file": "dist/vue3.js",
+      "names": [
+        "createVue3Binding",
+        "createVue3InteractiveBinding",
+        "createVue3ReadonlyBinding",
+        "createVue3ViewerBinding"
       ]
     }
   ],
@@ -187,6 +209,92 @@
           "kind": "Interface",
           "type": "SerializeRichTextOptions"
         }
+      ]
+    },
+    {
+      "publicPath": "./vue2",
+      "file": "dist/vue2.d.ts",
+      "sha256": "1cb042b09cf86450dc9608b1ad7cec297ff7c912e121c07fb3d676deea06b17f",
+      "symbols": [
+        {
+          "name": "createVue2Binding",
+          "kind": "Function",
+          "type": "(options: Vue2BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue2InteractiveBinding",
+          "kind": "Function",
+          "type": "(options: Vue2BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue2ReadonlyBinding",
+          "kind": "Function",
+          "type": "(options: Vue2BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue2ViewerBinding",
+          "kind": "Function",
+          "type": "(options: Vue2BindingOptions) => VueBinding"
+        },
+        {
+          "name": "RichTextValue",
+          "kind": "Interface",
+          "type": "RichTextValue"
+        },
+        {
+          "name": "RichTextValueInput",
+          "kind": "Interface",
+          "type": "RichTextValueInput"
+        },
+        {
+          "name": "Vue2BindingOptions",
+          "kind": "Interface",
+          "type": "Vue2BindingOptions"
+        },
+        { "name": "VueBinding", "kind": "Interface", "type": "VueBinding" }
+      ]
+    },
+    {
+      "publicPath": "./vue3",
+      "file": "dist/vue3.d.ts",
+      "sha256": "6dcda4a7003e80daee181b70f9abcbcc487d4b94718c542f9bc788fc9d6dfd37",
+      "symbols": [
+        {
+          "name": "createVue3Binding",
+          "kind": "Function",
+          "type": "(options: Vue3BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue3InteractiveBinding",
+          "kind": "Function",
+          "type": "(options: Vue3BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue3ReadonlyBinding",
+          "kind": "Function",
+          "type": "(options: Vue3BindingOptions) => VueBinding"
+        },
+        {
+          "name": "createVue3ViewerBinding",
+          "kind": "Function",
+          "type": "(options: Vue3BindingOptions) => VueBinding"
+        },
+        {
+          "name": "RichTextValue",
+          "kind": "Interface",
+          "type": "RichTextValue"
+        },
+        {
+          "name": "RichTextValueInput",
+          "kind": "Interface",
+          "type": "RichTextValueInput"
+        },
+        {
+          "name": "Vue3BindingOptions",
+          "kind": "Interface",
+          "type": "Vue3BindingOptions"
+        },
+        { "name": "VueBinding", "kind": "Interface", "type": "VueBinding" }
       ]
     }
   ],
