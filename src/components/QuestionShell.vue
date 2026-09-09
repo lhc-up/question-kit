@@ -4,7 +4,11 @@
     :data-question-id="questionId"
     :data-blank-ready="blankBridge ? 'true' : 'false'"
   >
-    <slot :blank-bridge="blankBridge" />
+    <slot
+      :blank-bridge="blankBridge"
+      :interaction-state="blankInteractionState"
+      :blank-input="handleBlankInput"
+    />
   </div>
 </template>
 
@@ -17,6 +21,24 @@ export default {
     coreContext: { type: Object, default: undefined },
     diagnostics: { type: Array, default: () => [] },
     blankBridge: { type: Object, default: undefined },
+    blankAdapter: { type: Object, default: undefined },
+  },
+  emits: ['interaction-state'],
+  data() {
+    return {
+      blankInteractionState: this.blankAdapter?.getState?.() ?? {
+        answers: {},
+        diagnostics: [],
+      },
+    }
+  },
+  methods: {
+    handleBlankInput(event) {
+      if (!this.blankAdapter?.onInput) return this.blankInteractionState
+      this.blankInteractionState = this.blankAdapter.onInput(event)
+      this.$emit('interaction-state', this.blankInteractionState)
+      return this.blankInteractionState
+    },
   },
 }
 </script>

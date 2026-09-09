@@ -45,6 +45,26 @@ describe('QuestionShell engineering boundary', () => {
     expect(bridge.diagnostics()).toEqual([{ source: 'core', blankIds: ['b1'] }])
   })
 
+  it('connects the blank adapter to interaction state and input events', () => {
+    const onInput = vi.fn(() => ({ answers: { b1: '42' }, diagnostics: [] }))
+    const wrapper = mount(QuestionShell, {
+      propsData: {
+        blankAdapter: {
+          getState: () => ({ answers: {}, diagnostics: [] }),
+          onInput,
+        },
+      },
+    })
+    const result = (
+      wrapper.vm as unknown as { handleBlankInput: (event: unknown) => unknown }
+    ).handleBlankInput({ blankId: 'b1', value: '42' })
+    expect(onInput).toHaveBeenCalledWith({ blankId: 'b1', value: '42' })
+    expect(result).toEqual({ answers: { b1: '42' }, diagnostics: [] })
+    expect(wrapper.emitted('interaction-state')?.[0]).toEqual([
+      { answers: { b1: '42' }, diagnostics: [] },
+    ])
+  })
+
   it('adapts Core Question answers and diagnostics to the generic blank protocol', () => {
     let answer: Record<string, unknown> = { default: ['other-1'] }
     const question = {
