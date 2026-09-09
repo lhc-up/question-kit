@@ -4,6 +4,7 @@ import type { RichTextValue } from '../value/types.js'
 import { createRichTextValue } from '../value/factory.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
+import Underline from '@tiptap/extension-underline'
 import { runtimeError } from './diagnostics.js'
 import { createCapabilityRegistry } from './registry.js'
 
@@ -70,9 +71,10 @@ class Runtime implements EditorRuntime {
     })
     const extensions = [
       StarterKit,
+      Underline,
       ...capabilityExtensions.filter((extension) => {
         const name = (extension as { name?: unknown } | null)?.name
-        return name !== 'starterKit'
+        return name !== 'starterKit' && name !== 'underline'
       }),
     ]
     if (hasDocument && options.element !== undefined) {

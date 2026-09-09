@@ -21,8 +21,9 @@ describe('default text capability', () => {
   })
 
   it('exposes official StarterKit extensions without duplicating schema logic', () => {
-    expect(defaultTextExtensions).toHaveLength(1)
+    expect(defaultTextExtensions).toHaveLength(2)
     expect(defaultTextExtensions[0]?.name).toBe('starterKit')
+    expect(defaultTextExtensions[1]?.name).toBe('underline')
   })
 
   it('keeps text styles as a separate declarative capability', () => {

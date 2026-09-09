@@ -36,6 +36,20 @@ export const dependencyPolicy = {
       'A different rich-text runtime was deferred until the real Vue consumer matrix is verified.',
     expectedLicense: 'MIT',
   },
+  '@tiptap/extension-table': {
+    purpose:
+      'Provide the official table Schema and commands for the table capability.',
+    alternatives:
+      'A custom table implementation would duplicate official structure repair and selection behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-underline': {
+    purpose:
+      'Provide the official underline Mark for the default text capability.',
+    alternatives:
+      'A custom underline Mark would duplicate official HTML parsing and command behavior.',
+    expectedLicense: 'MIT',
+  },
   '@rollup/plugin-node-resolve': {
     purpose:
       'Resolve official capability dependencies into standalone subpath bundles.',

@@ -1,7 +1,8 @@
 import StarterKit from '@tiptap/starter-kit'
+import Underline from '@tiptap/extension-underline'
 import type { CapabilityDescriptor } from '../capabilities/types.js'
 
-export const defaultTextExtensions = Object.freeze([StarterKit])
+export const defaultTextExtensions = Object.freeze([StarterKit, Underline])
 
 export const defaultTextCapability: CapabilityDescriptor = Object.freeze({
   id: 'default-text',
