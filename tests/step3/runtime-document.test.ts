@@ -36,7 +36,11 @@ describe('runtime document value loop', () => {
   })
 
   it('renders sanitized readonly content into the supplied container', () => {
-    const element = document.createElement('div')
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => { innerHTML: string } }
+      }
+    ).document.createElement('div')
     const runtime = createEditor({
       mode: 'readonly',
       element,
