@@ -2,6 +2,7 @@ import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
 import type { RichTextDiagnostic } from '../value/types.js'
 import type { RichTextValue } from '../value/types.js'
 import { createRichTextValue } from '../value/factory.js'
+import { parseRichText } from '../html/parse.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
@@ -37,6 +38,7 @@ export interface EditorRuntime {
   readonly setHtml: (html: string) => RichTextValue
   readonly getHTML: () => string
   readonly getJSON: () => unknown
+  readonly insertHTML: (html: string) => RichTextValue
   dispose: () => void
 }
 
@@ -133,6 +135,26 @@ class Runtime implements EditorRuntime {
 
   getJSON(): unknown {
     return this.tiptap?.getJSON()
+  }
+
+  insertHTML(html: string): RichTextValue {
+    if (this.mode !== 'editor')
+      throw new Error(`runtime mode ${this.mode} is read-only`)
+    const safeHtml = parseRichText(html).html
+    if (this.tiptap) {
+      this.tiptap.commands.insertContent(safeHtml)
+      this.currentValue = createRichTextValue({
+        ...this.currentValue,
+        html: this.tiptap.getHTML(),
+      })
+    } else {
+      this.currentValue = createRichTextValue({
+        ...this.currentValue,
+        html: `${this.currentValue.html}${safeHtml}`,
+      })
+    }
+    this.onUpdate?.(this.currentValue)
+    return this.currentValue
   }
 
   dispose(): void {

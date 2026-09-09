@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
 import { createEditor } from '../../src/index.js'
 import { createRichTextValue } from '../../src/value/factory.js'
@@ -39,5 +40,22 @@ describe('runtime document value loop', () => {
     })
     expect(runtime.getHTML()).toContain('table')
     runtime.dispose()
+  })
+
+  it('executes HTML insertion only in Editor mode', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const editor = createEditor({
+      element,
+      value: createRichTextValue({ html: '<p>before</p>' }),
+    })
+    expect(editor.insertHTML('<p>after</p>').html).toContain('after')
+    expect(() =>
+      createEditor({ mode: 'readonly' }).insertHTML('<p>x</p>'),
+    ).toThrow(/edit|read-only/iu)
+    editor.dispose()
   })
 })
