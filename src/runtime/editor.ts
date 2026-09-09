@@ -1,5 +1,8 @@
 import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
 import type { RichTextDiagnostic } from '../value/types.js'
+import type { RichTextValue } from '../value/types.js'
+import { createRichTextValue } from '../value/factory.js'
+import { Editor as TiptapEditor } from '@tiptap/core'
 import { runtimeError } from './diagnostics.js'
 import { createCapabilityRegistry } from './registry.js'
 
@@ -18,6 +21,8 @@ export interface EditorRuntimeOptions {
   readonly mode?: EditorMode
   readonly capabilities?: readonly CapabilityDescriptor[]
   readonly context?: unknown
+  readonly value?: RichTextValue
+  readonly onUpdate?: (value: RichTextValue) => void
 }
 
 export interface EditorRuntime {
@@ -25,6 +30,8 @@ export interface EditorRuntime {
   readonly capabilities: readonly CapabilityDescriptor[]
   readonly diagnostics: readonly RichTextDiagnostic[]
   readonly isDisposed: boolean
+  readonly getValue: () => RichTextValue
+  readonly setHtml: (html: string) => RichTextValue
   dispose: () => void
 }
 
@@ -34,6 +41,9 @@ class Runtime implements EditorRuntime {
   readonly diagnostics: readonly RichTextDiagnostic[]
   private disposed = false
   private readonly disposers: readonly (() => void)[]
+  private currentValue: RichTextValue
+  private readonly tiptap?: TiptapEditor
+  private readonly onUpdate: ((value: RichTextValue) => void) | undefined
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
     if (!isMode(mode))
@@ -47,6 +57,24 @@ class Runtime implements EditorRuntime {
     this.mode = mode
     this.capabilities = registry.capabilities
     this.diagnostics = Object.freeze([])
+    this.currentValue = options.value ?? createRichTextValue({ html: '' })
+    this.onUpdate = options.onUpdate
+    const hasDocument =
+      typeof (globalThis as { document?: unknown }).document !== 'undefined'
+    if (hasDocument) {
+      this.tiptap = new TiptapEditor({
+        content: this.currentValue.html,
+        editable: mode === 'editor',
+        extensions: [],
+        onUpdate: ({ editor }) => {
+          this.currentValue = createRichTextValue({
+            ...this.currentValue,
+            html: editor.getHTML(),
+          })
+          this.onUpdate?.(this.currentValue)
+        },
+      })
+    }
     this.disposers = registry.setup(
       options.context === undefined
         ? { mode }
@@ -58,9 +86,33 @@ class Runtime implements EditorRuntime {
     return this.disposed
   }
 
+  getValue(): RichTextValue {
+    return this.currentValue
+  }
+
+  setHtml(html: string): RichTextValue {
+    if (this.mode !== 'editor')
+      throw new Error(`runtime mode ${this.mode} is read-only`)
+    if (this.tiptap) {
+      this.tiptap.commands.setContent(html, false)
+      this.currentValue = createRichTextValue({
+        ...this.currentValue,
+        html: this.tiptap.getHTML(),
+      })
+    } else {
+      this.currentValue = createRichTextValue({
+        ...this.currentValue,
+        html,
+      })
+    }
+    this.onUpdate?.(this.currentValue)
+    return this.currentValue
+  }
+
   dispose(): void {
     if (this.disposed) return
     this.disposed = true
+    this.tiptap?.destroy()
     for (const dispose of [...this.disposers].reverse()) dispose()
   }
 }
