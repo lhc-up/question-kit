@@ -15,6 +15,7 @@
         "compileBlankRelations",
         "createPaper",
         "evaluateBlankRelations",
+        "parseLegacyBlankDefinition",
         "parseStemModel",
         "removeQuestionsByType",
         "visitQuestions"
@@ -25,7 +26,7 @@
     {
       "publicPath": ".",
       "file": "dist/index.d.ts",
-      "sha256": "868b462dd1455b1066f3fb6bf96de24127b5698b026c4ccda9f2410698ce4c16",
+      "sha256": "283ce54f7e25ab6f041bd4199d54fa81a8d18149fc97e90e917b0bf3737816b7",
       "symbols": [
         {
           "name": "AnswerChangeEvent",
@@ -162,6 +163,16 @@
           "type": "IntegerBlankDefinition"
         },
         {
+          "name": "LegacyBlankDefinitionInput",
+          "kind": "Interface",
+          "type": "LegacyBlankDefinitionInput"
+        },
+        {
+          "name": "LegacyBlankDefinitionResult",
+          "kind": "Interface",
+          "type": "LegacyBlankDefinitionResult"
+        },
+        {
           "name": "MatchBlankDefinition",
           "kind": "TypeAlias",
           "type": "MatchBlankDefinition"
@@ -204,6 +215,11 @@
           "name": "PaperValidationResult",
           "kind": "Interface",
           "type": "PaperValidationResult"
+        },
+        {
+          "name": "parseLegacyBlankDefinition",
+          "kind": "Function",
+          "type": "(input: LegacyBlankDefinitionInput) => LegacyBlankDefinitionResult"
         },
         {
           "name": "parseStemModel",
