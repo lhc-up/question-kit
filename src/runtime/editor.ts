@@ -39,6 +39,8 @@ export interface EditorRuntime {
   readonly getHTML: () => string
   readonly getJSON: () => unknown
   readonly insertHTML: (html: string) => RichTextValue
+  readonly insertBlank: (attrs: Record<string, unknown>) => RichTextValue
+  readonly insertMedia: (attrs: Record<string, unknown>) => RichTextValue
   dispose: () => void
 }
 
@@ -155,6 +157,31 @@ class Runtime implements EditorRuntime {
     }
     this.onUpdate?.(this.currentValue)
     return this.currentValue
+  }
+
+  insertBlank(attrs: Record<string, unknown>): RichTextValue {
+    if (this.mode !== 'editor')
+      throw new Error(`runtime mode ${this.mode} is read-only`)
+    if (!this.capabilities.some((capability) => capability.id === 'blank'))
+      throw new Error('blank capability is not registered')
+    return this.insertHTML(
+      `<span data-node="blank" data-blank-id="${String(attrs.blankId ?? '')}" data-input-type="${String(attrs.inputType ?? 'text')}">${String(attrs.placeholder ?? '_________')}</span>`,
+    )
+  }
+
+  insertMedia(attrs: Record<string, unknown>): RichTextValue {
+    if (this.mode !== 'editor')
+      throw new Error(`runtime mode ${this.mode} is read-only`)
+    if (!this.capabilities.some((capability) => capability.id === 'media'))
+      throw new Error('media capability is not registered')
+    const mediaType =
+      attrs.mediaType === 'audio' || attrs.mediaType === 'video'
+        ? attrs.mediaType
+        : 'image'
+    const tag = mediaType === 'image' ? 'img' : mediaType
+    return this.insertHTML(
+      `<${tag} data-node="${mediaType}" data-resource-id="${String(attrs.resourceId ?? '')}"${attrs.width === undefined ? '' : ` width="${String(attrs.width)}"`}>`,
+    )
   }
 
   dispose(): void {

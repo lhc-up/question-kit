@@ -81,6 +81,17 @@ const ATTRS = new Set([
   'data-resource-id',
   'data-resource-type',
   'data-attachment-id',
+  'data-node',
+  'data-blank-id',
+  'data-input-type',
+  'data-allow-empty',
+  'data-placeholder',
+  'data-name',
+  'data-align',
+  'data-hidden-name',
+  'data-latex',
+  'data-numerator',
+  'data-denominator',
 ])
 const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'mailto:'])
 const SAFE_STYLES = new Set([

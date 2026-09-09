@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { createEditor } from '../../src/index.js'
 import { createRichTextValue } from '../../src/value/factory.js'
 import { tableCapability } from '../../src/capabilities/table.js'
+import { blankCapability } from '../../src/blank/index.js'
+import { defaultMediaCapability } from '../../src/extensions/media.js'
 
 describe('runtime document value loop', () => {
   it('keeps a RichTextValue source and emits immutable updates without a DOM', () => {
@@ -57,5 +59,34 @@ describe('runtime document value loop', () => {
       createEditor({ mode: 'readonly' }).insertHTML('<p>x</p>'),
     ).toThrow(/edit|read-only/iu)
     editor.dispose()
+  })
+
+  it('inserts blank and media nodes only when their capabilities are registered', () => {
+    const runtime = createEditor({
+      value: createRichTextValue({ html: '<p>before</p>' }),
+      capabilities: [blankCapability, defaultMediaCapability],
+      context: {
+        core: {
+          parseStemModel: () => ({
+            model: { blanks: [], relations: [] },
+            diagnostics: [],
+          }),
+        },
+      },
+    })
+    expect(
+      runtime.insertBlank({ blankId: 'b1', inputType: 'number' }).html,
+    ).toContain('data-node="blank"')
+    expect(
+      runtime.insertMedia({
+        mediaType: 'image',
+        resourceId: 'img-1',
+        width: 320,
+      }).html,
+    ).toContain('data-resource-id="img-1"')
+    runtime.dispose()
+    expect(() =>
+      createEditor().insertBlank({ blankId: 'b1', inputType: 'text' }),
+    ).toThrow(/capability/iu)
   })
 })
