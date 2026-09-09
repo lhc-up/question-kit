@@ -93,6 +93,45 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('maps Core validation issues to interactive diagnostics by blankId', () => {
+    const runtime = createEditor({
+      mode: 'interactive',
+      capabilities: [blankCapability],
+      context: {
+        core: {
+          parseStemModel: () => ({
+            model: { blanks: [], relations: [] },
+            diagnostics: [],
+          }),
+        },
+        question: {
+          getAnswer: () => ({ default: ['other-1'] }),
+          setAnswer: () => ({ diagnostics: [] }),
+          validate: () => ({
+            valid: false,
+            issues: [
+              {
+                rule: 'blank-relation',
+                message: '跨空错误',
+                paths: [['b1'], ['b2']],
+              },
+            ],
+          }),
+        },
+      },
+    })
+    runtime.answerBlank('b1', '1')
+    expect(runtime.getInteractionDiagnostics()).toEqual([
+      {
+        source: 'core',
+        code: 'blank-relation',
+        message: '跨空错误',
+        blankIds: ['b1', 'b2'],
+      },
+    ])
+    runtime.dispose()
+  })
+
   it('consumes registered capability extensions and exposes serialized HTML', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>table</p>' }),

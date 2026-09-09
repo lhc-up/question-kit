@@ -32,6 +32,7 @@ export interface VueBinding {
   insertHTML: (html: string) => RichTextValue
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
+  getInteractionDiagnostics: () => readonly unknown[]
   setValue: (value: RichTextValue) => void
   dispose: () => void
 }
@@ -99,8 +100,16 @@ export function createVueBinding(
     },
     answerBlank(blankId, value) {
       const result = runtime.answerBlank(blankId, value)
-      options.emit('answer', { blankId, value, result })
+      options.emit('answer', {
+        blankId,
+        value,
+        result,
+        diagnostics: runtime.getInteractionDiagnostics(),
+      })
       return result
+    },
+    getInteractionDiagnostics() {
+      return runtime.getInteractionDiagnostics()
     },
     setValue(value) {
       current = value

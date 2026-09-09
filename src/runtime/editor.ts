@@ -51,6 +51,7 @@ export interface EditorRuntime {
     cols?: number
   }) => RichTextValue
   readonly answerBlank: (blankId: string, value: string) => unknown
+  readonly getInteractionDiagnostics: () => readonly unknown[]
   dispose: () => void
 }
 
@@ -64,6 +65,7 @@ class Runtime implements EditorRuntime {
   private readonly tiptap?: TiptapEditor
   private readonly onUpdate: ((value: RichTextValue) => void) | undefined
   private readonly context: unknown
+  private interactionDiagnostics: readonly unknown[] = Object.freeze([])
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
     if (!isMode(mode))
@@ -245,10 +247,43 @@ class Runtime implements EditorRuntime {
     )?.question
     if (!question?.setAnswer)
       throw new Error('interactive blank requires a Core question context')
-    return question.setAnswer({
+    const result = question.setAnswer({
       ...(question.getAnswer?.() ?? {}),
       [blankId]: value,
     })
+    const validation = (
+      question as {
+        validate?: () => {
+          issues?: readonly {
+            code?: string
+            rule?: string
+            message: string
+            paths?: readonly (readonly (string | number)[])[]
+          }[]
+        }
+      }
+    ).validate?.()
+    this.interactionDiagnostics = Object.freeze(
+      (validation?.issues ?? []).map((issue) =>
+        Object.freeze({
+          source: 'core',
+          code: issue.code ?? issue.rule ?? 'validation-error',
+          message: issue.message,
+          blankIds: Object.freeze([
+            ...new Set(
+              (issue.paths ?? []).flatMap((path) =>
+                typeof path[0] === 'string' ? [path[0]] : [],
+              ),
+            ),
+          ]),
+        }),
+      ),
+    )
+    return result
+  }
+
+  getInteractionDiagnostics(): readonly unknown[] {
+    return this.interactionDiagnostics
   }
 
   dispose(): void {
