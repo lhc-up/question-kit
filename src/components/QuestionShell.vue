@@ -23,7 +23,6 @@ export default {
     blankBridge: { type: Object, default: undefined },
     blankAdapter: { type: Object, default: undefined },
   },
-  emits: ['interaction-state'],
   data() {
     return {
       blankInteractionState: this.blankAdapter?.getState?.() ?? {
