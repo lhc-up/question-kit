@@ -33,7 +33,7 @@ function mediaNode(name: 'image' | 'audio' | 'video', tag: string) {
   })
 }
 
-export const mediaExtensions = Object.freeze([
+const mediaExtensions: readonly unknown[] = Object.freeze([
   mediaNode('image', 'img'),
   mediaNode('audio', 'audio'),
   mediaNode('video', 'video'),
