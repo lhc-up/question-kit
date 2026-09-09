@@ -6,6 +6,8 @@ import { parseRichText } from '../html/parse.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
+import { defaultTextCapability } from '../extensions/default.js'
+import { defaultMediaCapability } from '../extensions/media.js'
 import { runtimeError } from './diagnostics.js'
 import { createCapabilityRegistry } from './registry.js'
 import type {
@@ -425,7 +427,18 @@ export function createRuntime(
   options: EditorRuntimeOptions = {},
   mode: EditorMode = 'editor',
 ): EditorRuntime {
-  return new Runtime(options, mode)
+  const explicit = options.capabilities ?? []
+  const explicitIds = new Set(explicit.map((capability) => capability.id))
+  const capabilities = [
+    ...(explicitIds.has(defaultTextCapability.id)
+      ? []
+      : [defaultTextCapability]),
+    ...(explicitIds.has(defaultMediaCapability.id)
+      ? []
+      : [defaultMediaCapability]),
+    ...explicit,
+  ]
+  return new Runtime({ ...options, capabilities }, mode)
 }
 
 export function createEditor(

@@ -7,6 +7,8 @@ import {
   createViewer,
   type CapabilityDescriptor,
 } from '../../src/index.js'
+import { defaultMediaCapability } from '../../src/extensions/media.js'
+import { defaultTextCapability } from '../../src/extensions/default.js'
 
 const capability = (id: string): CapabilityDescriptor => ({
   id,
@@ -28,11 +30,35 @@ describe('framework-neutral editor runtime', () => {
     for (const [factory, mode] of factories) {
       const runtime = factory({ capabilities: [descriptor] })
       expect(runtime.mode).toBe(mode)
-      expect(runtime.capabilities).toEqual([descriptor])
+      expect(runtime.capabilities.map(({ id }) => id)).toEqual([
+        'default-text',
+        'media',
+        descriptor.id,
+      ])
       expect(Object.isFrozen(runtime.capabilities)).toBe(true)
       expect(Object.isFrozen(runtime.capabilities[0])).toBe(true)
       runtime.dispose()
     }
+  })
+
+  it('always includes default text and media capabilities before explicit extensions', () => {
+    const runtime = createEditor({ capabilities: [] })
+    expect(runtime.capabilities.map(({ id }) => id)).toEqual([
+      defaultTextCapability.id,
+      defaultMediaCapability.id,
+    ])
+    runtime.dispose()
+  })
+
+  it('does not duplicate defaults when callers explicitly include them', () => {
+    const runtime = createEditor({
+      capabilities: [defaultTextCapability, defaultMediaCapability],
+    })
+    expect(runtime.capabilities.map(({ id }) => id)).toEqual([
+      defaultTextCapability.id,
+      defaultMediaCapability.id,
+    ])
+    runtime.dispose()
   })
 
   it('runs capability setup before exposing the created runtime and disposes it once', () => {
