@@ -29,6 +29,7 @@ export interface VueBinding {
   readonly runtime: EditorRuntime
   readonly value: RichTextValue
   update: (input: RichTextValueInput) => RichTextValue | undefined
+  insertHTML: (html: string) => RichTextValue
   answer: (payload: unknown) => void
   setValue: (value: RichTextValue) => void
   dispose: () => void
@@ -83,6 +84,12 @@ export function createVueBinding(
       })
       current = next
       if (mode === 'editor') runtime.setHtml(next.html)
+      options.emit(modelEvent, next)
+      return next
+    },
+    insertHTML(html) {
+      const next = runtime.insertHTML(html)
+      current = next
       options.emit(modelEvent, next)
       return next
     },

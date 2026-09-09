@@ -33,6 +33,11 @@ describe('Vue bindings', () => {
     expect(binding.runtime.mode).toBe('editor')
   })
 
+  it('exposes the shared safe insertion command', () => {
+    const binding = createVue3Binding({ value: value(), emit: vi.fn() })
+    expect(binding.insertHTML('<p>inserted</p>').html).toContain('inserted')
+  })
+
   it('does not emit model updates from Readonly', () => {
     const emit = vi.fn()
     const binding = createVue2ReadonlyBinding({ value: value(), emit })

@@ -35,6 +35,9 @@ export default {
     updateValue(input: { html: string }) {
       return this.binding?.update(input)
     },
+    insertHTML(html: string) {
+      return this.binding?.insertHTML(html)
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },

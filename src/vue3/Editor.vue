@@ -42,6 +42,7 @@ export default defineComponent({
       binding,
       editor,
       updateValue: (input: { html: string }) => binding.value?.update(input),
+      insertHTML: (html: string) => binding.value?.insertHTML(html),
       answer: (payload: unknown) => binding.value?.answer(payload),
     }
   },
