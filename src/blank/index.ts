@@ -1,4 +1,7 @@
-import type { CapabilityDescriptor } from '../capabilities/types.js'
+import type {
+  CapabilityDescriptor,
+  CapabilitySetupContext,
+} from '../capabilities/types.js'
 export { createBlankNode } from './schema.js'
 export type { BlankNode, BlankNodeAttrs } from './schema.js'
 
@@ -8,7 +11,7 @@ export const blankCapability: CapabilityDescriptor = Object.freeze({
   version: '1.0.0',
   nodes: ['blank'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
-  setup(context) {
+  setup(context: CapabilitySetupContext) {
     const core = (context.context as { core?: unknown } | undefined)?.core
     if (
       !core ||
