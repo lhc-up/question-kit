@@ -8,6 +8,10 @@ import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import { runtimeError } from './diagnostics.js'
 import { createCapabilityRegistry } from './registry.js'
+import type {
+  BlankInteractionContext,
+  BlankInteractionState,
+} from '../blank/interaction.js'
 
 const MODES: readonly EditorMode[] = [
   'editor',
@@ -52,6 +56,8 @@ export interface EditorRuntime {
   }) => RichTextValue
   readonly answerBlank: (blankId: string, value: string) => unknown
   readonly getInteractionDiagnostics: () => readonly unknown[]
+  readonly getInteractionState: () => BlankInteractionState
+  readonly refreshInteractionState: () => void
   dispose: () => void
 }
 
@@ -67,6 +73,10 @@ class Runtime implements EditorRuntime {
   private readonly context: unknown
   private readonly hostElement: unknown
   private interactionDiagnostics: readonly unknown[] = Object.freeze([])
+  private interactionState: BlankInteractionState = Object.freeze({
+    answers: Object.freeze({}),
+    diagnostics: Object.freeze([]),
+  })
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
     if (!isMode(mode))
@@ -83,6 +93,9 @@ class Runtime implements EditorRuntime {
     this.currentValue = options.value ?? createRichTextValue({ html: '' })
     this.onUpdate = options.onUpdate
     this.context = options.context
+    const interaction = this.getInteractionContext()
+    if (interaction?.state !== undefined)
+      this.interactionState = interaction.state
     this.hostElement = options.element
     const hasDocument =
       typeof (globalThis as { document?: unknown }).document !== 'undefined'
@@ -103,6 +116,7 @@ class Runtime implements EditorRuntime {
       element.innerHTML = parseRichText(this.currentValue.html).html
       if (mode === 'interactive')
         this.installInteractiveListeners(options.element)
+      if (mode === 'interactive') this.refreshInteractionState()
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
       this.tiptap = new TiptapEditor({
@@ -239,6 +253,14 @@ class Runtime implements EditorRuntime {
       throw new Error(`runtime mode ${this.mode} does not accept answers`)
     if (!this.capabilities.some((capability) => capability.id === 'blank'))
       throw new Error('blank capability is not registered')
+    const interaction = this.getInteractionContext()
+    if (interaction !== undefined) {
+      const result = interaction.onInput({ blankId, value })
+      if (result !== undefined) this.interactionState = result
+      this.interactionDiagnostics = this.interactionState.diagnostics
+      this.refreshInteractionState()
+      return result
+    }
     const question = (
       this.context as
         | {
@@ -289,6 +311,42 @@ class Runtime implements EditorRuntime {
 
   getInteractionDiagnostics(): readonly unknown[] {
     return this.interactionDiagnostics
+  }
+
+  getInteractionState(): BlankInteractionState {
+    return this.interactionState
+  }
+
+  refreshInteractionState(): void {
+    this.applyInteractionState()
+    this.applyInteractionDiagnostics()
+  }
+
+  private getInteractionContext(): BlankInteractionContext | undefined {
+    return (
+      this.context as { interaction?: BlankInteractionContext } | undefined
+    )?.interaction
+  }
+
+  private applyInteractionState(): void {
+    const host = this.hostElement as
+      | {
+          querySelectorAll?: (selector: string) => Iterable<{
+            getAttribute?: (name: string) => string | null
+            setAttribute?: (name: string, value: string) => void
+          }>
+        }
+      | undefined
+    if (!host?.querySelectorAll) return
+    for (const node of host.querySelectorAll('[data-blank-id]')) {
+      const blankId = node.getAttribute?.('data-blank-id')
+      if (typeof blankId !== 'string') continue
+      const answer = this.interactionState.answers[blankId]
+      if (answer !== undefined) {
+        node.setAttribute?.('data-answer', answer)
+        ;(node as { textContent?: string }).textContent = answer
+      }
+    }
   }
 
   private applyInteractionDiagnostics(): void {

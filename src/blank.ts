@@ -1,4 +1,5 @@
 export * from './blank/index.js'
+export * from './blank/interaction.js'
 export { migrateLegacyBlank } from './blank/migration.js'
 export { updateBlankNode } from './blank/editor-renderer.js'
 export { renderReadonlyBlank } from './blank/readonly-renderer.js'

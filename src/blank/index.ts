@@ -1,7 +1,4 @@
-import type {
-  CapabilityDescriptor,
-  CapabilitySetupContext,
-} from '../capabilities/types.js'
+import type { CapabilityDescriptor } from '../capabilities/types.js'
 import { blankExtension } from './tiptap.js'
 export { createBlankNode } from './schema.js'
 export type { BlankNode, BlankNodeAttrs } from './schema.js'
@@ -13,15 +10,6 @@ export const blankCapability: CapabilityDescriptor = Object.freeze({
   nodes: ['blank'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
   extensions: Object.freeze([blankExtension]) as readonly unknown[],
-  setup(context: CapabilitySetupContext) {
-    const core = (context.context as { core?: unknown } | undefined)?.core
-    if (
-      !core ||
-      typeof (core as { parseStemModel?: unknown }).parseStemModel !==
-        'function'
-    )
-      throw new Error('blank capability requires Core runtime')
-  },
 })
 
 export function mapCoreDiagnostic(input: {

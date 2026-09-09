@@ -46,14 +46,11 @@ describe('blank capability contract', () => {
     expect(blankExtension.config.atom).toBe(true)
   })
 
-  it('requires an explicit Core runtime context when registered', () => {
-    expect(() => createEditor({ capabilities: [blankCapability] })).toThrow(
-      /core|blank/iu,
-    )
+  it('allows protocol registration without a direct Core Question context', () => {
     const runtimes = [
-      createEditor({ capabilities: [blankCapability], context: { core } }),
-      createReadonly({ capabilities: [blankCapability], context: { core } }),
-      createInteractive({ capabilities: [blankCapability], context: { core } }),
+      createEditor({ capabilities: [blankCapability] }),
+      createReadonly({ capabilities: [blankCapability] }),
+      createInteractive({ capabilities: [blankCapability] }),
     ]
     for (const runtime of runtimes) runtime.dispose()
   })
