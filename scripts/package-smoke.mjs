@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawn } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 
 await import('./pack.mjs')
 
@@ -16,13 +17,23 @@ const uiPack = JSON.parse(
 )
 const corePack = JSON.parse(
   await readFile(
-    new URL('../../wj-core/.artifacts/latest-pack.json', import.meta.url),
+    join(
+      process.env.WJ_CORE_ROOT ??
+        join(fileURLToPath(new URL('../..', import.meta.url)), 'wj-core'),
+      '.artifacts',
+      'latest-pack.json',
+    ),
     'utf8',
   ),
 )
 const editorPack = JSON.parse(
   await readFile(
-    new URL('../../editor/.artifacts/latest-pack.json', import.meta.url),
+    join(
+      process.env.WJ_EDITOR_ROOT ??
+        join(fileURLToPath(new URL('../..', import.meta.url)), 'editor'),
+      '.artifacts',
+      'latest-pack.json',
+    ),
     'utf8',
   ),
 )
@@ -70,7 +81,7 @@ try {
 
   await writeFile(
     join(temporary, 'smoke.mjs'),
-    "import assert from 'node:assert/strict'\nassert.deepEqual(Object.keys(await import('@liyun-fe/wj-core')), [])\nassert.deepEqual(Object.keys(await import('@liyun-fe/editor')), [])\nassert.match(import.meta.resolve('@liyun-fe/wj-ui'), /dist\\/index\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/shell'), /dist\\/shell\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/style.css'), /dist\\/style\\.css$/)\nawait assert.rejects(import('@liyun-fe/wj-ui/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
+    "import assert from 'node:assert/strict'\nconst core = await import('@liyun-fe/wj-core')\nconst editor = await import('@liyun-fe/editor')\nassert.equal(typeof core.createPaper, 'function')\nassert.equal(typeof core.parseStemModel, 'function')\nassert.equal(typeof editor.createEditor, 'function')\nassert.match(import.meta.resolve('@liyun-fe/wj-ui'), /dist\\/index\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/shell'), /dist\\/shell\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/style.css'), /dist\\/style\\.css$/)\nawait assert.rejects(import('@liyun-fe/wj-ui/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
   )
   await run(process.execPath, ['smoke.mjs'])
 
