@@ -1,7 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { QuestionShell } from '../src/shell.js'
-import { createBlankInteractionBridge } from '../src/blank.js'
+import {
+  createBlankInteractionAdapter,
+  createBlankInteractionBridge,
+} from '../src/blank.js'
 
 describe('QuestionShell engineering boundary', () => {
   it('renders a stable shell without questionnaire behavior', () => {
@@ -40,5 +43,35 @@ describe('QuestionShell engineering boundary', () => {
     bridge.input('b1', '42')
     expect(input).toHaveBeenCalledWith('b1', '42')
     expect(bridge.diagnostics()).toEqual([{ source: 'core', blankIds: ['b1'] }])
+  })
+
+  it('adapts Core Question answers and diagnostics to the generic blank protocol', () => {
+    let answer: Record<string, unknown> = { default: ['other-1'] }
+    const question = {
+      getAnswer: () => answer,
+      setAnswer: (next: Record<string, unknown>) => {
+        answer = next
+      },
+      validate: () => ({
+        issues:
+          answer.b1 === 'bad'
+            ? [
+                {
+                  rule: 'invalid-number',
+                  message: '请输入数字',
+                  paths: [['b1']],
+                },
+              ]
+            : [],
+      }),
+    }
+    const adapter = createBlankInteractionAdapter(question)
+    expect(adapter.getState().answers).toEqual({})
+    const next = adapter.onInput({ blankId: 'b1', value: 'bad' })
+    expect(next.answers).toEqual({ b1: 'bad' })
+    expect(next.diagnostics[0]).toMatchObject({
+      code: 'invalid-number',
+      blankIds: ['b1'],
+    })
   })
 })

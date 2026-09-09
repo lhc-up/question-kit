@@ -4,4 +4,7 @@ export {
   createBlankInteractionBridge,
   type BlankInteractiveRenderer,
   type BlankInteractionBridge,
+  createBlankInteractionAdapter,
+  type BlankQuestionLike,
+  type BlankInteractionState,
 } from './blank.js'
