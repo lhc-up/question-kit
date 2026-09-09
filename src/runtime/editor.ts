@@ -91,7 +91,11 @@ class Runtime implements EditorRuntime {
         return name !== 'starterKit' && name !== 'underline'
       }),
     ]
-    if (hasDocument && options.element !== undefined) {
+    if (hasDocument && options.element !== undefined && mode !== 'editor') {
+      const element = options.element as { innerHTML?: string }
+      element.innerHTML = parseRichText(this.currentValue.html).html
+    }
+    if (hasDocument && options.element !== undefined && mode === 'editor') {
       this.tiptap = new TiptapEditor({
         element: options.element as never,
         content: this.currentValue.html,

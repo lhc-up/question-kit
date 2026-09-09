@@ -35,6 +35,20 @@ describe('runtime document value loop', () => {
     viewer.dispose()
   })
 
+  it('renders sanitized readonly content into the supplied container', () => {
+    const element = document.createElement('div')
+    const runtime = createEditor({
+      mode: 'readonly',
+      element,
+      value: createRichTextValue({
+        html: '<p>Hello <strong>world</strong><script>alert(1)</script></p>',
+      }),
+    })
+    expect(element.innerHTML).toContain('<p>Hello <strong>world</strong></p>')
+    expect(element.innerHTML).not.toContain('<script')
+    runtime.dispose()
+  })
+
   it('consumes registered capability extensions and exposes serialized HTML', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>table</p>' }),

@@ -1,7 +1,5 @@
 <template>
-  <div class="liyun-richtext" :data-mode="mode">
-    {{ binding ? binding.value.text : value.text }}
-  </div>
+  <div ref="viewer" class="liyun-richtext" :data-mode="mode" />
 </template>
 
 <script lang="ts">
@@ -20,11 +18,12 @@ export default {
   data() {
     return { binding: null as VueBinding | null }
   },
-  created() {
+  mounted() {
     this.binding = createVueBinding(this.mode as EditorMode, 'input', {
       value: this.value as RichTextValue,
       capabilities: this.capabilities as CapabilityDescriptor[],
       context: this.context,
+      element: this.$refs.viewer,
       emit: this.$emit.bind(this),
     })
   },
