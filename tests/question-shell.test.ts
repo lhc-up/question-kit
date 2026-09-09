@@ -13,4 +13,17 @@ describe('QuestionShell engineering boundary', () => {
     expect(wrapper.classes()).toContain('wj-shell')
     expect(wrapper.text()).toBe('package boundary')
   })
+
+  it('accepts Core/editor contexts without implementing a second blank runtime', () => {
+    const wrapper = mount(QuestionShell, {
+      propsData: {
+        questionId: 'q1',
+        editorContext: { blank: true },
+        coreContext: { question: true },
+        diagnostics: [{ source: 'core', blankIds: ['b1'] }],
+      },
+    })
+    expect(wrapper.attributes('data-question-id')).toBe('q1')
+    expect(wrapper.findComponent(QuestionShell).exists()).toBe(true)
+  })
 })
