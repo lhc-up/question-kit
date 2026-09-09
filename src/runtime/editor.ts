@@ -50,6 +50,7 @@ export interface EditorRuntime {
     rows?: number
     cols?: number
   }) => RichTextValue
+  readonly answerBlank: (blankId: string, value: string) => unknown
   dispose: () => void
 }
 
@@ -62,6 +63,7 @@ class Runtime implements EditorRuntime {
   private currentValue: RichTextValue
   private readonly tiptap?: TiptapEditor
   private readonly onUpdate: ((value: RichTextValue) => void) | undefined
+  private readonly context: unknown
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
     if (!isMode(mode))
@@ -77,6 +79,7 @@ class Runtime implements EditorRuntime {
     this.diagnostics = Object.freeze([])
     this.currentValue = options.value ?? createRichTextValue({ html: '' })
     this.onUpdate = options.onUpdate
+    this.context = options.context
     const hasDocument =
       typeof (globalThis as { document?: unknown }).document !== 'undefined'
     const capabilityExtensions = this.capabilities.flatMap((capability) => {
@@ -223,6 +226,29 @@ class Runtime implements EditorRuntime {
       () => `<tr>${'<td></td>'.repeat(cols)}</tr>`,
     ).join('')
     return this.insertHTML(`<table><tbody>${body}</tbody></table>`)
+  }
+
+  answerBlank(blankId: string, value: string): unknown {
+    if (this.mode !== 'interactive')
+      throw new Error(`runtime mode ${this.mode} does not accept answers`)
+    if (!this.capabilities.some((capability) => capability.id === 'blank'))
+      throw new Error('blank capability is not registered')
+    const question = (
+      this.context as
+        | {
+            question?: {
+              getAnswer?: () => Record<string, unknown> | undefined
+              setAnswer?: (answer: Record<string, unknown>) => unknown
+            }
+          }
+        | undefined
+    )?.question
+    if (!question?.setAnswer)
+      throw new Error('interactive blank requires a Core question context')
+    return question.setAnswer({
+      ...(question.getAnswer?.() ?? {}),
+      [blankId]: value,
+    })
   }
 
   dispose(): void {

@@ -44,6 +44,8 @@ export default defineComponent({
       updateValue: (input: { html: string }) => binding.value?.update(input),
       insertHTML: (html: string) => binding.value?.insertHTML(html),
       answer: (payload: unknown) => binding.value?.answer(payload),
+      answerBlank: (blankId: string, value: string) =>
+        binding.value?.answerBlank(blankId, value),
     }
   },
 })

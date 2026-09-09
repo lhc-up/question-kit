@@ -63,4 +63,29 @@ describe('Vue bindings', () => {
     )
     expect(binding.runtime.mode).toBe('interactive')
   })
+
+  it('forwards Interactive blank answers to the shared runtime', () => {
+    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const binding = createVue3InteractiveBinding({
+      value: value(),
+      emit: vi.fn(),
+      capabilities: [
+        {
+          id: 'blank',
+          protocolVersion: 1,
+          version: '1.0.0',
+          nodes: ['blank'],
+          setup: () => undefined,
+        },
+      ],
+      context: {
+        question: {
+          getAnswer: () => ({ default: ['other-1'] }),
+          setAnswer,
+        },
+      },
+    })
+    binding.answerBlank('b1', '42')
+    expect(setAnswer).toHaveBeenCalledWith({ default: ['other-1'], b1: '42' })
+  })
 })

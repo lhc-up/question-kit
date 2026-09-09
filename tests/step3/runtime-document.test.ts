@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createEditor } from '../../src/index.js'
 import { createRichTextValue } from '../../src/value/factory.js'
 import { tableCapability } from '../../src/capabilities/table.js'
@@ -50,6 +50,46 @@ describe('runtime document value loop', () => {
     })
     expect(element.innerHTML).toContain('<p>Hello <strong>world</strong></p>')
     expect(element.innerHTML).not.toContain('<script')
+    runtime.dispose()
+  })
+
+  it('renders Interactive content with blank nodes available for interaction', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => { innerHTML: string } }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      mode: 'interactive',
+      element,
+      value: createRichTextValue({
+        html: '<p><span data-node="blank" data-blank-id="b1" data-input-type="number">____</span></p>',
+      }),
+    })
+    expect(element.innerHTML).toContain('data-blank-id="b1"')
+    runtime.dispose()
+  })
+
+  it('forwards Interactive blank answers to the supplied Core question', () => {
+    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const runtime = createEditor({
+      mode: 'interactive',
+      context: {
+        core: {
+          parseStemModel: () => ({
+            model: { blanks: [], relations: [] },
+            diagnostics: [],
+          }),
+        },
+        question: {
+          getAnswer: () => ({ default: ['other-1'] }),
+          setAnswer,
+        },
+      },
+      capabilities: [blankCapability],
+    })
+    runtime.answerBlank('b1', '42')
+    expect(setAnswer).toHaveBeenCalledWith({ default: ['other-1'], b1: '42' })
     runtime.dispose()
   })
 

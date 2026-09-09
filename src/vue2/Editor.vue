@@ -41,6 +41,9 @@ export default {
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },
+    answerBlank(blankId: string, value: string) {
+      return this.binding?.answerBlank(blankId, value)
+    },
   },
   watch: {
     value(next: RichTextValue) {

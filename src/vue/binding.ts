@@ -31,6 +31,7 @@ export interface VueBinding {
   update: (input: RichTextValueInput) => RichTextValue | undefined
   insertHTML: (html: string) => RichTextValue
   answer: (payload: unknown) => void
+  answerBlank: (blankId: string, value: string) => unknown
   setValue: (value: RichTextValue) => void
   dispose: () => void
 }
@@ -95,6 +96,11 @@ export function createVueBinding(
     },
     answer(payload) {
       if (mode === 'interactive') options.emit('answer', payload)
+    },
+    answerBlank(blankId, value) {
+      const result = runtime.answerBlank(blankId, value)
+      options.emit('answer', { blankId, value, result })
+      return result
     },
     setValue(value) {
       current = value
