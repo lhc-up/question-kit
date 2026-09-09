@@ -109,7 +109,9 @@ async function renderWithPlaywright(browser, fixture, directory) {
   page.on('pageerror', (error) => pageErrors.push(error.message))
   try {
     await page.goto(pathToFileURL(join(directory, 'index.html')).href)
-    await page.waitForFunction('window.__WJ_FIXTURE_READY__ === true')
+    await page.waitForFunction('window.__WJ_FIXTURE_READY__ === true', null, {
+      timeout: 15_000,
+    })
     const shell = page.locator('.wj-shell')
     await shell.waitFor({ state: 'visible' })
     assert.equal(
@@ -224,8 +226,10 @@ try {
   browser = await chromium.launch({
     executablePath: chromium.executablePath(),
   })
+  console.log('consumer-fixtures: browser launched')
   const results = []
   for (const fixture of fixtures) {
+    console.log(`consumer-fixtures: start ${fixture.name}`)
     const first = await executeCopy(
       fixture,
       1,
@@ -244,6 +248,7 @@ try {
     assert.equal(first.lockHash, second.lockHash)
     assert.notEqual(first.nodeModules, second.nodeModules)
     await renderWithPlaywright(browser, fixture, first.directory)
+    console.log(`consumer-fixtures: rendered ${fixture.name}`)
     results.push({
       fixture: fixture.name,
       bundleHash: first.bundleHash,
@@ -279,6 +284,7 @@ try {
       2,
     )}\n`,
   )
+  console.log('consumer-fixtures: report written')
 } finally {
   if (browser) await browser.close()
   await rm(temporary, { recursive: true, force: true })

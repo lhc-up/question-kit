@@ -5,8 +5,11 @@ import { QuestionShell as QuestionShellFromSubpath } from '@liyun-fe/wj-ui/shell
 import '@liyun-fe/wj-ui/style.css'
 import { createApp, h } from 'vue'
 
-if (Object.keys(core).length !== 0 || Object.keys(editor).length !== 0) {
-  throw new Error('Foundation packages must not expose placeholder APIs')
+if (
+  typeof core.createPaper !== 'function' ||
+  typeof editor.createEditor !== 'function'
+) {
+  throw new Error('Core and Editor public APIs are unavailable')
 }
 if (QuestionShell !== QuestionShellFromSubpath) {
   throw new Error('UI root and shell subpath must expose the same component')
