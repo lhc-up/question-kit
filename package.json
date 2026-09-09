@@ -19,6 +19,30 @@
     "./vue3": {
       "types": "./dist/vue3.d.ts",
       "import": "./dist/vue3.js"
+    },
+    "./media": {
+      "types": "./dist/media.d.ts",
+      "import": "./dist/media.js"
+    },
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "import": "./dist/table.js"
+    },
+    "./formula": {
+      "types": "./dist/formula.d.ts",
+      "import": "./dist/formula.js"
+    },
+    "./fraction": {
+      "types": "./dist/fraction.d.ts",
+      "import": "./dist/fraction.js"
+    },
+    "./attachments": {
+      "types": "./dist/attachments.d.ts",
+      "import": "./dist/attachments.js"
+    },
+    "./blank": {
+      "types": "./dist/blank.d.ts",
+      "import": "./dist/blank.js"
     }
   },
   "files": [
@@ -69,6 +93,7 @@
   "devDependencies": {
     "@changesets/cli": "3.0.0",
     "@eslint/js": "10.0.1",
+    "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-typescript": "12.3.0",
     "@tiptap/core": "2.27.3",
     "@tiptap/extension-table": "^2.27.3",

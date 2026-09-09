@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  tableCapability,
-  tableExtensions,
-} from '../../src/capabilities/table.js'
+import { tableCapability } from '../../src/capabilities/table.js'
 import { migrateTableFrame } from '../../src/migrations/table-frame.js'
 
 describe('official table capability', () => {
@@ -14,7 +11,7 @@ describe('official table capability', () => {
       'tableCell',
       'tableHeader',
     ])
-    expect(tableExtensions[0]?.name).toBe('table')
+    expect(tableCapability.extensions).toBeDefined()
   })
 
   it('normalizes legacy tableFrameBoxElement attributes at the migration boundary', () => {

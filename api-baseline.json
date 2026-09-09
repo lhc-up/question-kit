@@ -6,7 +6,22 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
     "./vue2": { "types": "./dist/vue2.d.ts", "import": "./dist/vue2.js" },
-    "./vue3": { "types": "./dist/vue3.d.ts", "import": "./dist/vue3.js" }
+    "./vue3": { "types": "./dist/vue3.d.ts", "import": "./dist/vue3.js" },
+    "./media": { "types": "./dist/media.d.ts", "import": "./dist/media.js" },
+    "./table": { "types": "./dist/table.d.ts", "import": "./dist/table.js" },
+    "./formula": {
+      "types": "./dist/formula.d.ts",
+      "import": "./dist/formula.js"
+    },
+    "./fraction": {
+      "types": "./dist/fraction.d.ts",
+      "import": "./dist/fraction.js"
+    },
+    "./attachments": {
+      "types": "./dist/attachments.d.ts",
+      "import": "./dist/attachments.js"
+    },
+    "./blank": { "types": "./dist/blank.d.ts", "import": "./dist/blank.js" }
   },
   "runtimeExports": [
     {
@@ -46,6 +61,44 @@
         "createVue3InteractiveBinding",
         "createVue3ReadonlyBinding",
         "createVue3ViewerBinding"
+      ]
+    },
+    {
+      "publicPath": "./media",
+      "file": "dist/media.js",
+      "names": ["defaultMediaCapability"]
+    },
+    {
+      "publicPath": "./table",
+      "file": "dist/table.js",
+      "names": ["tableCapability"]
+    },
+    {
+      "publicPath": "./formula",
+      "file": "dist/formula.js",
+      "names": ["formulaCapability", "normalizeFormula"]
+    },
+    {
+      "publicPath": "./fraction",
+      "file": "dist/fraction.js",
+      "names": ["createFraction", "fractionCapability"]
+    },
+    {
+      "publicPath": "./attachments",
+      "file": "dist/attachments.js",
+      "names": ["attachmentsCapability", "renderAttachment"]
+    },
+    {
+      "publicPath": "./blank",
+      "file": "dist/blank.js",
+      "names": [
+        "blankCapability",
+        "createBlankNode",
+        "createInteractiveBlankRenderer",
+        "mapCoreDiagnostic",
+        "migrateLegacyBlank",
+        "renderReadonlyBlank",
+        "updateBlankNode"
       ]
     }
   ],
@@ -295,6 +348,146 @@
           "type": "Vue3BindingOptions"
         },
         { "name": "VueBinding", "kind": "Interface", "type": "VueBinding" }
+      ]
+    },
+    {
+      "publicPath": "./media",
+      "file": "dist/media.d.ts",
+      "sha256": "7d725553f2f9739178def30e64d8d8618329c69657cce136088b6f2be0852811",
+      "symbols": [
+        {
+          "name": "defaultMediaCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        }
+      ]
+    },
+    {
+      "publicPath": "./table",
+      "file": "dist/table.d.ts",
+      "sha256": "7609de028eb2e9fe7a5c3285e0627d8c498d31e7e6897a6de5c11b5f06493b53",
+      "symbols": [
+        {
+          "name": "tableCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        }
+      ]
+    },
+    {
+      "publicPath": "./formula",
+      "file": "dist/formula.d.ts",
+      "sha256": "9411f846dc8a5c4f04dd13d75b4500919dcd35d36c70831eaf3ad95b4defee01",
+      "symbols": [
+        { "name": "FormulaAttrs", "kind": "Interface", "type": "FormulaAttrs" },
+        {
+          "name": "formulaCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        },
+        {
+          "name": "LegacyFormulaAttrs",
+          "kind": "Interface",
+          "type": "LegacyFormulaAttrs"
+        },
+        {
+          "name": "normalizeFormula",
+          "kind": "Function",
+          "type": "(input: LegacyFormulaAttrs) => FormulaAttrs"
+        }
+      ]
+    },
+    {
+      "publicPath": "./fraction",
+      "file": "dist/fraction.d.ts",
+      "sha256": "f144a3e23017df349aca9eb1a22f58354963c5ca091a906d8b7b23cf521a258c",
+      "symbols": [
+        {
+          "name": "createFraction",
+          "kind": "Function",
+          "type": "(numerator: string, denominator: string) => FractionNode"
+        },
+        {
+          "name": "fractionCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        },
+        { "name": "FractionNode", "kind": "Interface", "type": "FractionNode" }
+      ]
+    },
+    {
+      "publicPath": "./attachments",
+      "file": "dist/attachments.d.ts",
+      "sha256": "1f5e71bb42a3f913db8a1612f26997d35e825818c8c1bc54319981913e534b09",
+      "symbols": [
+        {
+          "name": "AttachmentRenderModel",
+          "kind": "Interface",
+          "type": "AttachmentRenderModel"
+        },
+        {
+          "name": "attachmentsCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        },
+        {
+          "name": "renderAttachment",
+          "kind": "Function",
+          "type": "(attachment: Attachment, stateStore: ResourceStateStore) => AttachmentRenderModel"
+        }
+      ]
+    },
+    {
+      "publicPath": "./blank",
+      "file": "dist/blank.d.ts",
+      "sha256": "a65ddb8fb872a86b68b0b48b0bc817f597384280a2086091a911d183196bfcc0",
+      "symbols": [
+        {
+          "name": "blankCapability",
+          "kind": "BlockScopedVariable",
+          "type": "CapabilityDescriptor"
+        },
+        { "name": "BlankNode", "kind": "Interface", "type": "BlankNode" },
+        {
+          "name": "BlankNodeAttrs",
+          "kind": "Interface",
+          "type": "BlankNodeAttrs"
+        },
+        {
+          "name": "BlankQuestion",
+          "kind": "Interface",
+          "type": "BlankQuestion"
+        },
+        {
+          "name": "createBlankNode",
+          "kind": "Function",
+          "type": "(attrs: BlankNodeAttrs) => BlankNode"
+        },
+        {
+          "name": "createInteractiveBlankRenderer",
+          "kind": "Function",
+          "type": "(question: BlankQuestion) => { input(id: string, value: string): void; diagnostics(): Readonly<{ source: \"core\"; code: string; message: string; blankIds: readonly string[]; }>[]; }"
+        },
+        {
+          "name": "mapCoreDiagnostic",
+          "kind": "Function",
+          "type": "(input: { code: string; message: string; paths?: readonly (readonly (string | number)[])[]; }) => Readonly<{ source: \"core\"; code: string; message: string; blankIds: readonly string[]; }>"
+        },
+        {
+          "name": "migrateLegacyBlank",
+          "kind": "Function",
+          "type": "(input: LegacyBlankInput, core: BlankCore) => { node: BlankNode; diagnostics: readonly unknown[]; }"
+        },
+        {
+          "name": "renderReadonlyBlank",
+          "kind": "Function",
+          "type": "(node: BlankNode) => Readonly<{ blankId: string; inputType: string; text: string; interactive: false; }>"
+        },
+        {
+          "name": "updateBlankNode",
+          "kind": "Function",
+          "type": "(node: BlankNode, attrs: Readonly<Record<string, unknown>>) => BlankNode"
+        }
       ]
     }
   ],

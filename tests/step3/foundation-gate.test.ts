@@ -21,7 +21,17 @@ describe('editor foundation gate', () => {
     const manifest = JSON.parse(
       readFileSync(new URL('package.json', root), 'utf8'),
     ) as { exports: Record<string, unknown> }
-    expect(Object.keys(manifest.exports)).toEqual(['.', './vue2', './vue3'])
+    expect(Object.keys(manifest.exports)).toEqual([
+      '.',
+      './vue2',
+      './vue3',
+      './media',
+      './table',
+      './formula',
+      './fraction',
+      './attachments',
+      './blank',
+    ])
 
     for (const file of [
       'dist/index.js',

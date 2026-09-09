@@ -36,6 +36,12 @@ export const dependencyPolicy = {
       'A different rich-text runtime was deferred until the real Vue consumer matrix is verified.',
     expectedLicense: 'MIT',
   },
+  '@rollup/plugin-node-resolve': {
+    purpose:
+      'Resolve official capability dependencies into standalone subpath bundles.',
+    alternatives:
+      'Leaving unresolved imports would force consumers to install internal build dependencies.',
+  },
   '@tiptap/pm': {
     purpose:
       'Provide the Tiptap-managed ProseMirror package line for the compatibility PoCs.',

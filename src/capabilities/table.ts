@@ -1,7 +1,7 @@
 import { Table } from '@tiptap/extension-table'
 import type { CapabilityDescriptor } from './types.js'
 
-export const tableExtensions = Object.freeze([Table])
+const tableExtensions: readonly unknown[] = Object.freeze([Table])
 
 export const tableCapability: CapabilityDescriptor = Object.freeze({
   id: 'table',

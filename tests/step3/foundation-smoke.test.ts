@@ -9,7 +9,17 @@ describe('foundation public entry smoke', () => {
     const manifest = JSON.parse(
       readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
     ) as { exports: Record<string, unknown> }
-    expect(Object.keys(manifest.exports)).toEqual(['.', './vue2', './vue3'])
+    expect(Object.keys(manifest.exports)).toEqual([
+      '.',
+      './vue2',
+      './vue3',
+      './media',
+      './table',
+      './formula',
+      './fraction',
+      './attachments',
+      './blank',
+    ])
   })
 
   it('exposes synchronous Vue 2 and Vue 3 bindings over the same runtime', () => {

@@ -8,18 +8,5 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": [
-    "tests",
-    "src/vue/**",
-    "src/blank/**",
-    "src/capabilities/attachments.ts",
-    "src/capabilities/formula.ts",
-    "src/capabilities/fraction.ts",
-    "src/capabilities/pinyin.ts",
-    "src/capabilities/placeholder.ts",
-    "src/capabilities/table.ts",
-    "src/extensions/**",
-    "src/migrations/**",
-    "src/renderers/**"
-  ]
+  "exclude": ["tests", "src/vue/**", "src/blank/**"]
 }

@@ -1,4 +1,5 @@
 import typescript from '@rollup/plugin-typescript'
+import { nodeResolve } from '@rollup/plugin-node-resolve'
 import { packageContract } from './config/package-contract.mjs'
 
 const makeConfig = ([publicPath, entry]) => ({
@@ -9,6 +10,7 @@ const makeConfig = ([publicPath, entry]) => ({
     sourcemap: true,
   },
   plugins: [
+    nodeResolve({ browser: true }),
     typescript({
       tsconfig: './tsconfig.json',
       declaration: false,

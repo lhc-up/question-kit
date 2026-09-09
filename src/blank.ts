@@ -1,0 +1,6 @@
+export * from './blank/index.js'
+export { migrateLegacyBlank } from './blank/migration.js'
+export { updateBlankNode } from './blank/editor-renderer.js'
+export { renderReadonlyBlank } from './blank/readonly-renderer.js'
+export { createInteractiveBlankRenderer } from './blank/interactive-renderer.js'
+export type { BlankQuestion } from './blank/interactive-renderer.js'
