@@ -38,6 +38,7 @@ function runtimeFor(
   options: VueBindingOptions,
 ): EditorRuntime {
   const runtimeOptions: EditorRuntimeOptions = {
+    value: options.value,
     ...(options.capabilities === undefined
       ? {}
       : { capabilities: options.capabilities }),
@@ -79,6 +80,7 @@ export function createVueBinding(
           : { extensions: input.extensions ?? current.extensions }),
       })
       current = next
+      if (mode === 'editor') runtime.setHtml(next.html)
       options.emit(modelEvent, next)
       return next
     },
@@ -87,6 +89,7 @@ export function createVueBinding(
     },
     setValue(value) {
       current = value
+      if (mode === 'editor' && !runtime.isDisposed) runtime.setHtml(value.html)
     },
     dispose() {
       runtime.dispose()
