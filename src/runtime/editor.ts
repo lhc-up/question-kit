@@ -36,6 +36,7 @@ export interface EditorRuntime {
   readonly getValue: () => RichTextValue
   readonly setHtml: (html: string) => RichTextValue
   readonly getHTML: () => string
+  readonly getJSON: () => unknown
   dispose: () => void
 }
 
@@ -128,6 +129,10 @@ class Runtime implements EditorRuntime {
 
   getHTML(): string {
     return this.tiptap?.getHTML() ?? this.currentValue.html
+  }
+
+  getJSON(): unknown {
+    return this.tiptap?.getJSON()
   }
 
   dispose(): void {

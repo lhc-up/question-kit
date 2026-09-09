@@ -24,7 +24,17 @@ const formulaExtension = Node.create({
     return { latex: { default: '' } }
   },
   parseHTML() {
-    return [{ tag: 'span[data-node="formula"]' }]
+    return [
+      {
+        tag: 'span[data-node="formula"]',
+        getAttrs: (element: unknown) => {
+          const target = element as {
+            getAttribute?: (name: string) => string | null
+          }
+          return { latex: target.getAttribute?.('data-latex') ?? '' }
+        },
+      },
+    ]
   },
   renderHTML({ node, HTMLAttributes }) {
     return [

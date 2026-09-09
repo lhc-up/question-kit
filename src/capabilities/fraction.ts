@@ -27,7 +27,20 @@ const fractionExtension = Node.create({
     return { numerator: { default: '' }, denominator: { default: '' } }
   },
   parseHTML() {
-    return [{ tag: 'span[data-node="fraction"]' }]
+    return [
+      {
+        tag: 'span[data-node="fraction"]',
+        getAttrs: (element: unknown) => {
+          const target = element as {
+            getAttribute?: (name: string) => string | null
+          }
+          return {
+            numerator: target.getAttribute?.('data-numerator') ?? '',
+            denominator: target.getAttribute?.('data-denominator') ?? '',
+          }
+        },
+      },
+    ]
   },
   renderHTML({ node, HTMLAttributes }) {
     return [

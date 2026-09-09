@@ -20,7 +20,27 @@ export const blankExtension = Node.create({
     }
   },
   parseHTML() {
-    return [{ tag: 'span[data-node="blank"]' }]
+    return [
+      {
+        tag: 'span[data-node="blank"]',
+        getAttrs: (element: unknown) => {
+          const target = element as {
+            getAttribute?: (name: string) => string | null
+          }
+          return {
+            blankId:
+              target.getAttribute?.('data-blank-id') ??
+              target.getAttribute?.('blankid'),
+            inputType:
+              target.getAttribute?.('data-input-type') ??
+              target.getAttribute?.('inputtype') ??
+              'text',
+            allowEmpty: target.getAttribute?.('data-allow-empty') === 'true',
+            placeholder: target.getAttribute?.('data-placeholder') ?? undefined,
+          }
+        },
+      },
+    ]
   },
   renderHTML({ HTMLAttributes }) {
     return [

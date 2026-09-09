@@ -19,7 +19,24 @@ function mediaNode(name: 'image' | 'audio' | 'video', tag: string) {
       }
     },
     parseHTML() {
-      return [{ tag: `${tag}[data-node="${name}"]` }]
+      return [
+        {
+          tag: `${tag}[data-node="${name}"]`,
+          getAttrs: (element: unknown) => {
+            const target = element as {
+              getAttribute?: (name: string) => string | null
+            }
+            return {
+              resourceId: target.getAttribute?.('data-resource-id'),
+              name: target.getAttribute?.('data-name'),
+              width: target.getAttribute?.('width'),
+              height: target.getAttribute?.('height'),
+              align: target.getAttribute?.('data-align'),
+              hiddenName: target.getAttribute?.('data-hidden-name') === 'true',
+            }
+          },
+        },
+      ]
     },
     renderHTML({ node, HTMLAttributes }) {
       const attrs = { ...HTMLAttributes }
