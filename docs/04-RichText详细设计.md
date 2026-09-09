@@ -77,6 +77,27 @@ import { blankPlugin } from '@liyun-fe/editor/blank'
 - `@liyun-fe/wj-core` 在 editor manifest 中作为 optional peer；普通 Editor 用户不需要安装。使用 `blank` 的消费者必须提供兼容 Core 版本。
 - `wj-ui` 直接复用 `blank`，只负责题型外壳和产品流程，不自研第二套填空插件，也不在 Editor 与 Core 之间转换答案或校验状态。
 - Core 永远不依赖 Editor。
+
+### 4.16 `blank` 节点与业务类型命名（已确认）
+
+ProseMirror/Tiptap 节点使用标准结构 `{ type, attrs }`。`type: 'blank'` 只表示文档节点类型；节点内的业务输入类型统一使用 `attrs.inputType`，不使用与节点层容易混淆的 `kind` 或再次复用节点 `type`：
+
+```ts
+{
+  type: 'blank',
+  attrs: {
+    blankId: 'blank-1',
+    inputType: 'number',
+    placeholder: '请输入',
+    width: 120,
+    displayStyle: 'underline'
+  }
+}
+```
+
+`blankId` 是节点与 Core `BlankDefinition.id` 的稳定关联键。新建或复制节点时由 Editor blank 能力生成；历史迁移优先复用 `inputid`，缺失或冲突时由迁移层生成稳定 ID。Core 负责校验和消费 ID，不在渲染时重新生成。
+
+节点属性属于富文本文档层，`BlankDefinition` 属于 Core 业务语义层。两者通过 `blankId/id` 关联；约束校验仍以 Core 的 `BlankDefinition` 为准，节点只保存解析和展示所需的可序列化属性。
 - 上传、资源选择、鉴权和地址解析仍通过宿主能力注入，不因此进入 Core。
 
 ## 3. 问卷富文本初步执行链
