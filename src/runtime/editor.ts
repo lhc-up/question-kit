@@ -267,52 +267,7 @@ class Runtime implements EditorRuntime {
       this.onInteraction?.(this.interactionState)
       return result
     }
-    const question = (
-      this.context as
-        | {
-            question?: {
-              getAnswer?: () => Record<string, unknown> | undefined
-              setAnswer?: (answer: Record<string, unknown>) => unknown
-            }
-          }
-        | undefined
-    )?.question
-    if (!question?.setAnswer)
-      throw new Error('interactive blank requires a Core question context')
-    const result = question.setAnswer({
-      ...(question.getAnswer?.() ?? {}),
-      [blankId]: value,
-    })
-    const validation = (
-      question as {
-        validate?: () => {
-          issues?: readonly {
-            code?: string
-            rule?: string
-            message: string
-            paths?: readonly (readonly (string | number)[])[]
-          }[]
-        }
-      }
-    ).validate?.()
-    this.interactionDiagnostics = Object.freeze(
-      (validation?.issues ?? []).map((issue) =>
-        Object.freeze({
-          source: 'core',
-          code: issue.code ?? issue.rule ?? 'validation-error',
-          message: issue.message,
-          blankIds: Object.freeze([
-            ...new Set(
-              (issue.paths ?? []).flatMap((path) =>
-                typeof path[0] === 'string' ? [path[0]] : [],
-              ),
-            ),
-          ]),
-        }),
-      ),
-    )
-    this.applyInteractionDiagnostics()
-    return result
+    throw new Error('interactive blank requires a generic interaction context')
   }
 
   getInteractionDiagnostics(): readonly unknown[] {

@@ -71,19 +71,22 @@ describe('runtime document value loop', () => {
   })
 
   it('forwards Interactive blank answers to the supplied Core question', () => {
-    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const setAnswer = vi.fn((next: Record<string, unknown>) => {
+      void next
+      return { diagnostics: [] }
+    })
     const runtime = createEditor({
       mode: 'interactive',
       context: {
-        core: {
-          parseStemModel: () => ({
-            model: { blanks: [], relations: [] },
-            diagnostics: [],
-          }),
-        },
-        question: {
-          getAnswer: () => ({ default: ['other-1'] }),
-          setAnswer,
+        interaction: {
+          state: { answers: {}, diagnostics: [] },
+          onInput: (event: { blankId: string; value: string }) => {
+            setAnswer({ default: ['other-1'], [event.blankId]: event.value })
+            return {
+              answers: { [event.blankId]: event.value },
+              diagnostics: [],
+            }
+          },
         },
       },
       capabilities: [blankCapability],
@@ -98,22 +101,16 @@ describe('runtime document value loop', () => {
       mode: 'interactive',
       capabilities: [blankCapability],
       context: {
-        core: {
-          parseStemModel: () => ({
-            model: { blanks: [], relations: [] },
-            diagnostics: [],
-          }),
-        },
-        question: {
-          getAnswer: () => ({ default: ['other-1'] }),
-          setAnswer: () => ({ diagnostics: [] }),
-          validate: () => ({
-            valid: false,
-            issues: [
+        interaction: {
+          state: { answers: {}, diagnostics: [] },
+          onInput: () => ({
+            answers: { b1: '1' },
+            diagnostics: [
               {
-                rule: 'blank-relation',
+                source: 'core',
+                code: 'blank-relation',
                 message: '跨空错误',
-                paths: [['b1'], ['b2']],
+                blankIds: ['b1', 'b2'],
               },
             ],
           }),
@@ -150,22 +147,16 @@ describe('runtime document value loop', () => {
       element,
       capabilities: [blankCapability],
       context: {
-        core: {
-          parseStemModel: () => ({
-            model: { blanks: [], relations: [] },
-            diagnostics: [],
-          }),
-        },
-        question: {
-          getAnswer: () => ({ default: ['other-1'] }),
-          setAnswer: () => ({ diagnostics: [] }),
-          validate: () => ({
-            valid: false,
-            issues: [
+        interaction: {
+          state: { answers: {}, diagnostics: [] },
+          onInput: () => ({
+            answers: { b1: '汉字' },
+            diagnostics: [
               {
-                rule: 'invalid-number',
+                source: 'core',
+                code: 'invalid-number',
                 message: '请输入数字',
-                paths: [['b1']],
+                blankIds: ['b1'],
               },
             ],
           }),
@@ -199,22 +190,24 @@ describe('runtime document value loop', () => {
         }
       }
     ).document.createElement('div')
-    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const setAnswer = vi.fn((next: Record<string, unknown>) => {
+      void next
+      return { diagnostics: [] }
+    })
     const runtime = createEditor({
       mode: 'interactive',
       element,
       capabilities: [blankCapability],
       context: {
-        core: {
-          parseStemModel: () => ({
-            model: { blanks: [], relations: [] },
-            diagnostics: [],
-          }),
-        },
-        question: {
-          getAnswer: () => ({ default: ['other-1'] }),
-          setAnswer,
-          validate: () => ({ valid: true, issues: [] }),
+        interaction: {
+          state: { answers: {}, diagnostics: [] },
+          onInput: (event: { blankId: string; value: string }) => {
+            setAnswer({ default: ['other-1'], [event.blankId]: event.value })
+            return {
+              answers: { [event.blankId]: event.value },
+              diagnostics: [],
+            }
+          },
         },
       },
       value: createRichTextValue({

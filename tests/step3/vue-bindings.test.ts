@@ -65,7 +65,10 @@ describe('Vue bindings', () => {
   })
 
   it('forwards Interactive blank answers to the shared runtime', () => {
-    const setAnswer = vi.fn(() => ({ diagnostics: [] }))
+    const setAnswer = vi.fn((next: Record<string, unknown>) => {
+      void next
+      return { diagnostics: [] }
+    })
     const binding = createVue3InteractiveBinding({
       value: value(),
       emit: vi.fn(),
@@ -79,9 +82,15 @@ describe('Vue bindings', () => {
         },
       ],
       context: {
-        question: {
-          getAnswer: () => ({ default: ['other-1'] }),
-          setAnswer,
+        interaction: {
+          state: { answers: {}, diagnostics: [] },
+          onInput: (event: { blankId: string; value: string }) => {
+            setAnswer({ default: ['other-1'], [event.blankId]: event.value })
+            return {
+              answers: { [event.blankId]: event.value },
+              diagnostics: [],
+            }
+          },
         },
       },
     })
