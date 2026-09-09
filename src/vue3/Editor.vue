@@ -16,7 +16,7 @@ export default defineComponent({
     context: { type: null, default: undefined },
     mode: { type: String, default: 'editor' },
   },
-  emits: ['update:modelValue', 'answer'],
+  emits: ['update:modelValue', 'answer', 'interaction-state'],
   setup(props, { emit }) {
     const editor = ref<HTMLElement | null>(null)
     const binding = ref<VueBinding | null>(null)
@@ -29,6 +29,7 @@ export default defineComponent({
           capabilities: props.capabilities as CapabilityDescriptor[],
           context: props.context,
           element: editor.value,
+          onInteraction: (state) => emit('interaction-state', state),
           emit,
         },
       )

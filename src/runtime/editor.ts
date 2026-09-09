@@ -32,6 +32,7 @@ export interface EditorRuntimeOptions {
   readonly context?: unknown
   readonly value?: RichTextValue
   readonly onUpdate?: (value: RichTextValue) => void
+  readonly onInteraction?: (state: unknown) => void
   readonly element?: unknown
 }
 
@@ -73,6 +74,7 @@ class Runtime implements EditorRuntime {
   private readonly tiptap?: TiptapEditor
   private readonly onUpdate: ((value: RichTextValue) => void) | undefined
   private readonly context: unknown
+  private readonly onInteraction: ((state: unknown) => void) | undefined
   private readonly hostElement: unknown
   private interactionDiagnostics: readonly unknown[] = Object.freeze([])
   private interactionState: BlankInteractionState = Object.freeze({
@@ -95,6 +97,7 @@ class Runtime implements EditorRuntime {
     this.currentValue = options.value ?? createRichTextValue({ html: '' })
     this.onUpdate = options.onUpdate
     this.context = options.context
+    this.onInteraction = options.onInteraction
     const interaction = this.getInteractionContext()
     if (interaction?.state !== undefined)
       this.interactionState = interaction.state
@@ -261,6 +264,7 @@ class Runtime implements EditorRuntime {
       if (result !== undefined) this.interactionState = result
       this.interactionDiagnostics = this.interactionState.diagnostics
       this.refreshInteractionState()
+      this.onInteraction?.(this.interactionState)
       return result
     }
     const question = (

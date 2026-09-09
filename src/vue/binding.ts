@@ -23,6 +23,7 @@ export interface VueBindingOptions {
   readonly capabilities?: readonly CapabilityDescriptor[]
   readonly context?: unknown
   readonly element?: unknown
+  readonly onInteraction?: (state: unknown) => void
 }
 
 export interface VueBinding {
@@ -33,6 +34,7 @@ export interface VueBinding {
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
   getInteractionDiagnostics: () => readonly unknown[]
+  getInteractionState: () => unknown
   setValue: (value: RichTextValue) => void
   dispose: () => void
 }
@@ -48,6 +50,9 @@ function runtimeFor(
       : { capabilities: options.capabilities }),
     ...(options.context === undefined ? {} : { context: options.context }),
     ...(options.element === undefined ? {} : { element: options.element }),
+    ...(options.onInteraction === undefined
+      ? {}
+      : { onInteraction: options.onInteraction }),
   }
   if (mode === 'editor') return createEditor(runtimeOptions)
   if (mode === 'viewer') return createViewer(runtimeOptions)
@@ -110,6 +115,9 @@ export function createVueBinding(
     },
     getInteractionDiagnostics() {
       return runtime.getInteractionDiagnostics()
+    },
+    getInteractionState() {
+      return runtime.getInteractionState()
     },
     setValue(value) {
       current = value

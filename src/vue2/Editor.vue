@@ -25,6 +25,7 @@ export default {
       capabilities: this.capabilities as CapabilityDescriptor[],
       context: this.context,
       element: this.$refs.editor,
+      onInteraction: (state: unknown) => this.$emit('interaction-state', state),
       emit: this.$emit.bind(this),
     })
   },
