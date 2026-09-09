@@ -132,6 +132,57 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('marks Interactive blank DOM nodes with Core diagnostics', () => {
+    const element = (
+      globalThis as unknown as {
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            querySelector: (
+              selector: string,
+            ) => { getAttribute: (name: string) => string | null } | null
+          }
+        }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      mode: 'interactive',
+      element,
+      capabilities: [blankCapability],
+      context: {
+        core: {
+          parseStemModel: () => ({
+            model: { blanks: [], relations: [] },
+            diagnostics: [],
+          }),
+        },
+        question: {
+          getAnswer: () => ({ default: ['other-1'] }),
+          setAnswer: () => ({ diagnostics: [] }),
+          validate: () => ({
+            valid: false,
+            issues: [
+              {
+                rule: 'invalid-number',
+                message: '请输入数字',
+                paths: [['b1']],
+              },
+            ],
+          }),
+        },
+      },
+      value: createRichTextValue({
+        html: '<p><span data-node="blank" data-blank-id="b1" data-input-type="number">____</span></p>',
+      }),
+    })
+    runtime.answerBlank('b1', '汉字')
+    const node = element.querySelector('[data-blank-id="b1"]')
+    expect(node?.getAttribute('aria-invalid')).toBe('true')
+    expect(node?.getAttribute('data-error-code')).toBe('invalid-number')
+    expect(node?.getAttribute('data-error-message')).toBe('请输入数字')
+    runtime.dispose()
+  })
+
   it('consumes registered capability extensions and exposes serialized HTML', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>table</p>' }),

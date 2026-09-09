@@ -65,6 +65,7 @@ class Runtime implements EditorRuntime {
   private readonly tiptap?: TiptapEditor
   private readonly onUpdate: ((value: RichTextValue) => void) | undefined
   private readonly context: unknown
+  private readonly hostElement: unknown
   private interactionDiagnostics: readonly unknown[] = Object.freeze([])
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
@@ -82,6 +83,7 @@ class Runtime implements EditorRuntime {
     this.currentValue = options.value ?? createRichTextValue({ html: '' })
     this.onUpdate = options.onUpdate
     this.context = options.context
+    this.hostElement = options.element
     const hasDocument =
       typeof (globalThis as { document?: unknown }).document !== 'undefined'
     const capabilityExtensions = this.capabilities.flatMap((capability) => {
@@ -279,11 +281,53 @@ class Runtime implements EditorRuntime {
         }),
       ),
     )
+    this.applyInteractionDiagnostics()
     return result
   }
 
   getInteractionDiagnostics(): readonly unknown[] {
     return this.interactionDiagnostics
+  }
+
+  private applyInteractionDiagnostics(): void {
+    const host = this.hostElement as
+      | {
+          querySelectorAll?: (selector: string) => Iterable<{
+            getAttribute?: (name: string) => string | null
+            setAttribute?: (name: string, value: string) => void
+            removeAttribute?: (name: string) => void
+          }>
+        }
+      | undefined
+    if (!host?.querySelectorAll) return
+    const diagnosticsByBlank = new Map<
+      string,
+      { code: string; message: string }
+    >()
+    for (const diagnostic of this.interactionDiagnostics as readonly {
+      code: string
+      message: string
+      blankIds: readonly string[]
+    }[]) {
+      for (const blankId of diagnostic.blankIds)
+        diagnosticsByBlank.set(blankId, diagnostic)
+    }
+    for (const node of host.querySelectorAll('[data-blank-id]')) {
+      const blankId = node.getAttribute?.('data-blank-id')
+      const diagnostic =
+        typeof blankId !== 'string'
+          ? undefined
+          : diagnosticsByBlank.get(blankId)
+      if (diagnostic === undefined) {
+        node.removeAttribute?.('aria-invalid')
+        node.removeAttribute?.('data-error-code')
+        node.removeAttribute?.('data-error-message')
+      } else {
+        node.setAttribute?.('aria-invalid', 'true')
+        node.setAttribute?.('data-error-code', String(diagnostic.code))
+        node.setAttribute?.('data-error-message', String(diagnostic.message))
+      }
+    }
   }
 
   dispose(): void {
