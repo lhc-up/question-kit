@@ -3,6 +3,7 @@ import type { RichTextDiagnostic } from '../value/types.js'
 import type { RichTextValue } from '../value/types.js'
 import { createRichTextValue } from '../value/factory.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
+import StarterKit from '@tiptap/starter-kit'
 import { runtimeError } from './diagnostics.js'
 import { createCapabilityRegistry } from './registry.js'
 
@@ -33,6 +34,7 @@ export interface EditorRuntime {
   readonly isDisposed: boolean
   readonly getValue: () => RichTextValue
   readonly setHtml: (html: string) => RichTextValue
+  readonly getHTML: () => string
   dispose: () => void
 }
 
@@ -62,12 +64,23 @@ class Runtime implements EditorRuntime {
     this.onUpdate = options.onUpdate
     const hasDocument =
       typeof (globalThis as { document?: unknown }).document !== 'undefined'
+    const capabilityExtensions = this.capabilities.flatMap((capability) => {
+      const extensions = capability.extensions
+      return Array.isArray(extensions) ? extensions : []
+    })
+    const extensions = [
+      StarterKit,
+      ...capabilityExtensions.filter((extension) => {
+        const name = (extension as { name?: unknown } | null)?.name
+        return name !== 'starterKit'
+      }),
+    ]
     if (hasDocument && options.element !== undefined) {
       this.tiptap = new TiptapEditor({
         element: options.element as never,
         content: this.currentValue.html,
         editable: mode === 'editor',
-        extensions: [],
+        extensions: extensions as never[],
         onUpdate: ({ editor }) => {
           this.currentValue = createRichTextValue({
             ...this.currentValue,
@@ -109,6 +122,10 @@ class Runtime implements EditorRuntime {
     }
     this.onUpdate?.(this.currentValue)
     return this.currentValue
+  }
+
+  getHTML(): string {
+    return this.tiptap?.getHTML() ?? this.currentValue.html
   }
 
   dispose(): void {

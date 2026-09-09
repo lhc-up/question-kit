@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createEditor } from '../../src/index.js'
 import { createRichTextValue } from '../../src/value/factory.js'
+import { tableCapability } from '../../src/capabilities/table.js'
 
 describe('runtime document value loop', () => {
   it('keeps a RichTextValue source and emits immutable updates without a DOM', () => {
@@ -29,5 +30,14 @@ describe('runtime document value loop', () => {
     )
     readonly.dispose()
     viewer.dispose()
+  })
+
+  it('consumes registered capability extensions and exposes serialized HTML', () => {
+    const runtime = createEditor({
+      value: createRichTextValue({ html: '<p>table</p>' }),
+      capabilities: [tableCapability],
+    })
+    expect(runtime.getHTML()).toContain('table')
+    runtime.dispose()
   })
 })
