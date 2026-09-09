@@ -2,11 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { defaultMediaCapability } from '../../src/extensions/media.js'
 import { renderMediaNode } from '../../src/renderers/media.js'
 import { createResourceStateStore } from '../../src/resources/state.js'
+import { mediaExtensions } from '../../src/extensions/media.js'
 
 describe('default media capability', () => {
   it('declares image, audio, and video nodes without Core dependency', () => {
     expect(defaultMediaCapability.id).toBe('media')
     expect(defaultMediaCapability.nodes).toEqual(['image', 'audio', 'video'])
+    expect(mediaExtensions.map((extension) => extension.name)).toEqual([
+      'image',
+      'audio',
+      'video',
+    ])
   })
 
   it('renders a media node through the host resolver and exposes failure state', () => {
@@ -34,5 +40,26 @@ describe('default media capability', () => {
     })
     expect(missing).toMatchObject({ type: 'video', status: 'error' })
     expect(missing.url).toBeUndefined()
+  })
+
+  it('serializes resource references without persisting temporary URLs', () => {
+    const image = mediaExtensions[0]!
+    const renderHTML = image.config.renderHTML as unknown as (input: {
+      HTMLAttributes: Record<string, unknown>
+      node: { attrs: Record<string, unknown> }
+    }) => unknown
+    const rendered = renderHTML({
+      HTMLAttributes: { resourceId: 'img-1', width: 320 },
+      node: { attrs: { resourceId: 'img-1', width: 320 } },
+    })
+    expect(rendered).toEqual([
+      'img',
+      expect.objectContaining({
+        'data-node': 'image',
+        'data-resource-id': 'img-1',
+        width: 320,
+      }),
+    ])
+    expect(JSON.stringify(rendered)).not.toContain('https://')
   })
 })
