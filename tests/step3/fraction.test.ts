@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   fractionCapability,
   createFraction,
+  fractionExtension,
 } from '../../src/capabilities/fraction.js'
 
 describe('fraction capability', () => {
@@ -13,5 +14,6 @@ describe('fraction capability', () => {
       numerator: '1',
       denominator: '3',
     })
+    expect(fractionExtension.name).toBe('fraction')
   })
 })

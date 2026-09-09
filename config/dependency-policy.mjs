@@ -43,6 +43,24 @@ export const dependencyPolicy = {
       'A custom table implementation would duplicate official structure repair and selection behavior.',
     expectedLicense: 'MIT',
   },
+  '@tiptap/extension-table-row': {
+    purpose: 'Provide the official table row node used by TableKit.',
+    alternatives:
+      'A custom row node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table-cell': {
+    purpose: 'Provide the official table cell node used by TableKit.',
+    alternatives:
+      'A custom cell node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table-header': {
+    purpose: 'Provide the official table header node used by TableKit.',
+    alternatives:
+      'A custom header node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
   '@tiptap/extension-underline': {
     purpose:
       'Provide the official underline Mark for the default text capability.',

@@ -1,4 +1,5 @@
 import type { CapabilityDescriptor } from './types.js'
+import { mergeAttributes, Node } from '@tiptap/core'
 
 export interface LegacyFormulaAttrs {
   readonly value?: unknown
@@ -9,6 +10,33 @@ export interface FormulaAttrs {
   readonly latex: string
 }
 
+export function normalizeFormula(input: LegacyFormulaAttrs): FormulaAttrs {
+  const latex = typeof input.value === 'string' ? input.value.trim() : ''
+  return Object.freeze({ latex })
+}
+
+export const formulaExtension = Node.create({
+  name: 'formula',
+  group: 'inline',
+  inline: true,
+  atom: true,
+  addAttributes() {
+    return { latex: { default: '' } }
+  },
+  parseHTML() {
+    return [{ tag: 'span[data-node="formula"]' }]
+  },
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      'span',
+      mergeAttributes(
+        { 'data-node': 'formula', 'data-latex': node.attrs.latex },
+        HTMLAttributes,
+      ),
+    ]
+  },
+})
+
 export const formulaCapability: CapabilityDescriptor = Object.freeze({
   id: 'formula',
   protocolVersion: 1,
@@ -16,9 +44,5 @@ export const formulaCapability: CapabilityDescriptor = Object.freeze({
   nodes: ['formula'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
   fontPolicy: 'editor-style',
+  extensions: Object.freeze([formulaExtension]) as readonly unknown[],
 })
-
-export function normalizeFormula(input: LegacyFormulaAttrs): FormulaAttrs {
-  const latex = typeof input.value === 'string' ? input.value.trim() : ''
-  return Object.freeze({ latex })
-}

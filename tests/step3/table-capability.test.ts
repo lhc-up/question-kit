@@ -11,7 +11,15 @@ describe('official table capability', () => {
       'tableCell',
       'tableHeader',
     ])
-    expect(tableCapability.extensions).toBeDefined()
+    const extensions = tableCapability.extensions as readonly {
+      name?: string
+    }[]
+    expect(extensions.map((extension) => extension.name)).toEqual([
+      'table',
+      'tableRow',
+      'tableCell',
+      'tableHeader',
+    ])
   })
 
   it('normalizes legacy tableFrameBoxElement attributes at the migration boundary', () => {

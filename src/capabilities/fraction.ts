@@ -1,19 +1,11 @@
 import type { CapabilityDescriptor } from './types.js'
+import { mergeAttributes, Node } from '@tiptap/core'
 
 export interface FractionNode {
   readonly type: 'fraction'
   readonly numerator: string
   readonly denominator: string
 }
-
-export const fractionCapability: CapabilityDescriptor = Object.freeze({
-  id: 'fraction',
-  protocolVersion: 1,
-  version: '1.0.0',
-  nodes: ['fraction'],
-  modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
-  styles: 'editor-formatting',
-})
 
 export function createFraction(
   numerator: string,
@@ -25,3 +17,39 @@ export function createFraction(
     denominator,
   })
 }
+
+export const fractionExtension = Node.create({
+  name: 'fraction',
+  group: 'inline',
+  inline: true,
+  atom: true,
+  addAttributes() {
+    return { numerator: { default: '' }, denominator: { default: '' } }
+  },
+  parseHTML() {
+    return [{ tag: 'span[data-node="fraction"]' }]
+  },
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      'span',
+      mergeAttributes(
+        {
+          'data-node': 'fraction',
+          'data-numerator': node.attrs.numerator,
+          'data-denominator': node.attrs.denominator,
+        },
+        HTMLAttributes,
+      ),
+    ]
+  },
+})
+
+export const fractionCapability: CapabilityDescriptor = Object.freeze({
+  id: 'fraction',
+  protocolVersion: 1,
+  version: '1.0.0',
+  nodes: ['fraction'],
+  modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
+  styles: 'editor-formatting',
+  extensions: Object.freeze([fractionExtension]) as readonly unknown[],
+})
