@@ -1,11 +1,9 @@
 <template>
-  <div class="liyun-richtext" :data-mode="mode">
-    {{ binding ? binding.value.text : modelValue.text }}
-  </div>
+  <div ref="editor" class="liyun-richtext" :data-mode="mode" />
 </template>
 
 <script lang="ts">
-import { defineComponent, onBeforeUnmount, ref, watch } from 'vue'
+import { defineComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
 import { createVueBinding, type VueBinding } from '../vue/binding.js'
 import type { RichTextValue } from '../value/types.js'
@@ -20,14 +18,21 @@ export default defineComponent({
   },
   emits: ['update:modelValue', 'answer'],
   setup(props, { emit }) {
-    const binding = ref<VueBinding | null>(
-      createVueBinding(props.mode as EditorMode, 'update:modelValue', {
-        value: props.modelValue as RichTextValue,
-        capabilities: props.capabilities as CapabilityDescriptor[],
-        context: props.context,
-        emit,
-      }),
-    )
+    const editor = ref<HTMLElement | null>(null)
+    const binding = ref<VueBinding | null>(null)
+    onMounted(() => {
+      binding.value = createVueBinding(
+        props.mode as EditorMode,
+        'update:modelValue',
+        {
+          value: props.modelValue as RichTextValue,
+          capabilities: props.capabilities as CapabilityDescriptor[],
+          context: props.context,
+          element: editor.value,
+          emit,
+        },
+      )
+    })
     watch(
       () => props.modelValue,
       (next) => binding.value?.setValue(next as RichTextValue),
@@ -35,6 +40,7 @@ export default defineComponent({
     onBeforeUnmount(() => binding.value?.dispose())
     return {
       binding,
+      editor,
       updateValue: (input: { html: string }) => binding.value?.update(input),
       answer: (payload: unknown) => binding.value?.answer(payload),
     }

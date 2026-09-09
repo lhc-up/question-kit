@@ -22,6 +22,7 @@ export interface VueBindingOptions {
   readonly emit: VueBindingEvent
   readonly capabilities?: readonly CapabilityDescriptor[]
   readonly context?: unknown
+  readonly element?: unknown
 }
 
 export interface VueBinding {
@@ -43,6 +44,7 @@ function runtimeFor(
       ? {}
       : { capabilities: options.capabilities }),
     ...(options.context === undefined ? {} : { context: options.context }),
+    ...(options.element === undefined ? {} : { element: options.element }),
   }
   if (mode === 'editor') return createEditor(runtimeOptions)
   if (mode === 'viewer') return createViewer(runtimeOptions)

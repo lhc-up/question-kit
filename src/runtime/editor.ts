@@ -23,6 +23,7 @@ export interface EditorRuntimeOptions {
   readonly context?: unknown
   readonly value?: RichTextValue
   readonly onUpdate?: (value: RichTextValue) => void
+  readonly element?: unknown
 }
 
 export interface EditorRuntime {
@@ -61,8 +62,9 @@ class Runtime implements EditorRuntime {
     this.onUpdate = options.onUpdate
     const hasDocument =
       typeof (globalThis as { document?: unknown }).document !== 'undefined'
-    if (hasDocument) {
+    if (hasDocument && options.element !== undefined) {
       this.tiptap = new TiptapEditor({
+        element: options.element as never,
         content: this.currentValue.html,
         editable: mode === 'editor',
         extensions: [],
