@@ -1,4 +1,6 @@
 import type { CapabilityDescriptor } from '../capabilities/types.js'
+export { createBlankNode } from './schema.js'
+export type { BlankNode, BlankNodeAttrs } from './schema.js'
 
 export const blankCapability: CapabilityDescriptor = Object.freeze({
   id: 'blank',
@@ -6,18 +8,17 @@ export const blankCapability: CapabilityDescriptor = Object.freeze({
   version: '1.0.0',
   nodes: ['blank'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
+  setup(context) {
+    const core = (context.context as { core?: unknown } | undefined)?.core
+    if (
+      !core ||
+      typeof (core as { parseStemModel?: unknown }).parseStemModel !==
+        'function'
+    )
+      throw new Error('blank capability requires Core runtime')
+  },
 })
 
-export interface BlankNodeAttrs {
-  readonly blankId: string
-  readonly inputType: string
-}
-export function createBlankNode(attrs: BlankNodeAttrs) {
-  return Object.freeze({
-    type: 'blank' as const,
-    attrs: Object.freeze({ ...attrs }),
-  })
-}
 export function mapCoreDiagnostic(input: {
   code: string
   message: string
