@@ -18,7 +18,7 @@ export function createFraction(
   })
 }
 
-export const fractionExtension = Node.create({
+const fractionExtension = Node.create({
   name: 'fraction',
   group: 'inline',
   inline: true,

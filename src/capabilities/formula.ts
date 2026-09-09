@@ -15,7 +15,7 @@ export function normalizeFormula(input: LegacyFormulaAttrs): FormulaAttrs {
   return Object.freeze({ latex })
 }
 
-export const formulaExtension = Node.create({
+const formulaExtension = Node.create({
   name: 'formula',
   group: 'inline',
   inline: true,

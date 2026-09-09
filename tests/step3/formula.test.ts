@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import {
   formulaCapability,
   normalizeFormula,
-  formulaExtension,
 } from '../../src/capabilities/formula.js'
 
 describe('formula capability', () => {
@@ -10,7 +9,10 @@ describe('formula capability', () => {
     expect(formulaCapability.id).toBe('formula')
     expect(formulaCapability.nodes).toEqual(['formula'])
     expect(formulaCapability.fontPolicy).toBe('editor-style')
-    expect(formulaExtension.name).toBe('formula')
+    const extension = (
+      formulaCapability.extensions as readonly { name?: string }[]
+    )[0]
+    expect(extension?.name).toBe('formula')
   })
 
   it('normalizes legacy latex attributes into the value contract', () => {
@@ -22,7 +24,12 @@ describe('formula capability', () => {
   })
 
   it('serializes formula content as a data attribute', () => {
-    const renderHTML = formulaExtension.config.renderHTML as unknown as (
+    const extension = (
+      formulaCapability.extensions as readonly {
+        config: { renderHTML?: unknown }
+      }[]
+    )[0]!
+    const renderHTML = extension.config.renderHTML as unknown as (
       input: unknown,
     ) => unknown
     const rendered = renderHTML({
