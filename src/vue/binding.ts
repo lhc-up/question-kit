@@ -1,0 +1,95 @@
+import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
+import {
+  createEditor,
+  type EditorRuntime,
+  type EditorRuntimeOptions,
+} from '../runtime/editor.js'
+import {
+  createInteractive,
+  createReadonly,
+  createViewer,
+} from '../runtime/viewer.js'
+import {
+  createRichTextValue,
+  type RichTextValueInput,
+} from '../value/factory.js'
+import type { RichTextValue } from '../value/types.js'
+
+export type VueBindingEvent = (event: string, payload?: unknown) => void
+
+export interface VueBindingOptions {
+  readonly value: RichTextValue
+  readonly emit: VueBindingEvent
+  readonly capabilities?: readonly CapabilityDescriptor[]
+  readonly context?: unknown
+}
+
+export interface VueBinding {
+  readonly runtime: EditorRuntime
+  readonly value: RichTextValue
+  update: (input: RichTextValueInput) => RichTextValue | undefined
+  answer: (payload: unknown) => void
+  setValue: (value: RichTextValue) => void
+  dispose: () => void
+}
+
+function runtimeFor(
+  mode: EditorMode,
+  options: VueBindingOptions,
+): EditorRuntime {
+  const runtimeOptions: EditorRuntimeOptions = {
+    ...(options.capabilities === undefined
+      ? {}
+      : { capabilities: options.capabilities }),
+    ...(options.context === undefined ? {} : { context: options.context }),
+  }
+  if (mode === 'editor') return createEditor(runtimeOptions)
+  if (mode === 'viewer') return createViewer(runtimeOptions)
+  if (mode === 'readonly') return createReadonly(runtimeOptions)
+  return createInteractive(runtimeOptions)
+}
+
+export function createVueBinding(
+  mode: EditorMode,
+  modelEvent: 'input' | 'update:modelValue',
+  options: VueBindingOptions,
+): VueBinding {
+  let current = options.value
+  const runtime = runtimeFor(mode, options)
+  const modelWritable = mode === 'editor'
+
+  return {
+    runtime,
+    get value() {
+      return current
+    },
+    update(input) {
+      if (!modelWritable) return undefined
+      const next = createRichTextValue({
+        ...current,
+        ...input,
+        html: input.html,
+        resources: input.resources ?? current.resources,
+        attachments: input.attachments ?? current.attachments,
+        ...(input.version === undefined && current.version === undefined
+          ? {}
+          : { version: input.version ?? current.version }),
+        ...(input.extensions === undefined && current.extensions === undefined
+          ? {}
+          : { extensions: input.extensions ?? current.extensions }),
+      })
+      current = next
+      options.emit(modelEvent, next)
+      return next
+    },
+    answer(payload) {
+      if (mode === 'interactive') options.emit('answer', payload)
+    },
+    setValue(value) {
+      current = value
+    },
+    dispose() {
+      runtime.dispose()
+    },
+  }
+}
