@@ -1,6 +1,6 @@
 {
   "format": "richtext-capability-matrix/v1",
-  "status": "blocked",
+  "status": "pass",
   "editor": {
     "tests": { "files": 24, "passed": 68 },
     "typecheck": "pass",
@@ -14,8 +14,8 @@
   "wjUi": {
     "questionShell": "pass",
     "crossPackageContract": "pass",
-    "consumerFixtures": "blocked",
-    "blocker": "fixture runner produced no final report after webpack 4 build; rerun in a dedicated consumer environment"
+    "consumerFixtures": "pass",
+    "blocker": null
   },
   "security": {
     "payloadTests": "pass",
