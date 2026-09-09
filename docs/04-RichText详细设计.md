@@ -98,6 +98,10 @@ ProseMirror/Tiptap 节点使用标准结构 `{ type, attrs }`。`type: 'blank'` 
 `blankId` 是节点与 Core `BlankDefinition.id` 的稳定关联键。新建或复制节点时由 Editor blank 能力生成；历史迁移优先复用 `inputid`，缺失或冲突时由迁移层生成稳定 ID。Core 负责校验和消费 ID，不在渲染时重新生成。
 
 节点属性属于富文本文档层，`BlankDefinition` 属于 Core 业务语义层。两者通过 `blankId/id` 关联；约束校验仍以 Core 的 `BlankDefinition` 为准，节点只保存解析和展示所需的可序列化属性。
+
+### 4.17 历史填空解析工具归属（已确认）
+
+历史填空的业务语义解析、属性归一化和诊断由 Core 提供公共纯工具，例如 `parseLegacyBlankDefinition`；Editor blank 只负责把历史 DOM 节点迁移为新的 Tiptap `blank` 节点，并调用 Core 工具获得规范业务定义。Editor 不复制 `type/isNull/minValue` 等转换规则，Core 也不依赖 Editor。普通 Editor 用户不加载这些工具，只有启用 `blank` 能力时才通过可选依赖使用。
 - 上传、资源选择、鉴权和地址解析仍通过宿主能力注入，不因此进入 Core。
 
 ## 3. 问卷富文本初步执行链
