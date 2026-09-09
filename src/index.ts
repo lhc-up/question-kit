@@ -1,7 +1,14 @@
 export {}
 export { createPaper } from './normalization/paper.js'
 export { QuestionType } from './schema/types.js'
-export { parseStemModel } from './stem/html/parse-stem-model.js'
+export {
+  parseLegacyBlankDefinition,
+  parseStemModel,
+} from './stem/html/parse-stem-model.js'
+export type {
+  LegacyBlankDefinitionInput,
+  LegacyBlankDefinitionResult,
+} from './stem/html/parse-stem-model.js'
 export {
   compileBlankRelations,
   evaluateBlankRelations,

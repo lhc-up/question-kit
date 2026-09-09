@@ -324,3 +324,31 @@ export function parseStemModel(richText: RichTextLike): ParseStemModelResult {
 
   return freezeDeep({ model: { blanks, relations: [] }, diagnostics })
 }
+
+export interface LegacyBlankDefinitionInput {
+  readonly id: string
+  readonly data?: string
+}
+
+export interface LegacyBlankDefinitionResult {
+  readonly definition?: BlankDefinition
+  readonly diagnostics: readonly CoreDiagnostic[]
+}
+
+export function parseLegacyBlankDefinition(
+  input: LegacyBlankDefinitionInput,
+): LegacyBlankDefinitionResult {
+  const encoded =
+    input.data === undefined
+      ? ''
+      : input.data.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+  const result = parseStemModel({
+    html: `<div class="inputFrameBoxElement" inputid="${input.id.replaceAll('"', '&quot;')}"${encoded === '' ? '' : ` data="${encoded}"`}>_________</div>`,
+  })
+  return Object.freeze({
+    ...(result.model.blanks[0] === undefined
+      ? {}
+      : { definition: result.model.blanks[0] }),
+    diagnostics: result.diagnostics,
+  })
+}
