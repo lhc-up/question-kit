@@ -89,4 +89,15 @@ describe('runtime document value loop', () => {
       createEditor().insertBlank({ blankId: 'b1', inputType: 'text' }),
     ).toThrow(/capability/iu)
   })
+
+  it('inserts formula, fraction and table nodes through registered capabilities', () => {
+    const runtime = createEditor({
+      value: createRichTextValue({ html: '<p>before</p>' }),
+      capabilities: [tableCapability],
+    })
+    expect(() => runtime.insertFormula('x^2')).toThrow(/capability/iu)
+    expect(() => runtime.insertFraction('1', '2')).toThrow(/capability/iu)
+    expect(runtime.insertTable({ rows: 2, cols: 3 }).html).toContain('<table')
+    runtime.dispose()
+  })
 })

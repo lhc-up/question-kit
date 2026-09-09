@@ -41,6 +41,15 @@ export interface EditorRuntime {
   readonly insertHTML: (html: string) => RichTextValue
   readonly insertBlank: (attrs: Record<string, unknown>) => RichTextValue
   readonly insertMedia: (attrs: Record<string, unknown>) => RichTextValue
+  readonly insertFormula: (latex: string) => RichTextValue
+  readonly insertFraction: (
+    numerator: string,
+    denominator: string,
+  ) => RichTextValue
+  readonly insertTable: (attrs?: {
+    rows?: number
+    cols?: number
+  }) => RichTextValue
   dispose: () => void
 }
 
@@ -182,6 +191,34 @@ class Runtime implements EditorRuntime {
     return this.insertHTML(
       `<${tag} data-node="${mediaType}" data-resource-id="${String(attrs.resourceId ?? '')}"${attrs.width === undefined ? '' : ` width="${String(attrs.width)}"`}>`,
     )
+  }
+
+  insertFormula(latex: string): RichTextValue {
+    if (!this.capabilities.some((capability) => capability.id === 'formula'))
+      throw new Error('formula capability is not registered')
+    return this.insertHTML(
+      `<span data-node="formula" data-latex="${latex.replaceAll('"', '&quot;')}"></span>`,
+    )
+  }
+
+  insertFraction(numerator: string, denominator: string): RichTextValue {
+    if (!this.capabilities.some((capability) => capability.id === 'fraction'))
+      throw new Error('fraction capability is not registered')
+    return this.insertHTML(
+      `<span data-node="fraction" data-numerator="${numerator.replaceAll('"', '&quot;')}" data-denominator="${denominator.replaceAll('"', '&quot;')}"></span>`,
+    )
+  }
+
+  insertTable(attrs: { rows?: number; cols?: number } = {}): RichTextValue {
+    if (!this.capabilities.some((capability) => capability.id === 'table'))
+      throw new Error('table capability is not registered')
+    const rows = Math.max(1, Math.floor(attrs.rows ?? 2))
+    const cols = Math.max(1, Math.floor(attrs.cols ?? 2))
+    const body = Array.from(
+      { length: rows },
+      () => `<tr>${'<td></td>'.repeat(cols)}</tr>`,
+    ).join('')
+    return this.insertHTML(`<table><tbody>${body}</tbody></table>`)
   }
 
   dispose(): void {
