@@ -72,10 +72,10 @@ import { blankPlugin } from '@liyun-fe/editor/blank'
 ```
 
 - Editor 根入口、通用插件和普通 Viewer 不导入 Core。
-- 只有 `blank` 子入口使用 Core 公共类型、纯工具和题目运行时，不复制 BlankDefinition、ValidationIssue、答案或跨空语义。
-- `blank` 提供填空节点的 Editor、Readonly 和 Interactive 能力；Interactive 将 `blankId` 对应的用户操作直接交给 Core，并读取 Core 已提交的答案和校验结果，不在 Editor 内建立第二份答案状态。
+- 只有 `blank` 子入口使用 Core 公共类型和纯工具，不复制 BlankDefinition、ValidationIssue、答案或跨空语义。
+- `blank` 提供填空节点的 Editor、Readonly 和 Interactive 能力；Interactive 只消费通用 `BlankInteractionState`、发出 `BlankInputEvent`，由 `wj-ui` 适配器调用 Core 并回传答案/诊断状态，不在 Editor 内建立第二份答案状态。
 - `@liyun-fe/wj-core` 在 editor manifest 中作为 optional peer；普通 Editor 用户不需要安装。使用 `blank` 的消费者必须提供兼容 Core 版本。
-- `wj-ui` 直接复用 `blank`，只负责题型外壳和产品流程，不自研第二套填空插件，也不在 Editor 与 Core 之间转换答案或校验状态。
+- `wj-ui` 直接复用 `blank`，负责题型外壳、产品流程以及 `Paper/Question ↔ BlankInteractionState` 适配，不自研第二套填空插件或校验器。
 - Core 永远不依赖 Editor。
 
 ### 4.16 `blank` 节点与业务类型命名（已确认）
@@ -106,7 +106,7 @@ ProseMirror/Tiptap 节点使用标准结构 `{ type, attrs }`。`type: 'blank'` 
 
 ## 3. 问卷富文本初步执行链
 
-出题端使用完整 Editor 和可选 `blank` 能力创建或修改填空节点，并通过 Core 公共工具校验填空约束；跨空表达式仍由题目 UI 编辑并由 Core 校验。答题端由 `blank` 的 Interactive 渲染器在轻量 Viewer 中定位填空节点，将 `blankId` 对应的用户操作直接交给 Core Question，并根据 Core 返回的 `ValidationIssue.paths` 映射错误；渲染器本身不实现单空或跨空规则。
+出题端使用完整 Editor 和可选 `blank` 能力创建或修改填空节点，并通过 Core 公共工具校验填空约束；跨空表达式仍由题目 UI 编辑并由 Core 校验。答题端由 `blank` 的 Interactive 渲染器在轻量 Viewer 中定位填空节点，发出 `BlankInputEvent`；`wj-ui` 适配器将事件转换为 Core Question 答案操作，并将 `ValidationIssue.paths` 转换为 `BlankInteractionState.diagnostics` 回传；渲染器本身不实现单空或跨空规则。
 
 本节只冻结职责方向。持久化 DTO、编辑命令、Viewer 插件协议、错误呈现和资源生命周期将在后续问题中逐项确认。
 
@@ -182,8 +182,8 @@ Editor 提供稳定的基础能力默认集合，普通文本编辑、基础格�
 
 - Editor 实现负责填空节点的插入、删除、选择和约束配置，修改运行时文档并产生新的 `RichTextValue`。
 - Readonly 实现只呈现不可输入的填空占位，不加载编辑命令，不修改 `RichTextValue`。
-- Interactive 实现根据 `blankId` 直接读取 Core 已提交的答案和校验状态，把用户输入直接提交给 Core Question/Paper，并在 Core 状态提交后刷新 DOM；它不保存第二份答案，也不把作答状态写进 `RichTextValue`。
-- `wj-ui` 负责提供题型外壳、产品流程和 Core 运行时上下文，直接复用上述能力，不实现填空插件或 Editor/Core 中间转换层。
+- Interactive 实现根据通用 `BlankInteractionState` 初始化答案和校验状态，输入时发出 `BlankInputEvent`，并在状态回传后刷新 DOM；它不保存第二份答案，也不把作答状态写进 `RichTextValue`。
+- `wj-ui` 负责提供题型外壳、产品流程和 `createBlankInteractionAdapter`，直接复用上述能力，不实现填空插件或第二套校验器。
 
 `blank` 使用 Editor 已有的统一静态插件协议，但它是 Editor 包官方提供的按需能力。普通 Editor/Viewer 不注册该能力时，其代码、声明和 bundle 均不得引用 Core。
 
