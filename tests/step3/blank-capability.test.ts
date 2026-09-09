@@ -16,19 +16,14 @@ import { createInteractiveBlankRenderer } from '../../src/blank/interactive-rend
 import { blankExtension } from '../../src/blank/tiptap.js'
 
 const core = {
-  parseStemModel: vi.fn(() => ({
-    model: {
-      blanks: [
-        {
-          id: 'b1',
-          type: 'number',
-          allowEmpty: false,
-          min: 1,
-          max: 20,
-          maxDecimalPlaces: 1,
-        },
-      ],
-      relations: [],
+  parseLegacyBlankDefinition: vi.fn(() => ({
+    definition: {
+      id: 'b1',
+      kind: 'number',
+      allowEmpty: false,
+      min: 1,
+      max: 20,
+      maxDecimalPlaces: 1,
     },
     diagnostics: [],
   })),
