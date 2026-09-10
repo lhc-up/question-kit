@@ -68,6 +68,45 @@ export const dependencyPolicy = {
       'A custom underline Mark would duplicate official HTML parsing and command behavior.',
     expectedLicense: 'MIT',
   },
+  '@tiptap/extension-text-style': {
+    purpose:
+      'Provide official text style Mark support for font and size formatting.',
+    alternatives:
+      'Custom style marks would duplicate official Tiptap behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-color': {
+    purpose: 'Provide official text color and background color marks.',
+    alternatives:
+      'Custom color marks would duplicate official HTML conversion.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-highlight': {
+    purpose: 'Provide official highlight/background Mark support.',
+    alternatives: 'Custom highlight marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-font-family': {
+    purpose: 'Provide official font family Mark support.',
+    alternatives: 'Custom font family marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-text-align': {
+    purpose: 'Provide official paragraph and heading alignment commands.',
+    alternatives:
+      'Custom alignment commands would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-subscript': {
+    purpose: 'Provide official subscript Mark support.',
+    alternatives: 'Custom subscript marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-superscript': {
+    purpose: 'Provide official superscript Mark support.',
+    alternatives: 'Custom superscript marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
   '@rollup/plugin-node-resolve': {
     purpose:
       'Resolve official capability dependencies into standalone subpath bundles.',

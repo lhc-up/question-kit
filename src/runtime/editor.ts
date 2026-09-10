@@ -6,6 +6,13 @@ import { parseRichText } from '../html/parse.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
+import TextStyle from '@tiptap/extension-text-style'
+import Color from '@tiptap/extension-color'
+import Highlight from '@tiptap/extension-highlight'
+import FontFamily from '@tiptap/extension-font-family'
+import TextAlign from '@tiptap/extension-text-align'
+import Subscript from '@tiptap/extension-subscript'
+import Superscript from '@tiptap/extension-superscript'
 import { defaultTextCapability } from '../extensions/default.js'
 import { defaultMediaCapability } from '../extensions/media.js'
 import { runtimeError } from './diagnostics.js'
@@ -127,9 +134,28 @@ class Runtime implements EditorRuntime {
     const extensions = [
       StarterKit,
       Underline,
+      TextStyle,
+      Color,
+      Highlight,
+      FontFamily,
+      TextAlign.configure({ types: ['heading', 'paragraph'] }),
+      Subscript,
+      Superscript,
       ...capabilityExtensions.filter((extension) => {
         const name = (extension as { name?: unknown } | null)?.name
-        return name !== 'starterKit' && name !== 'underline'
+        return (
+          [
+            'starterKit',
+            'underline',
+            'textStyle',
+            'color',
+            'highlight',
+            'fontFamily',
+            'textAlign',
+            'subscript',
+            'superscript',
+          ].includes(String(name)) === false
+        )
       }),
     ]
     if (hasDocument && options.element !== undefined && mode !== 'editor') {
