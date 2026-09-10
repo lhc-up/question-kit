@@ -1,7 +1,11 @@
 import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
 import type { RichTextDiagnostic } from '../value/types.js'
 import type { RichTextValue } from '../value/types.js'
-import type { ResourceRef } from '../resources/types.js'
+import type {
+  ResourceRef,
+  ResourceUploadHandle,
+  ResourceUploadState,
+} from '../resources/types.js'
 import { createRichTextValue } from '../value/factory.js'
 import { parseRichText } from '../html/parse.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
@@ -71,6 +75,11 @@ export interface EditorRuntime {
     file: unknown,
     metadata?: Record<string, unknown>,
   ) => Promise<ResourceRef>
+  readonly startUpload: (
+    file: unknown,
+    metadata?: Record<string, unknown>,
+  ) => ResourceUploadHandle
+  readonly getUploadState: (uploadId: string) => ResourceUploadState
   readonly insertTable: (attrs?: {
     rows?: number
     cols?: number
@@ -118,6 +127,8 @@ class Runtime implements EditorRuntime {
     answers: Object.freeze({}),
     diagnostics: Object.freeze([]),
   })
+  private uploadSequence = 0
+  private readonly uploads = new Map<string, ResourceUploadState>()
 
   constructor(options: EditorRuntimeOptions, mode: EditorMode) {
     if (!isMode(mode))
@@ -584,23 +595,70 @@ class Runtime implements EditorRuntime {
     file: unknown,
     metadata: Record<string, unknown> = {},
   ): Promise<ResourceRef> {
+    return this.startUpload(file, metadata).promise
+  }
+
+  startUpload(
+    file: unknown,
+    metadata: Record<string, unknown> = {},
+  ): ResourceUploadHandle {
     const upload = (this.context as { upload?: unknown } | undefined)?.upload
     if (typeof upload !== 'function')
       throw new Error('resource upload requires a host uploader')
-    const resource = await (
-      upload as (
-        file: unknown,
-        metadata: Record<string, unknown>,
-      ) => Promise<unknown>
-    )(file, metadata)
-    if (
-      resource === null ||
-      typeof resource !== 'object' ||
-      typeof (resource as { id?: unknown }).id !== 'string' ||
-      typeof (resource as { type?: unknown }).type !== 'string'
+    const uploadId = `upload-${++this.uploadSequence}`
+    this.uploads.set(uploadId, Object.freeze({ uploadId, status: 'uploading' }))
+    const result = upload(file, metadata) as unknown
+    const promise =
+      result !== null && typeof result === 'object' && 'promise' in result
+        ? (result as { promise: Promise<unknown> }).promise
+        : (result as Promise<unknown>)
+    const hostCancel =
+      result !== null && typeof result === 'object' && 'cancel' in result
+        ? (result as { cancel?: () => void }).cancel
+        : undefined
+    const normalized = promise
+      .then((resource) => {
+        if (
+          resource === null ||
+          typeof resource !== 'object' ||
+          typeof (resource as { id?: unknown }).id !== 'string' ||
+          typeof (resource as { type?: unknown }).type !== 'string'
+        )
+          throw new Error('host uploader must return a ResourceRef')
+        this.uploads.set(
+          uploadId,
+          Object.freeze({
+            uploadId,
+            status: 'ready',
+            resource: resource as ResourceRef,
+          }),
+        )
+        return resource as ResourceRef
+      })
+      .catch((error) => {
+        this.uploads.set(
+          uploadId,
+          Object.freeze({ uploadId, status: 'error', error }),
+        )
+        throw error
+      })
+    return {
+      uploadId,
+      promise: normalized,
+      cancel: () => {
+        hostCancel?.()
+        this.uploads.set(
+          uploadId,
+          Object.freeze({ uploadId, status: 'canceled' }),
+        )
+      },
+    }
+  }
+
+  getUploadState(uploadId: string): ResourceUploadState {
+    return (
+      this.uploads.get(uploadId) ?? Object.freeze({ uploadId, status: 'idle' })
     )
-      throw new Error('host uploader must return a ResourceRef')
-    return resource as ResourceRef
   }
 
   private updateNodeAttributes(

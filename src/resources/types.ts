@@ -15,3 +15,16 @@ export interface ResourceResolver {
     resource: ResourceRef,
   ) => Promise<string | undefined> | string | undefined
 }
+
+export interface ResourceUploadHandle {
+  readonly uploadId: string
+  readonly promise: Promise<ResourceRef>
+  readonly cancel: () => void
+}
+
+export interface ResourceUploadState {
+  readonly uploadId: string
+  readonly status: ResourceStatus
+  readonly resource?: ResourceRef
+  readonly error?: unknown
+}

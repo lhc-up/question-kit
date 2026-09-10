@@ -78,6 +78,12 @@ export default {
     uploadResource(file: unknown, metadata?: Record<string, unknown>) {
       return this.binding?.uploadResource(file, metadata)
     },
+    startUpload(file: unknown, metadata?: Record<string, unknown>) {
+      return this.binding?.startUpload(file, metadata)
+    },
+    getUploadState(uploadId: string) {
+      return this.binding?.getUploadState(uploadId)
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },

@@ -14,7 +14,11 @@ import {
   type RichTextValueInput,
 } from '../value/factory.js'
 import type { RichTextValue } from '../value/types.js'
-import type { ResourceRef } from '../resources/types.js'
+import type {
+  ResourceRef,
+  ResourceUploadHandle,
+  ResourceUploadState,
+} from '../resources/types.js'
 
 export type VueBindingEvent = (event: string, payload?: unknown) => void
 
@@ -48,6 +52,11 @@ export interface VueBinding {
     file: unknown,
     metadata?: Record<string, unknown>,
   ) => Promise<ResourceRef>
+  startUpload: (
+    file: unknown,
+    metadata?: Record<string, unknown>,
+  ) => ResourceUploadHandle
+  getUploadState: (uploadId: string) => ResourceUploadState
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
   getInteractionDiagnostics: () => readonly unknown[]
@@ -155,6 +164,12 @@ export function createVueBinding(
     },
     uploadResource(file, metadata) {
       return runtime.uploadResource(file, metadata)
+    },
+    startUpload(file, metadata) {
+      return runtime.startUpload(file, metadata)
+    },
+    getUploadState(uploadId) {
+      return runtime.getUploadState(uploadId)
     },
     answer(payload) {
       if (mode === 'interactive') options.emit('answer', payload)

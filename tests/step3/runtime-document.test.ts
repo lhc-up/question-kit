@@ -485,4 +485,24 @@ describe('runtime document value loop', () => {
     expect(upload).toHaveBeenCalledWith('a.png', { type: 'image' })
     runtime.dispose()
   })
+
+  it('supports optional cancelable upload handles and lifecycle states', async () => {
+    let canceled = false
+    const runtime = createEditor({
+      context: {
+        upload: () => ({
+          promise: new Promise(() => undefined),
+          cancel: () => {
+            canceled = true
+          },
+        }),
+      },
+    })
+    const handle = runtime.startUpload('a.png', { type: 'image' })
+    expect(runtime.getUploadState(handle.uploadId).status).toBe('uploading')
+    handle.cancel()
+    expect(canceled).toBe(true)
+    expect(runtime.getUploadState(handle.uploadId).status).toBe('canceled')
+    runtime.dispose()
+  })
 })
