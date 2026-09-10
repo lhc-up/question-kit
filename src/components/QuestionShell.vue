@@ -24,16 +24,18 @@ export default {
     blankAdapter: { type: Object, default: undefined },
   },
   data() {
+    const initialState =
+      this.blankAdapter && typeof this.blankAdapter.getState === 'function'
+        ? this.blankAdapter.getState()
+        : { answers: {}, diagnostics: [] }
     return {
-      blankInteractionState: this.blankAdapter?.getState?.() ?? {
-        answers: {},
-        diagnostics: [],
-      },
+      blankInteractionState: initialState,
     }
   },
   methods: {
     handleBlankInput(event) {
-      if (!this.blankAdapter?.onInput) return this.blankInteractionState
+      if (!this.blankAdapter || typeof this.blankAdapter.onInput !== 'function')
+        return this.blankInteractionState
       this.blankInteractionState = this.blankAdapter.onInput(event)
       this.$emit('interaction-state', this.blankInteractionState)
       return this.blankInteractionState
