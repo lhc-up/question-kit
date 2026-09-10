@@ -1,6 +1,7 @@
 import type { CapabilityDescriptor, EditorMode } from '../capabilities/types.js'
 import type { RichTextDiagnostic } from '../value/types.js'
 import type { RichTextValue } from '../value/types.js'
+import type { ResourceRef } from '../resources/types.js'
 import { createRichTextValue } from '../value/factory.js'
 import { parseRichText } from '../html/parse.js'
 import { Editor as TiptapEditor } from '@tiptap/core'
@@ -66,6 +67,10 @@ export interface EditorRuntime {
   readonly insertPinyin: (character: string) => RichTextValue
   readonly addAttachment: (attachment: Record<string, unknown>) => RichTextValue
   readonly removeAttachment: (id: string) => RichTextValue
+  readonly uploadResource: (
+    file: unknown,
+    metadata?: Record<string, unknown>,
+  ) => Promise<ResourceRef>
   readonly insertTable: (attrs?: {
     rows?: number
     cols?: number
@@ -573,6 +578,29 @@ class Runtime implements EditorRuntime {
     })
     this.onUpdate?.(this.currentValue)
     return this.currentValue
+  }
+
+  async uploadResource(
+    file: unknown,
+    metadata: Record<string, unknown> = {},
+  ): Promise<ResourceRef> {
+    const upload = (this.context as { upload?: unknown } | undefined)?.upload
+    if (typeof upload !== 'function')
+      throw new Error('resource upload requires a host uploader')
+    const resource = await (
+      upload as (
+        file: unknown,
+        metadata: Record<string, unknown>,
+      ) => Promise<unknown>
+    )(file, metadata)
+    if (
+      resource === null ||
+      typeof resource !== 'object' ||
+      typeof (resource as { id?: unknown }).id !== 'string' ||
+      typeof (resource as { type?: unknown }).type !== 'string'
+    )
+      throw new Error('host uploader must return a ResourceRef')
+    return resource as ResourceRef
   }
 
   private updateNodeAttributes(

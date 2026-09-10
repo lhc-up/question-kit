@@ -59,6 +59,8 @@ export default defineComponent({
       addAttachment: (attachment: Record<string, unknown>) =>
         binding.value?.addAttachment(attachment),
       removeAttachment: (id: string) => binding.value?.removeAttachment(id),
+      uploadResource: (file: unknown, metadata?: Record<string, unknown>) =>
+        binding.value?.uploadResource(file, metadata),
       answer: (payload: unknown) => binding.value?.answer(payload),
       answerBlank: (blankId: string, value: string) =>
         binding.value?.answerBlank(blankId, value),

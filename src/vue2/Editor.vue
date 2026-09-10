@@ -75,6 +75,9 @@ export default {
     removeAttachment(id: string) {
       return this.binding?.removeAttachment(id)
     },
+    uploadResource(file: unknown, metadata?: Record<string, unknown>) {
+      return this.binding?.uploadResource(file, metadata)
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },

@@ -465,4 +465,24 @@ describe('runtime document value loop', () => {
     expect(runtime.removeAttachment('file-1').attachments).toEqual([])
     runtime.dispose()
   })
+
+  it('delegates uploads to the host and returns only a ResourceRef', async () => {
+    const upload = vi.fn(
+      async (file: unknown, metadata: Record<string, unknown>) => ({
+        id: `${String(metadata.type)}-1`,
+        type: String(metadata.type),
+        name: String(file),
+      }),
+    )
+    const runtime = createEditor({ context: { upload } })
+    await expect(
+      runtime.uploadResource('a.png', { type: 'image' }),
+    ).resolves.toEqual({
+      id: 'image-1',
+      type: 'image',
+      name: 'a.png',
+    })
+    expect(upload).toHaveBeenCalledWith('a.png', { type: 'image' })
+    runtime.dispose()
+  })
 })
