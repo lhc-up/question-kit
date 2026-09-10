@@ -34,6 +34,8 @@ export interface VueBinding {
   toggleMark: (name: string) => boolean
   undo: () => boolean
   redo: () => boolean
+  updateFormula: (latex: string) => boolean
+  updateFraction: (numerator: string, denominator: string) => boolean
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
   getInteractionDiagnostics: () => readonly unknown[]
@@ -111,6 +113,12 @@ export function createVueBinding(
     },
     redo() {
       return runtime.redo()
+    },
+    updateFormula(latex) {
+      return runtime.updateFormula(latex)
+    },
+    updateFraction(numerator, denominator) {
+      return runtime.updateFraction(numerator, denominator)
     },
     answer(payload) {
       if (mode === 'interactive') options.emit('answer', payload)

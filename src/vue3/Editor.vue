@@ -47,6 +47,9 @@ export default defineComponent({
       toggleMark: (name: string) => binding.value?.toggleMark(name),
       undo: () => binding.value?.undo(),
       redo: () => binding.value?.redo(),
+      updateFormula: (latex: string) => binding.value?.updateFormula(latex),
+      updateFraction: (numerator: string, denominator: string) =>
+        binding.value?.updateFraction(numerator, denominator),
       answer: (payload: unknown) => binding.value?.answer(payload),
       answerBlank: (blankId: string, value: string) =>
         binding.value?.answerBlank(blankId, value),

@@ -48,6 +48,12 @@ export default {
     redo() {
       return this.binding?.redo()
     },
+    updateFormula(latex: string) {
+      return this.binding?.updateFormula(latex)
+    },
+    updateFraction(numerator: string, denominator: string) {
+      return this.binding?.updateFraction(numerator, denominator)
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },
