@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import {
   migrateLegacyRichTextValue,
   migrateLegacyChannels,
 } from '../../src/migrations/richtext-value.js'
+const fixture = JSON.parse(
+  readFileSync(
+    new URL('./fixtures/legacy-richtext-value.json', import.meta.url),
+    'utf8',
+  ),
+)
 
 describe('legacy rich text migration', () => {
   it('maps old text/html/resourceList/imgList/isHtml fields to RichTextValue', () => {
@@ -38,5 +45,13 @@ describe('legacy rich text migration', () => {
     expect(result.tips?.html).toBe('<p>提示</p>')
     expect(result.optionList?.[0]?.html).toBe('<p>选项</p>')
     expect(result.otherOptionData?.html).toBe('<p>其他</p>')
+  })
+
+  it('replays the legacy fixture without exporting old fields', () => {
+    const result = migrateLegacyChannels(fixture)
+    expect(result.title?.resources).toEqual([{ id: 'img-1', type: 'image' }])
+    expect(result.title?.html).toContain('inputFrameBoxElement')
+    expect(result).not.toHaveProperty('resourceList')
+    expect(result).not.toHaveProperty('imgList')
   })
 })
