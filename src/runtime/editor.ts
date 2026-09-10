@@ -62,6 +62,12 @@ export interface EditorRuntime {
   readonly undo: () => boolean
   readonly redo: () => boolean
   readonly reloadResource: (resourceId: string) => Promise<string | undefined>
+  readonly addTableRow: () => boolean
+  readonly addTableColumn: () => boolean
+  readonly deleteTableRow: () => boolean
+  readonly deleteTableColumn: () => boolean
+  readonly mergeTableCells: () => boolean
+  readonly splitTableCell: () => boolean
   readonly getInteractionDiagnostics: () => readonly unknown[]
   readonly getInteractionState: () => BlankInteractionState
   readonly refreshInteractionState: () => void
@@ -226,6 +232,47 @@ class Runtime implements EditorRuntime {
     if (this.mode !== 'editor' || !this.tiptap)
       throw new Error('history commands require an editable DOM runtime')
     const result = this.tiptap.chain().focus().redo().run()
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  addTableRow(): boolean {
+    return this.runTableCommand('addRowAfter')
+  }
+
+  addTableColumn(): boolean {
+    return this.runTableCommand('addColumnAfter')
+  }
+
+  deleteTableRow(): boolean {
+    return this.runTableCommand('deleteRow')
+  }
+
+  deleteTableColumn(): boolean {
+    return this.runTableCommand('deleteColumn')
+  }
+
+  mergeTableCells(): boolean {
+    return this.runTableCommand('mergeCells')
+  }
+
+  splitTableCell(): boolean {
+    return this.runTableCommand('splitCell')
+  }
+
+  private runTableCommand(name: string): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('table commands require an editable DOM runtime')
+    if (!this.capabilities.some((capability) => capability.id === 'table'))
+      throw new Error('table capability is not registered')
+    const chain = this.tiptap.chain().focus() as unknown as Record<
+      string,
+      () => { run: () => boolean }
+    >
+    const command = chain[name]
+    if (typeof command !== 'function')
+      throw new Error(`unsupported table command: ${name}`)
+    const result = command.call(chain).run()
     this.syncValueFromTiptap()
     return result
   }

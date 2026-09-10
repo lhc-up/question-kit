@@ -374,4 +374,27 @@ describe('runtime document value loop', () => {
     expect(runtime.insertTable({ rows: 2, cols: 3 }).html).toContain('<table')
     runtime.dispose()
   })
+
+  it('delegates table editing commands to official TableKit', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      element,
+      capabilities: [tableCapability],
+      value: createRichTextValue({
+        html: '<table><tbody><tr><td>x</td></tr></tbody></table>',
+      }),
+    })
+    expect(runtime.addTableRow()).toBeTypeOf('boolean')
+    expect(runtime.addTableColumn()).toBeTypeOf('boolean')
+    expect(runtime.deleteTableRow()).toBeTypeOf('boolean')
+    expect(runtime.deleteTableColumn()).toBeTypeOf('boolean')
+    expect(() => createEditor({ element }).addTableRow()).toThrow(
+      /table capability/iu,
+    )
+    runtime.dispose()
+  })
 })
