@@ -7,6 +7,9 @@ import { blankCapability } from '../../src/blank/index.js'
 import { defaultMediaCapability } from '../../src/extensions/media.js'
 import { formulaCapability } from '../../src/capabilities/formula.js'
 import { fractionCapability } from '../../src/capabilities/fraction.js'
+import { placeholderCapability } from '../../src/capabilities/placeholder.js'
+import { pinyinCapability } from '../../src/capabilities/pinyin.js'
+import { attachmentsCapability } from '../../src/capabilities/attachments.js'
 
 describe('runtime document value loop', () => {
   it('keeps a RichTextValue source and emits immutable updates without a DOM', () => {
@@ -418,6 +421,26 @@ describe('runtime document value loop', () => {
     expect(() => createEditor({ element }).updateFormula('x')).toThrow(
       /formula capability/iu,
     )
+    runtime.dispose()
+  })
+
+  it('inserts placeholders, pinyin text, and manages object-level attachments', () => {
+    const runtime = createEditor({
+      capabilities: [
+        placeholderCapability,
+        pinyinCapability,
+        attachmentsCapability,
+      ],
+      value: createRichTextValue({ html: '<p>before</p>' }),
+    })
+    expect(runtime.insertPlaceholder('space-1').html).toContain(
+      'data-placeholder-id',
+    )
+    expect(runtime.insertPinyin('ā').html).toContain('ā')
+    expect(
+      runtime.addAttachment({ id: 'file-1', name: 'a.pdf' }).attachments,
+    ).toEqual([{ id: 'file-1', name: 'a.pdf' }])
+    expect(runtime.removeAttachment('file-1').attachments).toEqual([])
     runtime.dispose()
   })
 })

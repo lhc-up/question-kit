@@ -54,6 +54,18 @@ export default {
     updateFraction(numerator: string, denominator: string) {
       return this.binding?.updateFraction(numerator, denominator)
     },
+    insertPlaceholder(id: string) {
+      return this.binding?.insertPlaceholder(id)
+    },
+    insertPinyin(character: string) {
+      return this.binding?.insertPinyin(character)
+    },
+    addAttachment(attachment: Record<string, unknown>) {
+      return this.binding?.addAttachment(attachment)
+    },
+    removeAttachment(id: string) {
+      return this.binding?.removeAttachment(id)
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },

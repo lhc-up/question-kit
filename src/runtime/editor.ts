@@ -55,6 +55,10 @@ export interface EditorRuntime {
   ) => RichTextValue
   readonly updateFormula: (latex: string) => boolean
   readonly updateFraction: (numerator: string, denominator: string) => boolean
+  readonly insertPlaceholder: (id: string) => RichTextValue
+  readonly insertPinyin: (character: string) => RichTextValue
+  readonly addAttachment: (attachment: Record<string, unknown>) => RichTextValue
+  readonly removeAttachment: (id: string) => RichTextValue
   readonly insertTable: (attrs?: {
     rows?: number
     cols?: number
@@ -417,6 +421,56 @@ class Runtime implements EditorRuntime {
 
   updateFraction(numerator: string, denominator: string): boolean {
     return this.updateNodeAttributes('fraction', { numerator, denominator })
+  }
+
+  insertPlaceholder(id: string): RichTextValue {
+    if (
+      !this.capabilities.some((capability) => capability.id === 'placeholder')
+    )
+      throw new Error('placeholder capability is not registered')
+    return this.insertHTML(
+      `<span data-node="placeholder" data-placeholder-id="${id}"></span>`,
+    )
+  }
+
+  insertPinyin(character: string): RichTextValue {
+    if (!this.capabilities.some((capability) => capability.id === 'pinyin'))
+      throw new Error('pinyin capability is not registered')
+    if ([...character].length !== 1)
+      throw new TypeError('pinyin insertion expects one character')
+    return this.insertHTML(character)
+  }
+
+  addAttachment(attachment: Record<string, unknown>): RichTextValue {
+    if (
+      !this.capabilities.some((capability) => capability.id === 'attachments')
+    )
+      throw new Error('attachments capability is not registered')
+    const attachments = [...this.currentValue.attachments, attachment] as never
+    this.currentValue = createRichTextValue({
+      ...this.currentValue,
+      html: this.currentValue.html,
+      attachments,
+    })
+    this.onUpdate?.(this.currentValue)
+    return this.currentValue
+  }
+
+  removeAttachment(id: string): RichTextValue {
+    if (
+      !this.capabilities.some((capability) => capability.id === 'attachments')
+    )
+      throw new Error('attachments capability is not registered')
+    const attachments = this.currentValue.attachments.filter(
+      (attachment) => attachment.id !== id,
+    )
+    this.currentValue = createRichTextValue({
+      ...this.currentValue,
+      html: this.currentValue.html,
+      attachments,
+    })
+    this.onUpdate?.(this.currentValue)
+    return this.currentValue
   }
 
   private updateNodeAttributes(

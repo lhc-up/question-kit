@@ -36,6 +36,10 @@ export interface VueBinding {
   redo: () => boolean
   updateFormula: (latex: string) => boolean
   updateFraction: (numerator: string, denominator: string) => boolean
+  insertPlaceholder: (id: string) => RichTextValue
+  insertPinyin: (character: string) => RichTextValue
+  addAttachment: (attachment: Record<string, unknown>) => RichTextValue
+  removeAttachment: (id: string) => RichTextValue
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
   getInteractionDiagnostics: () => readonly unknown[]
@@ -119,6 +123,18 @@ export function createVueBinding(
     },
     updateFraction(numerator, denominator) {
       return runtime.updateFraction(numerator, denominator)
+    },
+    insertPlaceholder(id) {
+      return runtime.insertPlaceholder(id)
+    },
+    insertPinyin(character) {
+      return runtime.insertPinyin(character)
+    },
+    addAttachment(attachment) {
+      return runtime.addAttachment(attachment)
+    },
+    removeAttachment(id) {
+      return runtime.removeAttachment(id)
     },
     answer(payload) {
       if (mode === 'interactive') options.emit('answer', payload)

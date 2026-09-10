@@ -89,6 +89,7 @@ const ATTRS = new Set([
   'data-name',
   'data-align',
   'data-hidden-name',
+  'data-placeholder-id',
   'data-latex',
   'data-numerator',
   'data-denominator',

@@ -50,6 +50,12 @@ export default defineComponent({
       updateFormula: (latex: string) => binding.value?.updateFormula(latex),
       updateFraction: (numerator: string, denominator: string) =>
         binding.value?.updateFraction(numerator, denominator),
+      insertPlaceholder: (id: string) => binding.value?.insertPlaceholder(id),
+      insertPinyin: (character: string) =>
+        binding.value?.insertPinyin(character),
+      addAttachment: (attachment: Record<string, unknown>) =>
+        binding.value?.addAttachment(attachment),
+      removeAttachment: (id: string) => binding.value?.removeAttachment(id),
       answer: (payload: unknown) => binding.value?.answer(payload),
       answerBlank: (blankId: string, value: string) =>
         binding.value?.answerBlank(blankId, value),

@@ -1,4 +1,5 @@
 import type { CapabilityDescriptor } from './types.js'
+import { mergeAttributes, Node } from '@tiptap/core'
 
 export interface PlaceholderNode {
   readonly type: 'placeholder'
@@ -12,6 +13,33 @@ export const placeholderCapability: CapabilityDescriptor = Object.freeze({
   nodes: ['placeholder'],
   modes: ['editor', 'readonly', 'interactive', 'viewer'] as const,
   atom: true,
+  extensions: Object.freeze([
+    Node.create({
+      name: 'placeholder',
+      group: 'inline',
+      inline: true,
+      atom: true,
+      addAttributes() {
+        return { placeholderId: { default: null } }
+      },
+      parseHTML() {
+        return [{ tag: 'span[data-node="placeholder"]' }]
+      },
+      renderHTML({ node, HTMLAttributes }) {
+        return [
+          'span',
+          mergeAttributes(
+            {
+              'data-node': 'placeholder',
+              'data-placeholder-id': node.attrs.placeholderId,
+            },
+            HTMLAttributes,
+          ),
+          '□',
+        ]
+      },
+    }),
+  ]) as readonly unknown[],
 })
 
 export function createPlaceholder(id: string): PlaceholderNode {
