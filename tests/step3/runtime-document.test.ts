@@ -70,6 +70,31 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('resolves media URLs into Viewer DOM without persisting them', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      mode: 'readonly',
+      element,
+      context: {
+        resolver: {
+          resolve: (resource: { id: string }) =>
+            resource.id === 'img-1' ? 'https://cdn.test/img.png' : undefined,
+        },
+      },
+      value: createRichTextValue({
+        html: '<p><img data-node="image" data-resource-id="img-1"></p>',
+      }),
+    })
+    const image = element.querySelector('[data-resource-id="img-1"]')
+    expect(image?.getAttribute('src')).toBe('https://cdn.test/img.png')
+    expect(runtime.getValue().html).not.toContain('cdn.test')
+    runtime.dispose()
+  })
+
   it('forwards Interactive blank answers to the supplied Core question', () => {
     const setAnswer = vi.fn((next: Record<string, unknown>) => {
       void next

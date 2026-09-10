@@ -61,6 +61,7 @@ export interface EditorRuntime {
   readonly toggleMark: (name: string) => boolean
   readonly undo: () => boolean
   readonly redo: () => boolean
+  readonly reloadResource: (resourceId: string) => Promise<string | undefined>
   readonly getInteractionDiagnostics: () => readonly unknown[]
   readonly getInteractionState: () => BlankInteractionState
   readonly refreshInteractionState: () => void
@@ -125,6 +126,7 @@ class Runtime implements EditorRuntime {
       if (mode === 'interactive')
         this.installInteractiveListeners(options.element)
       if (mode === 'interactive') this.refreshInteractionState()
+      this.refreshMediaResources()
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
       this.tiptap = new TiptapEditor({
@@ -225,6 +227,62 @@ class Runtime implements EditorRuntime {
     const result = this.tiptap.chain().focus().redo().run()
     this.syncValueFromTiptap()
     return result
+  }
+
+  async reloadResource(resourceId: string): Promise<string | undefined> {
+    const resolver = this.getResourceResolver()
+    if (!resolver?.reload) return undefined
+    const url = await resolver.reload({ id: resourceId, type: 'resource' })
+    this.refreshMediaResources()
+    return url
+  }
+
+  private getResourceResolver():
+    | {
+        resolve?: (resource: { id: string; type: string }) => string | undefined
+        reload?: (resource: {
+          id: string
+          type: string
+        }) => Promise<string | undefined> | string | undefined
+      }
+    | undefined {
+    return (this.context as { resolver?: unknown } | undefined)?.resolver as
+      | {
+          resolve?: (resource: {
+            id: string
+            type: string
+          }) => string | undefined
+          reload?: (resource: {
+            id: string
+            type: string
+          }) => Promise<string | undefined> | string | undefined
+        }
+      | undefined
+  }
+
+  private refreshMediaResources(): void {
+    const resolver = this.getResourceResolver()
+    const host = this.hostElement as
+      | {
+          querySelectorAll?: (selector: string) => Iterable<{
+            getAttribute?: (name: string) => string | null
+            setAttribute?: (name: string, value: string) => void
+          }>
+        }
+      | undefined
+    if (!resolver?.resolve || !host?.querySelectorAll) return
+    for (const node of host.querySelectorAll('[data-resource-id]')) {
+      const id = node.getAttribute?.('data-resource-id')
+      if (!id) continue
+      const type = node.getAttribute?.('data-node') ?? 'resource'
+      const url = resolver.resolve({ id, type })
+      if (url === undefined) {
+        node.setAttribute?.('data-resource-status', 'error')
+      } else {
+        node.setAttribute?.('src', url)
+        node.setAttribute?.('data-resource-status', 'ready')
+      }
+    }
   }
 
   private syncValueFromTiptap(): void {
