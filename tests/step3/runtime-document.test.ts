@@ -196,7 +196,7 @@ describe('runtime document value loop', () => {
     const runtime = createEditor({
       mode: 'interactive',
       element,
-      onInteraction: emit,
+      onAttachmentClick: (attachmentId: string) => emit({ attachmentId }),
       context: { resolver: { resolve: () => 'https://cdn.test/file.pdf' } },
       value: createRichTextValue({
         html: '<p>正文</p>',
