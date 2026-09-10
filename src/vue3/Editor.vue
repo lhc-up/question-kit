@@ -47,6 +47,9 @@ export default defineComponent({
       toggleMark: (name: string) => binding.value?.toggleMark(name),
       undo: () => binding.value?.undo(),
       redo: () => binding.value?.redo(),
+      toggleOrderedList: () => binding.value?.toggleOrderedList(),
+      setIndent: (level: number) => binding.value?.setIndent(level),
+      setFirstLineIndent: (em: number) => binding.value?.setFirstLineIndent(em),
       updateFormula: (latex: string) => binding.value?.updateFormula(latex),
       updateFraction: (numerator: string, denominator: string) =>
         binding.value?.updateFraction(numerator, denominator),

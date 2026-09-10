@@ -24,7 +24,7 @@ describe('default text capability', () => {
   })
 
   it('exposes official StarterKit extensions without duplicating schema logic', () => {
-    expect(defaultTextExtensions).toHaveLength(9)
+    expect(defaultTextExtensions).toHaveLength(10)
     expect(defaultTextExtensions[0]?.name).toBe('starterKit')
     expect(defaultTextExtensions[1]?.name).toBe('underline')
     expect(defaultTextExtensions.map((extension) => extension.name)).toEqual([
@@ -37,6 +37,7 @@ describe('default text capability', () => {
       'textAlign',
       'subscript',
       'superscript',
+      'paragraphIndent',
     ])
   })
 

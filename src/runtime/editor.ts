@@ -80,6 +80,9 @@ export interface EditorRuntime {
   readonly setHighlight: (color: string) => boolean
   readonly setTextAlign: (align: string) => boolean
   readonly toggleBulletList: () => boolean
+  readonly toggleOrderedList: () => boolean
+  readonly setIndent: (level: number) => boolean
+  readonly setFirstLineIndent: (em: number) => boolean
   readonly reloadResource: (resourceId: string) => Promise<string | undefined>
   readonly addTableRow: () => boolean
   readonly addTableColumn: () => boolean
@@ -298,6 +301,31 @@ class Runtime implements EditorRuntime {
 
   toggleBulletList(): boolean {
     return this.runTextChain((chain) => chain.toggleBulletList!())
+  }
+
+  toggleOrderedList(): boolean {
+    return this.runTextChain((chain) => chain.toggleOrderedList!())
+  }
+
+  setIndent(level: number): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('text commands require an editable DOM runtime')
+    const value = Math.max(0, Math.floor(level))
+    const result = this.tiptap.commands.updateAttributes('paragraph', {
+      indent: value,
+    })
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  setFirstLineIndent(em: number): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('text commands require an editable DOM runtime')
+    const result = this.tiptap.commands.updateAttributes('paragraph', {
+      firstLineIndent: Math.max(0, em),
+    })
+    this.syncValueFromTiptap()
+    return result
   }
 
   private runTextChain(

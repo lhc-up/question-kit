@@ -356,6 +356,9 @@ describe('runtime document value loop', () => {
     expect(runtime.setHighlight('#ff0')).toBe(true)
     expect(runtime.setTextAlign('center')).toBe(true)
     expect(runtime.toggleBulletList()).toBe(true)
+    expect(runtime.toggleOrderedList()).toBe(true)
+    expect(runtime.setIndent(2)).toBe(true)
+    expect(runtime.setFirstLineIndent(2)).toBe(true)
     runtime.dispose()
   })
 

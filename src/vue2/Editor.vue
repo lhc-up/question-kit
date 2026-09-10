@@ -48,6 +48,15 @@ export default {
     redo() {
       return this.binding?.redo()
     },
+    toggleOrderedList() {
+      return this.binding?.toggleOrderedList()
+    },
+    setIndent(level: number) {
+      return this.binding?.setIndent(level)
+    },
+    setFirstLineIndent(em: number) {
+      return this.binding?.setFirstLineIndent(em)
+    },
     updateFormula(latex: string) {
       return this.binding?.updateFormula(latex)
     },

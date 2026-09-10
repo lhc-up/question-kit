@@ -34,6 +34,9 @@ export interface VueBinding {
   toggleMark: (name: string) => boolean
   undo: () => boolean
   redo: () => boolean
+  toggleOrderedList: () => boolean
+  setIndent: (level: number) => boolean
+  setFirstLineIndent: (em: number) => boolean
   updateFormula: (latex: string) => boolean
   updateFraction: (numerator: string, denominator: string) => boolean
   insertPlaceholder: (id: string) => RichTextValue
@@ -117,6 +120,15 @@ export function createVueBinding(
     },
     redo() {
       return runtime.redo()
+    },
+    toggleOrderedList() {
+      return runtime.toggleOrderedList()
+    },
+    setIndent(level) {
+      return runtime.setIndent(level)
+    },
+    setFirstLineIndent(em) {
+      return runtime.setFirstLineIndent(em)
     },
     updateFormula(latex) {
       return runtime.updateFormula(latex)
