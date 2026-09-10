@@ -58,6 +58,9 @@ export interface EditorRuntime {
     cols?: number
   }) => RichTextValue
   readonly answerBlank: (blankId: string, value: string) => unknown
+  readonly toggleMark: (name: string) => boolean
+  readonly undo: () => boolean
+  readonly redo: () => boolean
   readonly getInteractionDiagnostics: () => readonly unknown[]
   readonly getInteractionState: () => BlankInteractionState
   readonly refreshInteractionState: () => void
@@ -198,6 +201,39 @@ class Runtime implements EditorRuntime {
     }
     this.onUpdate?.(this.currentValue)
     return this.currentValue
+  }
+
+  toggleMark(name: string): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('mark commands require an editable DOM runtime')
+    const result = this.tiptap.chain().focus().toggleMark(name).run()
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  undo(): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('history commands require an editable DOM runtime')
+    const result = this.tiptap.chain().focus().undo().run()
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  redo(): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('history commands require an editable DOM runtime')
+    const result = this.tiptap.chain().focus().redo().run()
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  private syncValueFromTiptap(): void {
+    if (!this.tiptap) return
+    this.currentValue = createRichTextValue({
+      ...this.currentValue,
+      html: this.tiptap.getHTML(),
+    })
+    this.onUpdate?.(this.currentValue)
   }
 
   insertBlank(attrs: Record<string, unknown>): RichTextValue {

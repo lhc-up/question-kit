@@ -247,6 +247,22 @@ describe('runtime document value loop', () => {
     editor.dispose()
   })
 
+  it('exposes text mark and history commands through the runtime', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      element,
+      value: createRichTextValue({ html: '<p>hello</p>' }),
+    })
+    expect(runtime.toggleMark('bold')).toBe(true)
+    expect(runtime.undo()).toBeTypeOf('boolean')
+    expect(runtime.redo()).toBeTypeOf('boolean')
+    runtime.dispose()
+  })
+
   it('inserts blank and media nodes only when their capabilities are registered', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>before</p>' }),
