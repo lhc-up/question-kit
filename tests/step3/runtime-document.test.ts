@@ -73,7 +73,14 @@ describe('runtime document value loop', () => {
   it('resolves media URLs into Viewer DOM without persisting them', () => {
     const element = (
       globalThis as unknown as {
-        document: { createElement: (tag: string) => unknown }
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            querySelector: (selector: string) => {
+              getAttribute: (name: string) => string | null
+            } | null
+          }
+        }
       }
     ).document.createElement('div')
     const runtime = createEditor({
