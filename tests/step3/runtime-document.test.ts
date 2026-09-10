@@ -147,6 +147,36 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('renders object-level attachments separately from rich text body', () => {
+    const element = (
+      globalThis as unknown as {
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            querySelector: (selector: string) => {
+              textContent: string
+              getAttribute: (name: string) => string | null
+            } | null
+          }
+        }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      mode: 'readonly',
+      element,
+      context: { resolver: { resolve: () => 'https://cdn.test/file.pdf' } },
+      value: createRichTextValue({
+        html: '<p>正文</p>',
+        attachments: [{ id: 'file-1', name: '资料.pdf' }],
+      }),
+    })
+    const attachment = element.querySelector('[data-attachment-id="file-1"]')
+    expect(attachment?.textContent).toContain('资料.pdf')
+    expect(attachment?.getAttribute('data-resource-status')).toBe('ready')
+    expect(runtime.getValue().html).toBe('<p>正文</p>')
+    runtime.dispose()
+  })
+
   it('forwards Interactive blank answers to the supplied Core question', () => {
     const setAnswer = vi.fn((next: Record<string, unknown>) => {
       void next

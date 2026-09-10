@@ -190,6 +190,7 @@ class Runtime implements EditorRuntime {
         this.installInteractiveListeners(options.element)
       if (mode === 'interactive') this.refreshInteractionState()
       this.refreshMediaResources()
+      this.refreshAttachments()
       this.installMediaListeners(options.element)
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
@@ -455,6 +456,30 @@ class Runtime implements EditorRuntime {
         node.setAttribute?.('data-resource-status', 'ready')
       }
     }
+  }
+
+  private refreshAttachments(): void {
+    if (this.currentValue.attachments.length === 0) return
+    const resolver = this.getResourceResolver()
+    const host = this.hostElement as { innerHTML?: string } | undefined
+    if (!host) return
+    const escape = (value: string) =>
+      value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+    const items = this.currentValue.attachments
+      .map((attachment) => {
+        const url = resolver?.resolve?.({
+          id: attachment.id,
+          type: 'attachment',
+        })
+        const status = url === undefined ? 'error' : 'ready'
+        return `<li data-attachment-id="${escape(attachment.id)}" data-resource-status="${status}"${url === undefined ? '' : ` data-resource-url="${escape(url)}"`}>${escape(attachment.name)}</li>`
+      })
+      .join('')
+    host.innerHTML = `${host.innerHTML ?? ''}<ul data-attachments="true">${items}</ul>`
   }
 
   private installMediaListeners(element: unknown): void {
