@@ -45,6 +45,7 @@ export interface EditorRuntimeOptions {
   readonly value?: RichTextValue
   readonly onUpdate?: (value: RichTextValue) => void
   readonly onInteraction?: (state: unknown) => void
+  readonly onAttachmentClick?: (attachmentId: string) => void
   readonly element?: unknown
 }
 
@@ -121,6 +122,8 @@ class Runtime implements EditorRuntime {
   private readonly onUpdate: ((value: RichTextValue) => void) | undefined
   private readonly context: unknown
   private readonly onInteraction: ((state: unknown) => void) | undefined
+  private readonly onAttachmentClick:
+    ((attachmentId: string) => void) | undefined
   private readonly hostElement: unknown
   private interactionDiagnostics: readonly unknown[] = Object.freeze([])
   private interactionState: BlankInteractionState = Object.freeze({
@@ -146,6 +149,7 @@ class Runtime implements EditorRuntime {
     this.onUpdate = options.onUpdate
     this.context = options.context
     this.onInteraction = options.onInteraction
+    this.onAttachmentClick = options.onAttachmentClick
     const interaction = this.getInteractionContext()
     if (interaction?.state !== undefined)
       this.interactionState = interaction.state
@@ -522,7 +526,7 @@ class Runtime implements EditorRuntime {
       ).target
       const attachmentId = target?.getAttribute?.('data-attachment-id')
       if (!attachmentId) return
-      this.onInteraction?.({ attachmentId })
+      this.onAttachmentClick?.(attachmentId)
     })
   }
 

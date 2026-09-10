@@ -16,7 +16,7 @@ export default defineComponent({
     context: { type: null, default: undefined },
     mode: { type: String, default: 'viewer' },
   },
-  emits: ['update:modelValue', 'answer'],
+  emits: ['update:modelValue', 'answer', 'attachment-click'],
   setup(props, { emit }) {
     const viewer = ref<HTMLElement | null>(null)
     const binding = ref<VueBinding | null>(null)
@@ -29,6 +29,8 @@ export default defineComponent({
           capabilities: props.capabilities as CapabilityDescriptor[],
           context: props.context,
           element: viewer.value,
+          onAttachmentClick: (attachmentId) =>
+            emit('attachment-click', attachmentId),
           emit,
         },
       )

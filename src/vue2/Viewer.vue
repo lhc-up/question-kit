@@ -24,6 +24,8 @@ export default {
       capabilities: this.capabilities as CapabilityDescriptor[],
       context: this.context,
       element: this.$refs.viewer,
+      onAttachmentClick: (attachmentId: string) =>
+        this.$emit('attachment-click', attachmentId),
       emit: this.$emit.bind(this),
     })
   },

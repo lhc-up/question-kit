@@ -29,6 +29,7 @@ export interface VueBindingOptions {
   readonly context?: unknown
   readonly element?: unknown
   readonly onInteraction?: (state: unknown) => void
+  readonly onAttachmentClick?: (attachmentId: string) => void
 }
 
 export interface VueBinding {
@@ -79,6 +80,9 @@ function runtimeFor(
     ...(options.onInteraction === undefined
       ? {}
       : { onInteraction: options.onInteraction }),
+    ...(options.onAttachmentClick === undefined
+      ? {}
+      : { onAttachmentClick: options.onAttachmentClick }),
   }
   if (mode === 'editor') return createEditor(runtimeOptions)
   if (mode === 'viewer') return createViewer(runtimeOptions)
