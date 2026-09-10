@@ -81,7 +81,7 @@ try {
 
   await writeFile(
     join(temporary, 'smoke.mjs'),
-    "import assert from 'node:assert/strict'\nconst core = await import('@liyun-fe/wj-core')\nconst editor = await import('@liyun-fe/editor')\nassert.equal(typeof core.createPaper, 'function')\nassert.equal(typeof core.parseStemModel, 'function')\nassert.equal(typeof editor.createEditor, 'function')\nassert.match(import.meta.resolve('@liyun-fe/wj-ui'), /dist\\/index\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/shell'), /dist\\/shell\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/style.css'), /dist\\/style\\.css$/)\nawait assert.rejects(import('@liyun-fe/wj-ui/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
+    "import assert from 'node:assert/strict'\nconst core = await import('@liyun-fe/wj-core')\nconst editor = await import('@liyun-fe/editor')\nconst blank = await import('@liyun-fe/editor/blank')\nassert.equal(typeof core.createPaper, 'function')\nassert.equal(typeof core.parseStemModel, 'function')\nassert.equal(typeof editor.createEditor, 'function')\nassert.equal(blank.blankCapability.id, 'blank')\nassert.match(import.meta.resolve('@liyun-fe/wj-ui'), /dist\\/index\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/shell'), /dist\\/shell\\.js$/)\nassert.match(import.meta.resolve('@liyun-fe/wj-ui/style.css'), /dist\\/style\\.css$/)\nawait assert.rejects(import('@liyun-fe/wj-ui/dist/index.js'), (error) => error?.code === 'ERR_PACKAGE_PATH_NOT_EXPORTED')\n",
   )
   await run(process.execPath, ['smoke.mjs'])
 
