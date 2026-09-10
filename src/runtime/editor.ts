@@ -191,6 +191,7 @@ class Runtime implements EditorRuntime {
       if (mode === 'interactive') this.refreshInteractionState()
       this.refreshMediaResources()
       this.refreshAttachments()
+      this.installAttachmentListeners(options.element)
       this.installMediaListeners(options.element)
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
@@ -505,6 +506,23 @@ class Runtime implements EditorRuntime {
         if (media === target) continue
         ;(media as { pause?: () => void }).pause?.()
       }
+    })
+  }
+
+  private installAttachmentListeners(element: unknown): void {
+    const host = element as {
+      addEventListener?: (
+        type: string,
+        listener: (event: unknown) => void,
+      ) => void
+    }
+    host.addEventListener?.('click', (event) => {
+      const target = (
+        event as { target?: { getAttribute?: (name: string) => string | null } }
+      ).target
+      const attachmentId = target?.getAttribute?.('data-attachment-id')
+      if (!attachmentId) return
+      this.onInteraction?.({ attachmentId })
     })
   }
 

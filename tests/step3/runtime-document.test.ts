@@ -177,6 +177,46 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('emits attachment click events without downloading resources', () => {
+    const emit = vi.fn()
+    const element = (
+      globalThis as unknown as {
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            addEventListener: (
+              type: string,
+              listener: (event: unknown) => void,
+            ) => void
+            dispatchEvent: (event: unknown) => boolean
+          }
+        }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      mode: 'interactive',
+      element,
+      onInteraction: emit,
+      context: { resolver: { resolve: () => 'https://cdn.test/file.pdf' } },
+      value: createRichTextValue({
+        html: '<p>正文</p>',
+        attachments: [{ id: 'file-1', name: '资料.pdf' }],
+      }),
+    })
+    const event = new Event('click', { bubbles: true })
+    Object.defineProperty(event, 'target', {
+      value: {
+        getAttribute: (name: string) =>
+          name === 'data-attachment-id' ? 'file-1' : null,
+      },
+    })
+    element.dispatchEvent(event)
+    expect(emit).toHaveBeenCalledWith(
+      expect.objectContaining({ attachmentId: 'file-1' }),
+    )
+    runtime.dispose()
+  })
+
   it('forwards Interactive blank answers to the supplied Core question', () => {
     const setAnswer = vi.fn((next: Record<string, unknown>) => {
       void next
