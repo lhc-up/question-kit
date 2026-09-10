@@ -53,6 +53,8 @@ export interface EditorRuntime {
     numerator: string,
     denominator: string,
   ) => RichTextValue
+  readonly updateFormula: (latex: string) => boolean
+  readonly updateFraction: (numerator: string, denominator: string) => boolean
   readonly insertTable: (attrs?: {
     rows?: number
     cols?: number
@@ -407,6 +409,27 @@ class Runtime implements EditorRuntime {
     return this.insertHTML(
       `<span data-node="fraction" data-numerator="${numerator.replaceAll('"', '&quot;')}" data-denominator="${denominator.replaceAll('"', '&quot;')}"></span>`,
     )
+  }
+
+  updateFormula(latex: string): boolean {
+    return this.updateNodeAttributes('formula', { latex })
+  }
+
+  updateFraction(numerator: string, denominator: string): boolean {
+    return this.updateNodeAttributes('fraction', { numerator, denominator })
+  }
+
+  private updateNodeAttributes(
+    capability: string,
+    attrs: Record<string, unknown>,
+  ): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('node commands require an editable DOM runtime')
+    if (!this.capabilities.some((item) => item.id === capability))
+      throw new Error(`${capability} capability is not registered`)
+    const result = this.tiptap.commands.updateAttributes(capability, attrs)
+    this.syncValueFromTiptap()
+    return result
   }
 
   insertTable(attrs: { rows?: number; cols?: number } = {}): RichTextValue {

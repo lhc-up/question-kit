@@ -5,6 +5,8 @@ import { createRichTextValue } from '../../src/value/factory.js'
 import { tableCapability } from '../../src/capabilities/table.js'
 import { blankCapability } from '../../src/blank/index.js'
 import { defaultMediaCapability } from '../../src/extensions/media.js'
+import { formulaCapability } from '../../src/capabilities/formula.js'
+import { fractionCapability } from '../../src/capabilities/fraction.js'
 
 describe('runtime document value loop', () => {
   it('keeps a RichTextValue source and emits immutable updates without a DOM', () => {
@@ -394,6 +396,27 @@ describe('runtime document value loop', () => {
     expect(runtime.deleteTableColumn()).toBeTypeOf('boolean')
     expect(() => createEditor({ element }).addTableRow()).toThrow(
       /table capability/iu,
+    )
+    runtime.dispose()
+  })
+
+  it('updates selected formula and fraction node attributes through Tiptap', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      element,
+      capabilities: [formulaCapability, fractionCapability],
+      value: createRichTextValue({
+        html: '<p><span data-node="formula" data-latex="x"></span></p>',
+      }),
+    })
+    expect(runtime.updateFormula('x^2')).toBeTypeOf('boolean')
+    expect(runtime.updateFraction('1', '2')).toBeTypeOf('boolean')
+    expect(() => createEditor({ element }).updateFormula('x')).toThrow(
+      /formula capability/iu,
     )
     runtime.dispose()
   })
