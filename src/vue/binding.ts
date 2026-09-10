@@ -31,6 +31,9 @@ export interface VueBinding {
   readonly value: RichTextValue
   update: (input: RichTextValueInput) => RichTextValue | undefined
   insertHTML: (html: string) => RichTextValue
+  toggleMark: (name: string) => boolean
+  undo: () => boolean
+  redo: () => boolean
   answer: (payload: unknown) => void
   answerBlank: (blankId: string, value: string) => unknown
   getInteractionDiagnostics: () => readonly unknown[]
@@ -99,6 +102,15 @@ export function createVueBinding(
       current = next
       options.emit(modelEvent, next)
       return next
+    },
+    toggleMark(name) {
+      return runtime.toggleMark(name)
+    },
+    undo() {
+      return runtime.undo()
+    },
+    redo() {
+      return runtime.redo()
     },
     answer(payload) {
       if (mode === 'interactive') options.emit('answer', payload)

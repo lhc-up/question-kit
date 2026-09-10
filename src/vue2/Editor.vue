@@ -39,6 +39,15 @@ export default {
     insertHTML(html: string) {
       return this.binding?.insertHTML(html)
     },
+    toggleMark(name: string) {
+      return this.binding?.toggleMark(name)
+    },
+    undo() {
+      return this.binding?.undo()
+    },
+    redo() {
+      return this.binding?.redo()
+    },
     answer(payload: unknown) {
       this.binding?.answer(payload)
     },

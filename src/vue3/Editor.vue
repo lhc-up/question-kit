@@ -44,6 +44,9 @@ export default defineComponent({
       editor,
       updateValue: (input: { html: string }) => binding.value?.update(input),
       insertHTML: (html: string) => binding.value?.insertHTML(html),
+      toggleMark: (name: string) => binding.value?.toggleMark(name),
+      undo: () => binding.value?.undo(),
+      redo: () => binding.value?.redo(),
       answer: (payload: unknown) => binding.value?.answer(payload),
       answerBlank: (blankId: string, value: string) =>
         binding.value?.answerBlank(blankId, value),
