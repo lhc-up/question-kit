@@ -340,6 +340,25 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('exposes official text style, alignment and list commands', () => {
+    const element = (
+      globalThis as unknown as {
+        document: { createElement: (tag: string) => unknown }
+      }
+    ).document.createElement('div')
+    const runtime = createEditor({
+      element,
+      value: createRichTextValue({ html: '<p>hello</p>' }),
+    })
+    expect(runtime.setFontFamily('KaiTi')).toBe(true)
+    expect(runtime.setFontSize('18px')).toBe(true)
+    expect(runtime.setTextColor('#f00')).toBe(true)
+    expect(runtime.setHighlight('#ff0')).toBe(true)
+    expect(runtime.setTextAlign('center')).toBe(true)
+    expect(runtime.toggleBulletList()).toBe(true)
+    runtime.dispose()
+  })
+
   it('inserts blank and media nodes only when their capabilities are registered', () => {
     const runtime = createEditor({
       value: createRichTextValue({ html: '<p>before</p>' }),

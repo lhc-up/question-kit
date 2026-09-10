@@ -74,6 +74,12 @@ export interface EditorRuntime {
   readonly toggleMark: (name: string) => boolean
   readonly undo: () => boolean
   readonly redo: () => boolean
+  readonly setFontFamily: (family: string) => boolean
+  readonly setFontSize: (size: string) => boolean
+  readonly setTextColor: (color: string) => boolean
+  readonly setHighlight: (color: string) => boolean
+  readonly setTextAlign: (align: string) => boolean
+  readonly toggleBulletList: () => boolean
   readonly reloadResource: (resourceId: string) => Promise<string | undefined>
   readonly addTableRow: () => boolean
   readonly addTableColumn: () => boolean
@@ -264,6 +270,48 @@ class Runtime implements EditorRuntime {
     if (this.mode !== 'editor' || !this.tiptap)
       throw new Error('history commands require an editable DOM runtime')
     const result = this.tiptap.chain().focus().redo().run()
+    this.syncValueFromTiptap()
+    return result
+  }
+
+  setFontFamily(family: string): boolean {
+    return this.runTextChain((chain) => chain.setFontFamily!(family))
+  }
+
+  setFontSize(size: string): boolean {
+    return this.runTextChain((chain) =>
+      chain.setMark!('textStyle', { fontSize: size }),
+    )
+  }
+
+  setTextColor(color: string): boolean {
+    return this.runTextChain((chain) => chain.setColor!(color))
+  }
+
+  setHighlight(color: string): boolean {
+    return this.runTextChain((chain) => chain.toggleHighlight!({ color }))
+  }
+
+  setTextAlign(align: string): boolean {
+    return this.runTextChain((chain) => chain.setTextAlign!(align))
+  }
+
+  toggleBulletList(): boolean {
+    return this.runTextChain((chain) => chain.toggleBulletList!())
+  }
+
+  private runTextChain(
+    command: (
+      chain: Record<string, (...args: unknown[]) => unknown>,
+    ) => unknown,
+  ): boolean {
+    if (this.mode !== 'editor' || !this.tiptap)
+      throw new Error('text commands require an editable DOM runtime')
+    const chain = this.tiptap.chain().focus() as unknown as Record<
+      string,
+      (...args: unknown[]) => unknown
+    >
+    const result = (command(chain) as { run: () => boolean }).run()
     this.syncValueFromTiptap()
     return result
   }
