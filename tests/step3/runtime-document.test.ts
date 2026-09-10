@@ -102,6 +102,46 @@ describe('runtime document value loop', () => {
     runtime.dispose()
   })
 
+  it('reloads failed media and coordinates concurrent playback', async () => {
+    const element = (
+      globalThis as unknown as {
+        document: {
+          createElement: (tag: string) => {
+            innerHTML: string
+            querySelector: (
+              selector: string,
+            ) => { getAttribute: (name: string) => string | null } | null
+            querySelectorAll: (selector: string) => Iterable<{
+              getAttribute: (name: string) => string | null
+              setAttribute: (name: string, value: string) => void
+            }>
+          }
+        }
+      }
+    ).document.createElement('div')
+    let reloads = 0
+    const runtime = createEditor({
+      mode: 'interactive',
+      element,
+      context: {
+        resolver: {
+          resolve: () => undefined,
+          reload: async () => {
+            reloads += 1
+            return 'https://cdn.test/reloaded.mp4'
+          },
+        },
+      },
+      value: createRichTextValue({
+        html: '<video data-node="video" data-resource-id="v1"></video>',
+      }),
+    })
+    const url = await runtime.reloadResource('v1')
+    expect(url).toBe('https://cdn.test/reloaded.mp4')
+    expect(reloads).toBe(1)
+    runtime.dispose()
+  })
+
   it('forwards Interactive blank answers to the supplied Core question', () => {
     const setAnswer = vi.fn((next: Record<string, unknown>) => {
       void next

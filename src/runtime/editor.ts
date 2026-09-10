@@ -127,6 +127,7 @@ class Runtime implements EditorRuntime {
         this.installInteractiveListeners(options.element)
       if (mode === 'interactive') this.refreshInteractionState()
       this.refreshMediaResources()
+      this.installMediaListeners(options.element)
     }
     if (hasDocument && options.element !== undefined && mode === 'editor') {
       this.tiptap = new TiptapEditor({
@@ -283,6 +284,32 @@ class Runtime implements EditorRuntime {
         node.setAttribute?.('data-resource-status', 'ready')
       }
     }
+  }
+
+  private installMediaListeners(element: unknown): void {
+    const host = element as {
+      addEventListener?: (
+        type: string,
+        listener: (event: unknown) => void,
+      ) => void
+      querySelectorAll?: (selector: string) => Iterable<unknown>
+    }
+    if (!host.addEventListener) return
+    host.addEventListener('error', (event) => {
+      const target = (
+        event as {
+          target?: { setAttribute?: (name: string, value: string) => void }
+        }
+      ).target
+      target?.setAttribute?.('data-resource-status', 'error')
+    })
+    host.addEventListener('play', (event) => {
+      const target = (event as { target?: unknown }).target
+      for (const media of host.querySelectorAll?.('audio,video') ?? []) {
+        if (media === target) continue
+        ;(media as { pause?: () => void }).pause?.()
+      }
+    })
   }
 
   private syncValueFromTiptap(): void {
