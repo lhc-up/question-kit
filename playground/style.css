@@ -31,7 +31,7 @@ button {
 .layout {
     width: min(var(--content-width), calc(100vw - 48px));
     margin: 0 auto;
-    padding: 48px 0 72px;
+    padding: 32px 0 48px;
 }
 .page-header {
     display: flex;
@@ -155,7 +155,7 @@ h2 {
 }
 .editor-surface {
     min-height: 520px;
-    padding: 34px 42px 56px;
+    padding: 20px 24px 32px;
     color: #273142;
     outline: none;
 }
@@ -257,7 +257,7 @@ h2 {
         display: none;
     }
     .editor-surface {
-        padding: 24px 20px 40px;
+        padding: 16px 16px 24px;
     }
     .modal-backdrop {
         padding: 24px 14px;
