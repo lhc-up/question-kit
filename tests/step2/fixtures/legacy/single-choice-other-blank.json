@@ -1,38 +1,38 @@
 {
-  "source": "Minimized from sources/wj-core/src/json/singleChoice.json and docs/data/富文本全格式-答案.json",
-  "paper": {
-    "pageList": [
-      {
-        "pageId": "legacy-page",
-        "questionList": [
-          {
-            "id": "legacy-single",
-            "type": "1",
-            "isMustAnswer": true,
-            "title": {
-              "text": "Other option",
-              "html": "Other option",
-              "isHtml": true
-            },
-            "optionList": [
-              {
-                "id": "plain-option",
-                "text": "Plain",
-                "html": "",
-                "isHtml": false
-              }
-            ],
-            "isShowOtherOption": true,
-            "otherOptionData": {
-              "id": "other-option",
-              "text": "Other _________",
-              "html": "Other <div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"blank-text\" data=\"{&quot;type&quot;:1,&quot;isNull&quot;:false,&quot;maxCharacter&quot;:&quot;20&quot;,&quot;width&quot;:120,&quot;style&quot;:1}\">_________</div>",
-              "isHtml": true,
-              "isOther": true
+    "source": "Minimized from sources/wj-core/src/json/singleChoice.json and docs/data/富文本全格式-答案.json",
+    "paper": {
+        "pageList": [
+            {
+                "pageId": "legacy-page",
+                "questionList": [
+                    {
+                        "id": "legacy-single",
+                        "type": "1",
+                        "isMustAnswer": true,
+                        "title": {
+                            "text": "Other option",
+                            "html": "Other option",
+                            "isHtml": true
+                        },
+                        "optionList": [
+                            {
+                                "id": "plain-option",
+                                "text": "Plain",
+                                "html": "",
+                                "isHtml": false
+                            }
+                        ],
+                        "isShowOtherOption": true,
+                        "otherOptionData": {
+                            "id": "other-option",
+                            "text": "Other _________",
+                            "html": "Other <div class=\"inputFrameBoxElement\" contenteditable=\"false\" inputid=\"blank-text\" data=\"{&quot;type&quot;:1,&quot;isNull&quot;:false,&quot;maxCharacter&quot;:&quot;20&quot;,&quot;width&quot;:120,&quot;style&quot;:1}\">_________</div>",
+                            "isHtml": true,
+                            "isOther": true
+                        }
+                    }
+                ]
             }
-          }
         ]
-      }
-    ]
-  }
+    }
 }

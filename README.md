@@ -14,22 +14,22 @@ npm install @liyun-fe/wj-core
 import { createPaper } from '@liyun-fe/wj-core'
 
 const paper = createPaper({
-  pageList: [
-    {
-      pageId: 'page-1',
-      questionList: [
+    pageList: [
         {
-          id: 'question-1',
-          type: 1,
-          optionList: [{ id: 'option-1', text: 'One' }],
+            pageId: 'page-1',
+            questionList: [
+                {
+                    id: 'question-1',
+                    type: 1,
+                    optionList: [{ id: 'option-1', text: 'One' }],
+                },
+            ],
         },
-      ],
-    },
-  ],
+    ],
 })
 
 paper.setAnswers({
-  'question-1': { default: ['option-1'] },
+    'question-1': { default: ['option-1'] },
 })
 const validation = paper.validate()
 const snapshot = paper.createSnapshot()

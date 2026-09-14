@@ -4,22 +4,22 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  {
-    ignores: [
-      'dist/**',
-      'node_modules/**',
-      '.staging/**',
-      '.artifacts/**',
-      'coverage/**',
-    ],
-  },
-  eslint.configs.recommended,
-  ...tseslint.configs.recommended,
-  {
-    files: ['**/*.{js,mjs,ts}'],
-    languageOptions: {
-      globals: globals.node,
+    {
+        ignores: [
+            'dist/**',
+            'node_modules/**',
+            '.staging/**',
+            '.artifacts/**',
+            'coverage/**',
+        ],
     },
-  },
-  prettier,
+    eslint.configs.recommended,
+    ...tseslint.configs.recommended,
+    {
+        files: ['**/*.{js,mjs,ts}'],
+        languageOptions: {
+            globals: globals.node,
+        },
+    },
+    prettier,
 )
