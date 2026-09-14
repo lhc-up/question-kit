@@ -440,12 +440,27 @@
     {
       "publicPath": "./blank",
       "file": "dist/blank.d.ts",
-      "sha256": "a65ddb8fb872a86b68b0b48b0bc817f597384280a2086091a911d183196bfcc0",
+      "sha256": "ca2f7e594b4ec3e7c8c8d58d9f6fc43dedf286e521a29526d9ed69f8f224e449",
       "symbols": [
         {
           "name": "blankCapability",
           "kind": "BlockScopedVariable",
           "type": "CapabilityDescriptor"
+        },
+        {
+          "name": "BlankInputEvent",
+          "kind": "Interface",
+          "type": "BlankInputEvent"
+        },
+        {
+          "name": "BlankInteractionContext",
+          "kind": "Interface",
+          "type": "BlankInteractionContext"
+        },
+        {
+          "name": "BlankInteractionState",
+          "kind": "Interface",
+          "type": "BlankInteractionState"
         },
         { "name": "BlankNode", "kind": "Interface", "type": "BlankNode" },
         {
@@ -482,6 +497,11 @@
           "name": "renderReadonlyBlank",
           "kind": "Function",
           "type": "(node: BlankNode) => Readonly<{ blankId: string; inputType: string; text: string; interactive: false; }>"
+        },
+        {
+          "name": "RichTextInteractionDiagnostic",
+          "kind": "Interface",
+          "type": "RichTextInteractionDiagnostic"
         },
         {
           "name": "updateBlankNode",
