@@ -6,9 +6,9 @@
 
 | 仓库 | 命令 | 默认地址 |
 |---|---|---|
-| `wj-core` | `npm run playground` | `http://localhost:4171/playground/` |
-| `editor` | `npm run playground` | `http://localhost:4172/playground/` |
-| `wj-ui` | `npm run playground` | `http://localhost:4173/playground/` |
+| `wj-core` | `npm run playground` | `http://localhost:8001/playground/` |
+| `editor` | `npm run playground` | `http://localhost:8002/playground/` |
+| `wj-ui` | `npm run playground` | `http://localhost:8003/playground/` |
 
 三个服务根路径均返回 302 到 `/playground/`，页面和模块入口均返回 200。
 
