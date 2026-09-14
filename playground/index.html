@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>editor Playground</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">@liyun-fe/editor</p>
+        <h1>RichText 本地 Playground</h1>
+        <p>直接操作真实 Editor runtime，观察四种模式和持久化值边界。</p>
+      </header>
+      <section class="toolbar">
+        <button id="reset">重置</button><button id="bold">粗体</button
+        ><button id="list">有序列表</button><button id="table">插入表格</button
+        ><button id="formula">插入公式</button
+        ><button id="fraction">插入分式</button
+        ><button id="blank">插入填空</button><button id="undo">撤销</button
+        ><button id="redo">重做</button>
+      </section>
+      <section class="grid">
+        <article>
+          <h2>可编辑区域</h2>
+          <div id="editor" contenteditable="true"></div>
+          <h2>Readonly 预览</h2>
+          <div id="readonly"></div>
+        </article>
+        <article>
+          <h2>RichTextValue</h2>
+          <pre id="value"></pre>
+          <h2>Interactive 状态</h2>
+          <pre id="state"></pre>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

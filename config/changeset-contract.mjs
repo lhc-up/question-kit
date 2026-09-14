@@ -11,6 +11,7 @@ export const changesetContract = Object.freeze({
     'scripts/package-file-set.mjs',
   ],
   internalPathPrefixes: [
+    'playground/',
     '.changeset/',
     'config/',
     'docs/',
