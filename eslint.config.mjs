@@ -5,47 +5,47 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  {
-    ignores: [
-      'dist/**',
-      'node_modules/**',
-      '.staging/**',
-      '.artifacts/**',
-      'coverage/**',
-    ],
-  },
-  eslint.configs.recommended,
-  ...tseslint.configs.recommended,
-  ...pluginVue.configs['flat/recommended'],
-  {
-    files: ['**/*.{js,mjs,ts}'],
-    languageOptions: {
-      globals: globals.node,
+    {
+        ignores: [
+            'dist/**',
+            'node_modules/**',
+            '.staging/**',
+            '.artifacts/**',
+            'coverage/**',
+        ],
     },
-  },
-  {
-    files: ['**/*.vue'],
-    languageOptions: {
-      globals: globals.browser,
+    eslint.configs.recommended,
+    ...tseslint.configs.recommended,
+    ...pluginVue.configs['flat/recommended'],
+    {
+        files: ['**/*.{js,mjs,ts}'],
+        languageOptions: {
+            globals: globals.node,
+        },
     },
-  },
-  {
-    files: ['fixtures/consumers/**/src/**/*.js'],
-    languageOptions: {
-      globals: globals.browser,
+    {
+        files: ['**/*.vue'],
+        languageOptions: {
+            globals: globals.browser,
+        },
     },
-  },
-  {
-    files: ['fixtures/consumers/**/webpack.config.cjs'],
-    languageOptions: {
-      globals: {
-        ...globals.node,
-        ...globals.commonjs,
-      },
+    {
+        files: ['fixtures/consumers/**/src/**/*.js'],
+        languageOptions: {
+            globals: globals.browser,
+        },
     },
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off',
+    {
+        files: ['fixtures/consumers/**/webpack.config.cjs'],
+        languageOptions: {
+            globals: {
+                ...globals.node,
+                ...globals.commonjs,
+            },
+        },
+        rules: {
+            '@typescript-eslint/no-require-imports': 'off',
+        },
     },
-  },
-  prettier,
+    prettier,
 )
