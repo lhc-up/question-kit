@@ -47,7 +47,6 @@ function reset() {
 }
 
 function runCommand(command) {
-    if (command === 'reset') return reset()
     if (command === 'undo') runtime.undo()
     else if (command === 'redo') runtime.redo()
     else if (command === 'ordered-list') runtime.toggleOrderedList()
@@ -93,6 +92,7 @@ document.querySelectorAll('[data-command]').forEach((button) => {
         runCommand(button.dataset.command)
     })
 })
+$('reset').onclick = reset
 $('preview').onclick = () => openModal('preview')
 $('show-data').onclick = () => openModal('data')
 $('close-modal').onclick = () => {
