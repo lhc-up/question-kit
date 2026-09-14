@@ -9,7 +9,15 @@
     "./style.css": "./dist/style.css"
   },
   "runtimeExports": [
-    { "publicPath": ".", "file": "dist/index.js", "names": ["QuestionShell"] },
+    {
+      "publicPath": ".",
+      "file": "dist/index.js",
+      "names": [
+        "QuestionShell",
+        "createBlankInteractionAdapter",
+        "createBlankInteractionBridge"
+      ]
+    },
     {
       "publicPath": "./shell",
       "file": "dist/shell.js",
@@ -20,12 +28,42 @@
     {
       "publicPath": ".",
       "file": "dist/index.d.ts",
-      "sha256": "45f54398bc6235dbfd3f26c36a0da9d5502743acac6f8230b643e95eea3c35ed",
+      "sha256": "231f64f1358df93624763eadaa13463350e64dc14de0b1de1611b7dfaa15454b",
       "symbols": [
+        {
+          "name": "BlankInteractionBridge",
+          "kind": "Interface",
+          "type": "BlankInteractionBridge"
+        },
+        {
+          "name": "BlankInteractionState",
+          "kind": "Interface",
+          "type": "BlankInteractionState"
+        },
+        {
+          "name": "BlankInteractiveRenderer",
+          "kind": "Interface",
+          "type": "BlankInteractiveRenderer"
+        },
+        {
+          "name": "BlankQuestionLike",
+          "kind": "Interface",
+          "type": "BlankQuestionLike"
+        },
         {
           "name": "CompatibleComponent",
           "kind": "Interface",
           "type": "CompatibleComponent"
+        },
+        {
+          "name": "createBlankInteractionAdapter",
+          "kind": "Function",
+          "type": "(question: BlankQuestionLike) => Readonly<{ getState: () => BlankInteractionState; onInput(event: { readonly blankId: string; readonly value: string; }): BlankInteractionState; }>"
+        },
+        {
+          "name": "createBlankInteractionBridge",
+          "kind": "Function",
+          "type": "(renderer: BlankInteractiveRenderer) => BlankInteractionBridge"
         },
         {
           "name": "QuestionShell",
@@ -37,8 +75,13 @@
     {
       "publicPath": "./shell",
       "file": "dist/shell.d.ts",
-      "sha256": "46db2f16b277cda214c6109d04f15e440cf7517e470277ce0cf387f6c3cc1c47",
+      "sha256": "c6e35a3b92a9d0439b7389f541440e879013d61649d057097bf84dbbe21f0b51",
       "symbols": [
+        {
+          "name": "BlankInteractionBridge",
+          "kind": "Interface",
+          "type": "BlankInteractionBridge"
+        },
         {
           "name": "CompatibleComponent",
           "kind": "Interface",
