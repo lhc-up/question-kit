@@ -18,6 +18,7 @@
 - `editor`: `npm run playground:build` 通过；`npm run verify` 通过（退出码 0）。
 - `wj-ui`: `npm run playground:build` 通过；`npm run verify` 通过（退出码 0）。
 - `wj-ui` 既有 Vue 2.6/webpack 4、Vue 2.7/webpack 4、Vue 3/webpack 5 消费者 fixture 继续通过。
+- Chromium 151（Playwright headless shell）真实浏览器冒烟通过：三个页面均初始化成功且无 page error；Core 完成乱序/快照操作，Editor 完成粗体/表格操作，UI 完成 blank 输入/提交操作。
 
 ## 页面覆盖
 
