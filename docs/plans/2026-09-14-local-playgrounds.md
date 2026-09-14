@@ -110,7 +110,7 @@ Expected: FAIL because the playground app is absent.
 
 **Step 3: Implement the minimal playground**
 
-Create a Vue 3 page that mounts the real `QuestionShell`, constructs a local Core-backed blank question and Editor interaction renderer, and exposes reset, input, submit, and diagnostics actions. Display `data-blank-ready`, answer state, diagnostic messages, and the current editor value. Resolve local package locations through `WJ_CORE_ROOT` and `WJ_EDITOR_ROOT` during build/dev setup.
+Create a Vue-compatible local page that exercises the same public blank adapter/bridge contract used by `QuestionShell`, and exposes reset, input, submit, and diagnostics actions. Display `data-blank-ready`, answer state, diagnostic messages, and shell state. The real Vue `QuestionShell` mount remains covered by the existing cross-version consumer fixtures; this zero-dependency page must stay browser-runnable without parsing `.vue` files.
 
 **Step 4: Run tests and build**
 

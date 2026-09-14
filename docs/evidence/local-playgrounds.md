@@ -23,7 +23,7 @@
 
 - Core：单选作答、规则显隐、乱序、快照保存/恢复、进度、诊断和事件日志。
 - Editor：文本、列表、表格、公式、分式、blank、撤销/重做，以及 RichTextValue/交互状态查看。
-- UI：QuestionShell、blank adapter/bridge、输入、提交、诊断、状态和重置。
+- UI：blank adapter/bridge、输入、提交、诊断、状态和重置；真实 `QuestionShell` 的 Vue 2.6/2.7/3 挂载继续由 `fixtures:consumers` 验证。
 
 ## 发布边界
 
