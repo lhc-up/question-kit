@@ -20,6 +20,7 @@
 - `wj-ui` 既有 Vue 2.6/webpack 4、Vue 2.7/webpack 4、Vue 3/webpack 5 消费者 fixture 继续通过。
 - Chromium 151（Playwright headless shell）真实浏览器冒烟通过：三个页面均初始化成功且无 page error；Core 完成乱序/快照操作，Editor 完成粗体/表格操作，UI 完成 blank 输入/提交操作。
 - Editor Playground 已调整为单编辑器工作区：预览、重置、查看数据结构位于页面顶部；预览内容不额外套用编辑器/工具栏样式，弹窗按编辑器内容宽度并以固定间距和最大高度滚动展示。
+- Editor Playground 已移除聚焦时的紫色 `box-shadow`，聚焦效果不再由 Playground 额外绘制。
 
 ## 页面覆盖
 
