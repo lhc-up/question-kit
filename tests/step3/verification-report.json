@@ -2,7 +2,7 @@
   "format": "richtext-capability-matrix/v1",
   "status": "pass",
   "editor": {
-    "tests": { "files": 24, "passed": 68 },
+    "tests": { "files": 27, "passed": 100 },
     "typecheck": "pass",
     "lint": "pass",
     "format": "pass",
