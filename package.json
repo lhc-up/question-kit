@@ -62,8 +62,8 @@
         "check:api": "node ./scripts/check-api.mjs",
         "check:api:compatibility": "node ./scripts/check-api-compatibility.mjs",
         "verify": "node ./scripts/verify.mjs",
-        "playground": "node ./playground/server.mjs",
-        "playground:build": "node ./playground/build.mjs"
+        "playground": "vite --config playground/vite.config.mjs",
+        "playground:build": "vite build --config playground/vite.config.mjs"
     },
     "devDependencies": {
         "@babel/core": "7.29.7",
@@ -92,6 +92,7 @@
         "typescript": "5.9.3",
         "typescript-5-0": "npm:typescript@5.0.4",
         "typescript-eslint": "8.67.0",
+        "vite": "8.2.1",
         "vitest": "4.1.10",
         "yalc": "1.0.0-pre.53"
     }

@@ -196,6 +196,13 @@ export const dependencyPolicy = {
         alternatives:
             'Using only the development compiler would miss lower-bound regressions.',
     },
+    vite: {
+        purpose:
+            'Serve and bundle the local Core playground without entering the published package.',
+        alternatives:
+            'A handwritten static server was rejected because Vite provides the standard development and production preview toolchain.',
+        expectedLicense: 'MIT',
+    },
     'typescript-eslint': {
         purpose: 'Parse and lint TypeScript with ESLint flat config.',
         alternatives:
