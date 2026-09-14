@@ -1,0 +1,30 @@
+# 三仓本地 Playground 验收证据
+
+日期：2026-09-14
+
+## 启动入口
+
+| 仓库 | 命令 | 默认地址 |
+|---|---|---|
+| `wj-core` | `npm run playground` | `http://localhost:4171/playground/` |
+| `editor` | `npm run playground` | `http://localhost:4172/playground/` |
+| `wj-ui` | `npm run playground` | `http://localhost:4173/playground/` |
+
+三个服务根路径均返回 302 到 `/playground/`，页面和模块入口均返回 200。
+
+## 构建与验证
+
+- `wj-core`: `npm run playground:build` 通过；`npm run verify` 通过（退出码 0）。
+- `editor`: `npm run playground:build` 通过；`npm run verify` 通过（退出码 0）。
+- `wj-ui`: `npm run playground:build` 通过；`npm run verify` 通过（退出码 0）。
+- `wj-ui` 既有 Vue 2.6/webpack 4、Vue 2.7/webpack 4、Vue 3/webpack 5 消费者 fixture 继续通过。
+
+## 页面覆盖
+
+- Core：单选作答、规则显隐、乱序、快照保存/恢复、进度、诊断和事件日志。
+- Editor：文本、列表、表格、公式、分式、blank、撤销/重做，以及 RichTextValue/交互状态查看。
+- UI：QuestionShell、blank adapter/bridge、输入、提交、诊断、状态和重置。
+
+## 发布边界
+
+Playground 位于各仓库 `playground/`，不进入 `packageContract.files`、`consumerFiles` 或 npm tarball。三仓 Changeset 检查器已将 `playground/` 归类为开发辅助内部路径。
