@@ -60,7 +60,9 @@ $('list').onclick = () => {
   refresh()
 }
 $('table').onclick = () => {
-  runtime.insertTable({ rows: 2, cols: 2 })
+  runtime.insertHTML(
+    '<table><tbody><tr><td><p></p></td><td><p></p></td></tr><tr><td><p></p></td><td><p></p></td></tr></tbody></table>',
+  )
   refresh()
 }
 $('formula').onclick = () => {
