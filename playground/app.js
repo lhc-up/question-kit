@@ -2,7 +2,7 @@
 import {
     createBlankInteractionAdapter,
     createBlankInteractionBridge,
-} from '../dist/blank.js'
+} from '../src/blank.ts'
 const $ = (id) => document.getElementById(id)
 const question = {
     answer: undefined,

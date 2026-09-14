@@ -76,8 +76,8 @@
         "check:failure-injection": "node ./scripts/check-failure-injection.mjs",
         "fixtures:consumers": "node ./scripts/run-consumer-fixtures.mjs",
         "verify": "node ./scripts/verify.mjs",
-        "playground": "node ./playground/server.mjs",
-        "playground:build": "node ./playground/build.mjs"
+        "playground": "vite --config playground/vite.config.mjs",
+        "playground:build": "vite build --config playground/vite.config.mjs"
     },
     "devDependencies": {
         "@changesets/cli": "3.0.0",
@@ -105,6 +105,7 @@
         "typescript": "5.9.3",
         "typescript-5-0": "npm:typescript@5.0.4",
         "typescript-eslint": "8.67.0",
+        "vite": "8.2.1",
         "vitest": "4.1.10",
         "vue": "3.5.41",
         "vue-eslint-parser": "10.4.1",
