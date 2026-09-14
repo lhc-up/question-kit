@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>wj-core Playground</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">@liyun-fe/wj-core</p>
+        <h1>Core 运行时 Playground</h1>
+        <p>用一份最小试卷观察单选答案、规则显隐、进度、快照和事件。</p>
+      </header>
+      <section class="toolbar">
+        <button id="load">重置试卷</button><button id="shuffle">乱序</button
+        ><button id="snapshot">保存快照</button
+        ><button id="restore">恢复快照</button
+        ><button id="clear">清空日志</button>
+      </section>
+      <section class="grid">
+        <article>
+          <h2>试卷</h2>
+          <div id="paper"></div>
+        </article>
+        <article>
+          <h2>运行结果</h2>
+          <pre id="result"></pre>
+          <h2>事件日志</h2>
+          <ol id="events"></ol>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
