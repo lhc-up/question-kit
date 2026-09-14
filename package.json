@@ -75,7 +75,9 @@
     "check:api:compatibility": "node ./scripts/check-api-compatibility.mjs",
     "check:failure-injection": "node ./scripts/check-failure-injection.mjs",
     "fixtures:consumers": "node ./scripts/run-consumer-fixtures.mjs",
-    "verify": "node ./scripts/verify.mjs"
+    "verify": "node ./scripts/verify.mjs",
+    "playground": "node ./playground/server.mjs",
+    "playground:build": "node ./playground/build.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.0",

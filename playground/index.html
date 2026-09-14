@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>wj-ui Playground</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">@liyun-fe/wj-ui</p>
+        <h1>QuestionShell 本地 Playground</h1>
+        <p>
+          用真实 blank interaction adapter 模拟题目壳层的输入、答案和诊断闭环。
+        </p>
+      </header>
+      <section class="shell" id="shell">
+        <div class="badge">blank-ready: <strong id="ready">true</strong></div>
+        <label for="answer">填空答案</label><input id="answer" value="" />
+        <div class="actions">
+          <button id="submit">提交答案</button><button id="reset">重置</button>
+        </div>
+        <p id="feedback"></p>
+      </section>
+      <section class="grid">
+        <article>
+          <h2>交互状态</h2>
+          <pre id="state"></pre>
+        </article>
+        <article>
+          <h2>验证说明</h2>
+          <ul>
+            <li>输入会经过 blank adapter 写回题目答案</li>
+            <li>提交后显示 Core 风格诊断</li>
+            <li>页面不把运行时答案写入 RichTextValue</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
