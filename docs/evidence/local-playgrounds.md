@@ -10,7 +10,7 @@
 | `editor` | `npm run playground` | `http://localhost:8002/playground/` |
 | `wj-ui` | `npm run playground` | `http://localhost:8003/playground/` |
 
-三个服务根路径均返回 302 到 `/playground/`，页面和模块入口均返回 200。
+三个服务均使用 Vite 开发服务器，根路径返回 302 到 `/playground/`，页面和模块入口均返回 200。
 
 ## 构建与验证
 
