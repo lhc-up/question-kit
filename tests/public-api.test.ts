@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-describe('@liyun-fe/editor Step 1 public API', () => {
-  it('does not publish a placeholder editor kernel', async () => {
-    const publicApi: object = await import('../src/index.js')
+describe('@liyun-fe/editor Step 3 public API RED baseline', () => {
+  it('RT-S3-T006 publishes the foundation entry points', async () => {
+    const publicApi: Record<string, unknown> = await import('../src/index.js')
 
-    expect(Object.keys(publicApi)).toEqual([])
+    expect(publicApi.createEditor).toBeTypeOf('function')
+    expect(publicApi.createRichTextValue).toBeTypeOf('function')
   })
 })

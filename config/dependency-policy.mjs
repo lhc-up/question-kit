@@ -29,6 +29,104 @@ export const dependencyPolicy = {
     alternatives:
       'A separate tsc transform; not selected to keep one Rollup module graph.',
   },
+  '@tiptap/core': {
+    purpose:
+      'Freeze the framework-neutral Tiptap editor runtime used by the compatibility PoCs.',
+    alternatives:
+      'A different rich-text runtime was deferred until the real Vue consumer matrix is verified.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table': {
+    purpose:
+      'Provide the official table Schema and commands for the table capability.',
+    alternatives:
+      'A custom table implementation would duplicate official structure repair and selection behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table-row': {
+    purpose: 'Provide the official table row node used by TableKit.',
+    alternatives:
+      'A custom row node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table-cell': {
+    purpose: 'Provide the official table cell node used by TableKit.',
+    alternatives:
+      'A custom cell node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-table-header': {
+    purpose: 'Provide the official table header node used by TableKit.',
+    alternatives:
+      'A custom header node would duplicate the official table schema.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-underline': {
+    purpose:
+      'Provide the official underline Mark for the default text capability.',
+    alternatives:
+      'A custom underline Mark would duplicate official HTML parsing and command behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-text-style': {
+    purpose:
+      'Provide official text style Mark support for font and size formatting.',
+    alternatives:
+      'Custom style marks would duplicate official Tiptap behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-color': {
+    purpose: 'Provide official text color and background color marks.',
+    alternatives:
+      'Custom color marks would duplicate official HTML conversion.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-highlight': {
+    purpose: 'Provide official highlight/background Mark support.',
+    alternatives: 'Custom highlight marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-font-family': {
+    purpose: 'Provide official font family Mark support.',
+    alternatives: 'Custom font family marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-text-align': {
+    purpose: 'Provide official paragraph and heading alignment commands.',
+    alternatives:
+      'Custom alignment commands would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-subscript': {
+    purpose: 'Provide official subscript Mark support.',
+    alternatives: 'Custom subscript marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/extension-superscript': {
+    purpose: 'Provide official superscript Mark support.',
+    alternatives: 'Custom superscript marks would duplicate official behavior.',
+    expectedLicense: 'MIT',
+  },
+  '@rollup/plugin-node-resolve': {
+    purpose:
+      'Resolve official capability dependencies into standalone subpath bundles.',
+    alternatives:
+      'Leaving unresolved imports would force consumers to install internal build dependencies.',
+  },
+  '@tiptap/pm': {
+    purpose:
+      'Provide the Tiptap-managed ProseMirror package line for the compatibility PoCs.',
+    alternatives:
+      'Directly selecting independent ProseMirror packages risks duplicate runtime versions.',
+    expectedLicense: 'MIT',
+  },
+  '@tiptap/starter-kit': {
+    purpose:
+      'Provide the baseline Tiptap extension set for the real consumer mount smoke tests.',
+    alternatives:
+      'Hand-assembling extensions would not exercise the intended Tiptap consumer path.',
+    expectedLicense: 'MIT',
+  },
   '@types/node': {
     purpose: 'Type the Node-based build and verification scripts.',
     alternatives: 'Handwritten Node declarations are not maintainable.',

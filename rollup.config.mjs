@@ -1,14 +1,16 @@
 import typescript from '@rollup/plugin-typescript'
+import { nodeResolve } from '@rollup/plugin-node-resolve'
 import { packageContract } from './config/package-contract.mjs'
 
-export default {
-  input: packageContract.entries['.'].source,
+const makeConfig = ([publicPath, entry]) => ({
+  input: entry.source,
   output: {
-    file: 'dist/index.js',
+    file: entry.import.replace(/^\.\//u, ''),
     format: 'es',
     sourcemap: true,
   },
   plugins: [
+    nodeResolve({ browser: true }),
     typescript({
       tsconfig: './tsconfig.json',
       declaration: false,
@@ -18,4 +20,7 @@ export default {
       inlineSources: true,
     }),
   ],
-}
+  treeshake: publicPath !== '.',
+})
+
+export default Object.entries(packageContract.entries).map(makeConfig)

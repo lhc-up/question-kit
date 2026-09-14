@@ -78,10 +78,10 @@ try {
     ],
     '@liyun-fe/editor': [
       'npm install @liyun-fe/editor',
-      "import * as editor from '@liyun-fe/editor'",
-      'exposes no editor input or output contract',
-      'contains no questionnaire business dependency',
-      'optional framework adapter',
+      'createRichTextValue',
+      'RichTextValue',
+      'no questionnaire business dependency',
+      'optional capabilities are imported explicitly',
     ],
     '@liyun-fe/wj-ui': [
       'npm install @liyun-fe/wj-ui vue',

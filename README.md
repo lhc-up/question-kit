@@ -2,7 +2,7 @@
 
 Framework-neutral foundation for the shared editor package.
 
-Step 1 establishes only the package, build, type and validation boundaries. No editor kernel, questionnaire model or Vue adapter is exported yet.
+The foundation publishes immutable `RichTextValue` contracts and a framework-neutral runtime. Editor, Viewer, Readonly, and Interactive modes share one static capability protocol; capabilities are validated before an instance is created and cannot be registered afterwards.
 
 ## Install
 
@@ -12,11 +12,31 @@ npm install @liyun-fe/editor
 
 ## Import
 
-```js
-import * as editor from '@liyun-fe/editor'
+```ts
+import {
+  createRichTextValue,
+  type RichTextValue,
+  type ResourceRef,
+} from '@liyun-fe/editor'
+
+const value: RichTextValue = createRichTextValue({
+  html: '<p>Hello</p>',
+  resources: [] as ResourceRef[],
+})
 ```
 
-The root currently exposes no editor input or output contract. It is ESM-only, contains no questionnaire business dependency and keeps any optional framework adapter outside the framework-neutral kernel boundary.
+`RichTextValue` is the object persisted inside a question JSON document. It contains canonical `html`, derived plain `text`, object-level `resources` and `attachments`, plus versioned extension data. Inputs are cloned and deeply frozen; runtime-only fields such as ProseMirror documents, answers, temporary URLs and credentials are never part of the value.
+
+The planned runtime entry point is synchronous and uses explicit capability descriptors:
+
+```ts
+import { createEditor } from '@liyun-fe/editor'
+
+const editor = createEditor({ capabilities: [] })
+editor.dispose()
+```
+
+Optional capabilities are imported explicitly and supplied through the same `capabilities` array (for example `@liyun-fe/editor/table` or `@liyun-fe/editor/blank`). Viewer modes are available as `createViewer`, `createReadonly`, and `createInteractive`; they do not load editing commands.
 
 ## Development
 
@@ -28,8 +48,16 @@ npm run verify
 ## Public path
 
 - `@liyun-fe/editor`
+- `@liyun-fe/editor/vue2`
+- `@liyun-fe/editor/vue3`
+- `@liyun-fe/editor/media`
+- `@liyun-fe/editor/table`
+- `@liyun-fe/editor/formula`
+- `@liyun-fe/editor/fraction`
+- `@liyun-fe/editor/attachments`
+- `@liyun-fe/editor/blank`
 
-The root path intentionally exports no editor symbols in Step 1. Package smoke imports this path and verifies that boundary.
+The package is ESM-only, framework-neutral, and has no questionnaire business dependency in its root entry. Vue bindings and optional capabilities use explicit subpath exports. Vue 2 consumers import `createVue2Binding` (using `value`/`input`), while Vue 3 consumers import `createVue3Binding` (using `modelValue`/`update:modelValue`).
 
 ## Legal status
 
