@@ -1,5 +1,5 @@
 export { formulaCapability, normalizeFormula } from './capabilities/formula.js'
 export type {
-  FormulaAttrs,
-  LegacyFormulaAttrs,
+    FormulaAttrs,
+    LegacyFormulaAttrs,
 } from './capabilities/formula.js'

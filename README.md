@@ -14,14 +14,14 @@ npm install @liyun-fe/editor
 
 ```ts
 import {
-  createRichTextValue,
-  type RichTextValue,
-  type ResourceRef,
+    createRichTextValue,
+    type RichTextValue,
+    type ResourceRef,
 } from '@liyun-fe/editor'
 
 const value: RichTextValue = createRichTextValue({
-  html: '<p>Hello</p>',
-  resources: [] as ResourceRef[],
+    html: '<p>Hello</p>',
+    resources: [] as ResourceRef[],
 })
 ```
 

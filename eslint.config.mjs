@@ -4,38 +4,38 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  {
-    ignores: [
-      'dist/**',
-      'node_modules/**',
-      '.staging/**',
-      '.artifacts/**',
-      'coverage/**',
-      'poc/**/dist/**',
-    ],
-  },
-  eslint.configs.recommended,
-  ...tseslint.configs.recommended,
-  {
-    files: ['**/*.{js,mjs,ts}'],
-    languageOptions: {
-      globals: globals.node,
+    {
+        ignores: [
+            'dist/**',
+            'node_modules/**',
+            '.staging/**',
+            '.artifacts/**',
+            'coverage/**',
+            'poc/**/dist/**',
+        ],
     },
-  },
-  {
-    files: ['poc/**/src/**/*.js', 'poc/**/smoke.mjs'],
-    languageOptions: {
-      globals: { ...globals.node, ...globals.browser },
+    eslint.configs.recommended,
+    ...tseslint.configs.recommended,
+    {
+        files: ['**/*.{js,mjs,ts}'],
+        languageOptions: {
+            globals: globals.node,
+        },
     },
-  },
-  {
-    files: ['poc/**/webpack.config.cjs'],
-    languageOptions: {
-      globals: globals.node,
+    {
+        files: ['poc/**/src/**/*.js', 'poc/**/smoke.mjs'],
+        languageOptions: {
+            globals: { ...globals.node, ...globals.browser },
+        },
     },
-    rules: {
-      '@typescript-eslint/no-require-imports': 'off',
+    {
+        files: ['poc/**/webpack.config.cjs'],
+        languageOptions: {
+            globals: globals.node,
+        },
+        rules: {
+            '@typescript-eslint/no-require-imports': 'off',
+        },
     },
-  },
-  prettier,
+    prettier,
 )

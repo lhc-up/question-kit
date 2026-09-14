@@ -1,29 +1,29 @@
 {
-  "schemaVersion": 1,
-  "step": "Step 3",
-  "status": "red",
-  "source": "docs/04-RichText能力清单.md",
-  "requirements": {
-    "RT-S3-R001": { "tests": ["RT-S3-T001"] },
-    "RT-S3-R002": { "tests": ["RT-S3-T002"] },
-    "RT-S3-R003": { "tests": ["RT-S3-T003"] },
-    "RT-S3-R004": { "tests": ["RT-S3-T004"] },
-    "RT-S3-R005": { "tests": ["RT-S3-T005"] },
-    "RT-S3-R006": { "tests": ["RT-S3-T006"] }
-  },
-  "inventoryScope": {
-    "kind": "explicit",
-    "ids": ["RT-B001"]
-  },
-  "inventory": {
-    "RT-B001": { "tests": ["RT-S3-T001", "RT-S3-T002"] }
-  },
-  "testIds": [
-    "RT-S3-T001",
-    "RT-S3-T002",
-    "RT-S3-T003",
-    "RT-S3-T004",
-    "RT-S3-T005",
-    "RT-S3-T006"
-  ]
+    "schemaVersion": 1,
+    "step": "Step 3",
+    "status": "red",
+    "source": "docs/04-RichText能力清单.md",
+    "requirements": {
+        "RT-S3-R001": { "tests": ["RT-S3-T001"] },
+        "RT-S3-R002": { "tests": ["RT-S3-T002"] },
+        "RT-S3-R003": { "tests": ["RT-S3-T003"] },
+        "RT-S3-R004": { "tests": ["RT-S3-T004"] },
+        "RT-S3-R005": { "tests": ["RT-S3-T005"] },
+        "RT-S3-R006": { "tests": ["RT-S3-T006"] }
+    },
+    "inventoryScope": {
+        "kind": "explicit",
+        "ids": ["RT-B001"]
+    },
+    "inventory": {
+        "RT-B001": { "tests": ["RT-S3-T001", "RT-S3-T002"] }
+    },
+    "testIds": [
+        "RT-S3-T001",
+        "RT-S3-T002",
+        "RT-S3-T003",
+        "RT-S3-T004",
+        "RT-S3-T005",
+        "RT-S3-T006"
+    ]
 }

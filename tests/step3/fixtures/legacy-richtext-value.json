@@ -1,24 +1,24 @@
 {
-  "title": {
-    "text": "历史题干",
-    "html": "<p>历史题干 <div class=\"inputFrameBoxElement\" inputid=\"b1\" data=\"{&quot;type&quot;:2,&quot;minValue&quot;:&quot;1&quot;}\">_____</div></p>",
-    "resourceList": [{ "id": "img-1", "type": "image" }],
-    "imgList": [],
-    "isHtml": true
-  },
-  "tips": {
-    "text": "提示",
-    "html": "<p>提示</p>",
-    "resourceList": [],
-    "isHtml": true
-  },
-  "optionList": [
-    { "text": "选项", "html": "<p>选项</p>", "imgList": [], "isHtml": true }
-  ],
-  "otherOptionData": {
-    "text": "其他",
-    "html": "<p>其他</p>",
-    "imgList": [],
-    "isHtml": true
-  }
+    "title": {
+        "text": "历史题干",
+        "html": "<p>历史题干 <div class=\"inputFrameBoxElement\" inputid=\"b1\" data=\"{&quot;type&quot;:2,&quot;minValue&quot;:&quot;1&quot;}\">_____</div></p>",
+        "resourceList": [{ "id": "img-1", "type": "image" }],
+        "imgList": [],
+        "isHtml": true
+    },
+    "tips": {
+        "text": "提示",
+        "html": "<p>提示</p>",
+        "resourceList": [],
+        "isHtml": true
+    },
+    "optionList": [
+        { "text": "选项", "html": "<p>选项</p>", "imgList": [], "isHtml": true }
+    ],
+    "otherOptionData": {
+        "text": "其他",
+        "html": "<p>其他</p>",
+        "imgList": [],
+        "isHtml": true
+    }
 }

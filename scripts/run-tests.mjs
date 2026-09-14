@@ -4,14 +4,16 @@ import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const require = createRequire(import.meta.url)
 const vitestCli = join(
-  dirname(require.resolve('vitest/package.json')),
-  'vitest.mjs',
+    dirname(require.resolve('vitest/package.json')),
+    'vitest.mjs',
 )
 
 try {
-  await runProcess(process.execPath, [vitestCli, 'run'], { timeoutMs: 60_000 })
+    await runProcess(process.execPath, [vitestCli, 'run'], {
+        timeoutMs: 60_000,
+    })
 } catch (error) {
-  if (!(error instanceof ProcessFailure)) throw error
-  console.error(error.message)
-  process.exitCode = error.code ?? 1
+    if (!(error instanceof ProcessFailure)) throw error
+    console.error(error.message)
+    process.exitCode = error.code ?? 1
 }
