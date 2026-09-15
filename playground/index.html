@@ -28,145 +28,147 @@
                     </button>
                 </div>
             </header>
-            <section class="editor-card" aria-label="RichText 编辑器">
-                <div
-                    class="editor-toolbar"
-                    id="toolbar"
-                    role="toolbar"
-                    aria-label="编辑工具栏"
-                >
-                    <div class="toolbar-group" aria-label="历史记录">
-                        <button
-                            class="tool-button"
-                            data-command="undo"
-                            title="撤销 (Ctrl+Z)"
-                        >
-                            ↶<span>撤销</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="redo"
-                            title="重做 (Ctrl+Y)"
-                        >
-                            ↷<span>重做</span>
-                        </button>
+            <div class="workspace-grid">
+                <section class="editor-card" aria-label="RichText 编辑器">
+                    <div
+                        class="editor-toolbar"
+                        id="toolbar"
+                        role="toolbar"
+                        aria-label="编辑工具栏"
+                    >
+                        <div class="toolbar-group" aria-label="历史记录">
+                            <button
+                                class="tool-button"
+                                data-command="undo"
+                                title="撤销 (Ctrl+Z)"
+                            >
+                                ↶<span>撤销</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="redo"
+                                title="重做 (Ctrl+Y)"
+                            >
+                                ↷<span>重做</span>
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="文字样式">
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="bold"
+                                title="粗体 (Ctrl+B)"
+                            >
+                                <strong>B</strong>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="italic"
+                                title="斜体 (Ctrl+I)"
+                            >
+                                <em>I</em>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="underline"
+                                title="下划线 (Ctrl+U)"
+                            >
+                                <u>U</u>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="strike"
+                                title="删除线"
+                            >
+                                <s>S</s>
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="段落">
+                            <button
+                                class="tool-button"
+                                data-command="ordered-list"
+                                title="有序列表"
+                            >
+                                1.<span>列表</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="indent"
+                                title="增加缩进"
+                            >
+                                ⇥<span>缩进</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="outdent"
+                                title="减少缩进"
+                            >
+                                ⇤
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="插入">
+                            <button
+                                class="tool-button"
+                                data-command="table"
+                                title="插入表格"
+                            >
+                                ▦<span>表格</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="formula"
+                                title="插入公式"
+                            >
+                                ƒ<span>公式</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="fraction"
+                                title="插入分式"
+                            >
+                                ½<span>分式</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="blank"
+                                title="插入填空"
+                            >
+                                □<span>填空</span>
+                            </button>
+                        </div>
                     </div>
-                    <span class="toolbar-divider" aria-hidden="true"></span>
-                    <div class="toolbar-group" aria-label="文字样式">
-                        <button
-                            class="tool-button tool-icon"
-                            data-command="bold"
-                            title="粗体 (Ctrl+B)"
-                        >
-                            <strong>B</strong>
-                        </button>
-                        <button
-                            class="tool-button tool-icon"
-                            data-command="italic"
-                            title="斜体 (Ctrl+I)"
-                        >
-                            <em>I</em>
-                        </button>
-                        <button
-                            class="tool-button tool-icon"
-                            data-command="underline"
-                            title="下划线 (Ctrl+U)"
-                        >
-                            <u>U</u>
-                        </button>
-                        <button
-                            class="tool-button tool-icon"
-                            data-command="strike"
-                            title="删除线"
-                        >
-                            <s>S</s>
-                        </button>
+                    <div
+                        id="editor"
+                        class="editor-surface"
+                        contenteditable="true"
+                        spellcheck="false"
+                    ></div>
+                </section>
+                <section class="feature-card" aria-labelledby="feature-title">
+                    <div class="feature-header">
+                        <div>
+                            <p class="eyebrow">Business inventory</p>
+                            <h2 id="feature-title">业务功能清单</h2>
+                        </div>
+                        <p class="feature-note">
+                            来源：业务 RichText 能力清单，共 61 项
+                        </p>
                     </div>
-                    <span class="toolbar-divider" aria-hidden="true"></span>
-                    <div class="toolbar-group" aria-label="段落">
-                        <button
-                            class="tool-button"
-                            data-command="ordered-list"
-                            title="有序列表"
-                        >
-                            1.<span>列表</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="indent"
-                            title="增加缩进"
-                        >
-                            ⇥<span>缩进</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="outdent"
-                            title="减少缩进"
-                        >
-                            ⇤
-                        </button>
-                    </div>
-                    <span class="toolbar-divider" aria-hidden="true"></span>
-                    <div class="toolbar-group" aria-label="插入">
-                        <button
-                            class="tool-button"
-                            data-command="table"
-                            title="插入表格"
-                        >
-                            ▦<span>表格</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="formula"
-                            title="插入公式"
-                        >
-                            ƒ<span>公式</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="fraction"
-                            title="插入分式"
-                        >
-                            ½<span>分式</span>
-                        </button>
-                        <button
-                            class="tool-button"
-                            data-command="blank"
-                            title="插入填空"
-                        >
-                            □<span>填空</span>
-                        </button>
-                    </div>
-                </div>
-                <div
-                    id="editor"
-                    class="editor-surface"
-                    contenteditable="true"
-                    spellcheck="false"
-                ></div>
-            </section>
-            <section class="feature-card" aria-labelledby="feature-title">
-                <div class="feature-header">
-                    <div>
-                        <p class="eyebrow">Business inventory</p>
-                        <h2 id="feature-title">业务功能清单</h2>
-                    </div>
-                    <p class="feature-note">
-                        来源：业务 RichText 能力清单，共 61 项
-                    </p>
-                </div>
-                <nav
-                    class="feature-tabs"
-                    id="feature-tabs"
-                    aria-label="功能类型分组"
-                ></nav>
-                <div id="feature-summary" class="feature-summary"></div>
-                <div
-                    id="feature-list"
-                    class="feature-list"
-                    aria-live="polite"
-                ></div>
-            </section>
+                    <nav
+                        class="feature-tabs"
+                        id="feature-tabs"
+                        aria-label="功能类型分组"
+                    ></nav>
+                    <div id="feature-summary" class="feature-summary"></div>
+                    <div
+                        id="feature-list"
+                        class="feature-list"
+                        aria-live="polite"
+                    ></div>
+                </section>
+            </div>
         </main>
         <div class="modal-backdrop" id="modal" hidden>
             <section
