@@ -1,7 +1,7 @@
 export const featureGroups = [
     {
-        id: 'base',
-        label: '基础编辑能力',
+        id: 'foundation',
+        label: '底层基础能力',
         items: [
             ['RT-B001', 'RichTextValue 对象输入输出', true],
             ['RT-B002', 'ProseMirror doc 运行时真相', true],
@@ -13,6 +13,12 @@ export const featureGroups = [
             ['RT-B008', 'Editor / Viewer / Readonly / Interactive 分层', true],
             ['RT-B009', 'Vue 2/3 受控绑定', true],
             ['RT-B010', '命令、状态查询与 canExecute', false],
+        ],
+    },
+    {
+        id: 'editor',
+        label: 'Editor 编辑功能',
+        items: [
             ['RT-B011', '选区、键盘、输入法与焦点', false],
             ['RT-B012', '撤销 / 重做', true],
             ['RT-B013', '复制、剪切、粘贴与粘贴净化', false],
