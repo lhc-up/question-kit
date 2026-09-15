@@ -172,6 +172,92 @@ h2 {
     border: 1px solid #cbd5e1;
     padding: 8px;
 }
+.feature-card {
+    margin-top: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px #293b5a0d;
+}
+.feature-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px 16px;
+}
+.feature-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.feature-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 24px 16px;
+    border-bottom: 1px solid var(--line);
+}
+.feature-tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+}
+.feature-tab[aria-selected='true'] {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+}
+.feature-summary {
+    padding: 16px 24px 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    padding: 0 24px 24px;
+}
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+.feature-item input {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--brand);
+}
+.feature-item label {
+    min-width: 0;
+    color: #344054;
+    font-size: 14px;
+}
+.feature-id {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font:
+        11px ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        Consolas,
+        monospace;
+}
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -258,6 +344,24 @@ h2 {
     }
     .editor-surface {
         padding: 16px 16px 24px;
+    }
+    .feature-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px 18px 14px;
+    }
+    .feature-tabs {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+    .feature-summary {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+    .feature-list {
+        grid-template-columns: 1fr;
+        padding-right: 18px;
+        padding-left: 18px;
     }
     .modal-backdrop {
         padding: 24px 14px;

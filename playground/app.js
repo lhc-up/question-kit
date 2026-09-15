@@ -5,6 +5,7 @@ import { tableCapability } from '../dist/table.js'
 import { formulaCapability } from '../dist/formula.js'
 import { fractionCapability } from '../dist/fraction.js'
 import { blankCapability, createBlankNode } from '../dist/blank.js'
+import { featureGroups } from './features.js'
 
 const $ = (id) => document.getElementById(id)
 const capabilities = [
@@ -16,6 +17,7 @@ const capabilities = [
 ]
 let runtime
 let lastFocusedTool
+let activeFeatureGroup = featureGroups[0].id
 
 function initialValue() {
     return createRichTextValue({
@@ -27,6 +29,40 @@ function initialValue() {
 
 function refresh() {
     $('editor').innerHTML = runtime.getValue().html
+}
+
+function renderFeatureInventory() {
+    const total = featureGroups.reduce(
+        (count, group) => count + group.items.length,
+        0,
+    )
+    const completed = featureGroups.reduce(
+        (count, group) =>
+            count + group.items.filter((item) => item.done).length,
+        0,
+    )
+    $('feature-tabs').innerHTML = featureGroups
+        .map((group) => {
+            const done = group.items.filter((item) => item.done).length
+            return `<button class="feature-tab" type="button" data-feature-group="${group.id}" aria-selected="${group.id === activeFeatureGroup}">${group.label} <span>${done}/${group.items.length}</span></button>`
+        })
+        .join('')
+    const group = featureGroups.find((item) => item.id === activeFeatureGroup)
+    if (!group) return
+    $('feature-summary').textContent =
+        `${group.label} · ${group.items.filter((item) => item.done).length}/${group.items.length} 已完成 · 全部清单 ${completed}/${total}`
+    $('feature-list').innerHTML = group.items
+        .map(
+            (item) =>
+                `<div class="feature-item"><input type="checkbox" disabled ${item.done ? 'checked' : ''} aria-label="${item.label}"><label><span class="feature-id">${item.id}</span>${item.label}</label></div>`,
+        )
+        .join('')
+    document.querySelectorAll('[data-feature-group]').forEach((button) => {
+        button.addEventListener('click', () => {
+            activeFeatureGroup = button.dataset.featureGroup
+            renderFeatureInventory()
+        })
+    })
 }
 
 function reset() {
@@ -106,3 +142,4 @@ window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !$('modal').hidden) $('close-modal').click()
 })
 reset()
+renderFeatureInventory()
