@@ -43,8 +43,7 @@ function renderFeatureInventory() {
     )
     $('feature-tabs').innerHTML = featureGroups
         .map((group) => {
-            const done = group.items.filter((item) => item.done).length
-            return `<button class="feature-tab" type="button" data-feature-group="${group.id}" aria-selected="${group.id === activeFeatureGroup}">${group.label} <span>${done}/${group.items.length}</span></button>`
+            return `<button class="feature-tab" type="button" data-feature-group="${group.id}" aria-selected="${group.id === activeFeatureGroup}">${group.label}</button>`
         })
         .join('')
     const group = featureGroups.find((item) => item.id === activeFeatureGroup)

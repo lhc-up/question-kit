@@ -227,11 +227,11 @@ h2 {
     flex: 0 0 auto;
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 7px 12px;
+    padding: 5px 9px;
     background: var(--surface);
     color: var(--muted);
     cursor: pointer;
-    font-size: 13px;
+    font-size: 11px;
 }
 .feature-tab[aria-selected='true'] {
     border-color: var(--brand);
