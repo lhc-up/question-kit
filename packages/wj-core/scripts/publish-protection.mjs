@@ -15,6 +15,15 @@ function reject(code, message) {
     throw new PublishProtectionError(code, message)
 }
 
+export function resolveReleaseBranch(localBranch, environment = process.env) {
+    if (localBranch) return localBranch
+    if (environment.GITHUB_ACTIONS !== 'true') return ''
+    const prefix = 'refs/heads/'
+    return environment.GITHUB_REF?.startsWith(prefix)
+        ? environment.GITHUB_REF.slice(prefix.length)
+        : ''
+}
+
 export function validatePublishContext({ manifest, files, context }) {
     if (manifest.private === true) {
         reject(

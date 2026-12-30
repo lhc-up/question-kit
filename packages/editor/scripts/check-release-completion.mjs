@@ -90,9 +90,9 @@ await writeFile(
             localContractTests: 'pass',
             actualPublicRegistryVerification: {
                 status: 'blocked',
-                reason: 'Package remains private and UNLICENSED.',
+                reason: 'This local contract check does not perform a real public registry publication.',
                 unblock:
-                    'Complete public onboarding and run release:verify-published with the exact npm integrity.',
+                    'Complete an authorized publication and run release:verify-published with the exact npm integrity.',
             },
             finalization,
         },

@@ -9,7 +9,7 @@ export const packageContract = {
             types: './dist/index.d.ts',
         },
     },
-    files: ['dist', 'README.md', 'CHANGELOG.md'],
-    consumerFiles: ['dist', 'README.md', 'CHANGELOG.md'],
+    files: ['dist', 'README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE'],
+    consumerFiles: ['dist', 'README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE'],
     sideEffects: false,
 }

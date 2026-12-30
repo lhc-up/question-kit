@@ -130,14 +130,17 @@ try {
         'devDependencies',
         'packageManager',
         'engines',
-        'publishConfig',
     ]) {
         assert.equal(installedManifest[field], undefined)
     }
-    assert.equal(installedManifest.private, true)
+    assert.equal(installedManifest.private, false)
+    assert.deepEqual(installedManifest.publishConfig, {
+        registry: 'https://registry.npmjs.org/',
+        access: 'public',
+    })
     assert.deepEqual(installedManifest.dependencies, {
-        '@liyun-fe/wj-core': '0.0.0',
-        '@liyun-fe/editor': '0.0.0',
+        '@liyun-fe/wj-core': '0.0.1-alpha.0',
+        '@liyun-fe/editor': '0.0.1-alpha.0',
     })
 } finally {
     await rm(temporary, { recursive: true, force: true })

@@ -61,4 +61,4 @@ The package is ESM-only, framework-neutral, and has no questionnaire business de
 
 ## Legal status
 
-This private, unreleased package is `UNLICENSED`. No public-use license is granted.
+This package is licensed under MIT. See `LICENSE` for first-party terms and `NOTICE` for bundled third-party copyright and license notices.

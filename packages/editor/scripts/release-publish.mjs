@@ -6,6 +6,7 @@ import { classifyReleaseVersion } from '../config/release-contract.mjs'
 import { consumerPublicationFields } from '../config/publish-contract.mjs'
 import { runProcess } from './process-runner.mjs'
 import {
+    resolveReleaseBranch,
     validatePublishContext,
     withNpmAuthConfig,
 } from './publish-protection.mjs'
@@ -28,7 +29,9 @@ async function git(args) {
 }
 
 const head = (await git(['rev-parse', 'HEAD'])).stdout.trim()
-const branch = (await git(['branch', '--show-current'])).stdout.trim()
+const branch = resolveReleaseBranch(
+    (await git(['branch', '--show-current'])).stdout.trim(),
+)
 const status = (await git(['status', '--porcelain=v1'])).stdout.trim()
 const context = {
     ci: process.env.WJ_RELEASE_CI === 'true',
@@ -57,7 +60,7 @@ assert.ok(
 for (const stage of ['verify', 'pack', 'package:smoke']) {
     await runProcess(process.execPath, [npmCli, 'run', stage], {
         cwd: root,
-        timeoutMs: 180_000,
+        timeoutMs: stage === 'verify' ? 2_400_000 : 180_000,
     })
 }
 

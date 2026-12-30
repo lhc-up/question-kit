@@ -19,11 +19,14 @@ const stagedManifest = JSON.parse(
     await readFile(join(root, '.staging', 'package', 'package.json'), 'utf8'),
 )
 
-assert.equal(sourceManifest.private, true)
-assert.equal(sourceManifest.publishConfig, undefined)
-assert.equal(stagedManifest.private, true)
-assert.equal(stagedManifest.publishConfig, undefined)
-assert.equal(sourceManifest.license, 'UNLICENSED')
+assert.equal(sourceManifest.private, false)
+assert.equal(stagedManifest.private, false)
+assert.equal(sourceManifest.license, 'MIT')
+assert.deepEqual(sourceManifest.publishConfig, {
+    registry: publishContract.registry,
+    access: publishContract.access,
+})
+assert.deepEqual(stagedManifest.publishConfig, sourceManifest.publishConfig)
 
 const validManifest = {
     ...sourceManifest,
@@ -64,7 +67,7 @@ function expectBlocked(
     )
 }
 
-expectBlocked('private-package', sourceManifest)
+expectBlocked('private-package', { ...sourceManifest, private: true })
 expectBlocked('package-name', { ...validManifest, name: '@other/package' })
 expectBlocked('registry', { ...validManifest, publishConfig: undefined })
 expectBlocked('legal', { ...validManifest, license: 'UNLICENSED' })
@@ -164,7 +167,13 @@ assert.match(['npm', '_', 'A'.repeat(24)].join(''), tokenPattern)
 assert.match(`NPM_TOKEN=${'A'.repeat(24)}`, authAssignmentPattern)
 const findings = []
 for (const relativePath of [...new Set(filesToScan)]) {
-    const content = await readFile(join(root, relativePath))
+    let content
+    try {
+        content = await readFile(join(root, relativePath))
+    } catch (error) {
+        if (error?.code === 'ENOENT') continue
+        throw error
+    }
     if (content.includes(0)) continue
     const text = content.toString('utf8')
     if (tokenPattern.test(text) || authAssignmentPattern.test(text)) {
@@ -174,7 +183,10 @@ for (const relativePath of [...new Set(filesToScan)]) {
 assert.deepEqual(findings, [])
 
 for (const capability of publishContract.externalCapabilities) {
-    assert.equal(capability.status, 'blocked')
+    assert.equal(
+        capability.status,
+        capability.id === 'legal-approval' ? 'ready' : 'blocked',
+    )
     assert.ok(capability.reason)
     assert.ok(capability.unblock)
 }
@@ -186,8 +198,14 @@ await writeFile(
         {
             format: 'wj-publish-protection/v1',
             package: sourceManifest.name,
-            sourceState: { private: true, publishConfig: 'absent' },
-            stagedState: { private: true, publishConfig: 'absent' },
+            sourceState: {
+                private: sourceManifest.private,
+                publishConfig: sourceManifest.publishConfig,
+            },
+            stagedState: {
+                private: stagedManifest.private,
+                publishConfig: stagedManifest.publishConfig,
+            },
             guardRejections: 14,
             temporaryAuthConfigRemoved: true,
             scannedFiles: new Set(filesToScan).size,
@@ -206,14 +224,19 @@ try {
         {
             cwd: root,
             capture: true,
+            env: {
+                ...process.env,
+                WJ_RELEASE_CI: 'false',
+                WJ_RELEASE_PROTECTED_JOB: 'false',
+            },
             timeoutMs: 15_000,
         },
     )
-    assert.fail('private release command unexpectedly passed')
+    assert.fail('unprotected release command unexpectedly passed')
 } catch (error) {
     assert.ok(error instanceof ProcessFailure)
     assert.match(
         `${error.stdout}\n${error.stderr}`,
-        /Private onboarding state|private/u,
+        /protected CI release job/u,
     )
 }

@@ -15,14 +15,14 @@ export const dependencyPolicy = {
         purpose: 'First-party editor contract consumed by the UI package.',
         alternatives:
             'No source-copy fallback; consume the formal package contract.',
-        expectedLicense: 'UNLICENSED',
+        expectedLicense: 'MIT',
     },
     '@liyun-fe/wj-core': {
         purpose:
             'First-party questionnaire runtime contract consumed by the UI package.',
         alternatives:
             'No source-copy fallback; consume the formal package contract.',
-        expectedLicense: 'UNLICENSED',
+        expectedLicense: 'MIT',
     },
     '@rollup/plugin-typescript': {
         purpose: 'Compile TypeScript modules in the Rollup build.',

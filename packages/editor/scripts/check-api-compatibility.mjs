@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createPackageGit } from './package-git.mjs'
 import { readChangesetStatus } from './changeset-status.mjs'
+import { findConsumedPrereleaseChangesets } from './consumed-changesets.mjs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -154,7 +155,16 @@ if (previousResult.code !== 0) {
         actualLevel: 'none',
     }
     if (diff.impact !== 'none') {
-        const status = await readChangesetStatus(root)
+        const consumedPrereleaseChangesets =
+            await findConsumedPrereleaseChangesets({
+                root,
+                base,
+                runGit: git,
+                objectPath: packageGit.objectPath,
+            })
+        const status = await readChangesetStatus(root, {
+            additionalChangesets: consumedPrereleaseChangesets,
+        })
         const release = status.releases.find(
             (entry) => entry.name === manifest.name,
         )

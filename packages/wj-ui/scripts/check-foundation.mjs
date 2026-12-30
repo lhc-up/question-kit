@@ -97,7 +97,13 @@ const trackedOutput = await capture('git', ['ls-files', '-z'])
 const trackedFiles = trackedOutput.split('\0').filter(Boolean)
 for (const trackedFile of trackedFiles) {
     if (binaryExtensions.has(extname(trackedFile).toLowerCase())) continue
-    const content = await readFile(join(root, trackedFile))
+    let content
+    try {
+        content = await readFile(join(root, trackedFile))
+    } catch (error) {
+        if (error?.code === 'ENOENT') continue
+        throw error
+    }
     if (content.includes(0)) continue
     const text = decoder.decode(content)
     assert.doesNotMatch(text, /\r/u, `${trackedFile} must use LF line endings`)

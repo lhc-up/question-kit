@@ -1,7 +1,7 @@
 {
     "format": "wj-public-api-baseline/v1",
     "package": "@liyun-fe/wj-ui",
-    "releaseStatus": "private-unreleased-candidate",
+    "releaseStatus": "public-alpha-candidate",
     "previousRelease": null,
     "exports": {
         ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },

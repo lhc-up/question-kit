@@ -36,20 +36,23 @@ try {
     for (const requiredFile of ['README.md', 'CHANGELOG.md', 'package.json']) {
         assert.ok(packageFiles.includes(requiredFile))
     }
-    assert.equal(
-        packageFiles.some((file) => /^(?:LICENSE|NOTICE)(?:\.|$)/iu.test(file)),
-        false,
-    )
-    assert.equal(manifest.license, 'UNLICENSED')
-    assert.equal(sourceManifest.license, 'UNLICENSED')
-    assert.equal(manifest.private, true)
+    for (const file of ['LICENSE', 'NOTICE']) {
+        assert.ok(packageFiles.includes(file))
+        assert.equal(
+            await readFile(join(packageRoot, file), 'utf8'),
+            await readFile(join(root, file), 'utf8'),
+        )
+    }
+    assert.equal(manifest.license, 'MIT')
+    assert.equal(sourceManifest.license, 'MIT')
+    assert.equal(manifest.private, false)
+    assert.deepEqual(manifest.publishConfig, sourceManifest.publishConfig)
 
     const forbiddenMetadata = [
         'author',
         'contributors',
         'maintainers',
         'funding',
-        'publishConfig',
     ]
     for (const field of forbiddenMetadata) {
         assert.equal(sourceManifest[field], undefined)
@@ -216,7 +219,7 @@ try {
     const baseline = {
         format: 'wj-public-api-baseline/v1',
         package: manifest.name,
-        releaseStatus: 'private-unreleased-candidate',
+        releaseStatus: 'public-alpha-candidate',
         previousRelease: null,
         exports: manifest.exports,
         runtimeExports,
@@ -247,7 +250,7 @@ try {
                 documentation: {
                     readme: true,
                     changelog: true,
-                    legalStatus: 'UNLICENSED',
+                    legalStatus: manifest.license,
                     forbiddenMetadataAbsent: true,
                 },
             },

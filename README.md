@@ -38,7 +38,7 @@ npm run playground -- wj-ui
 
 ## GitHub 初始化
 
-远程仓库已经创建：`git@github.com:lhc-up/question-kit.git`。本次准备不推送远程、不执行 npm 发布。
+远程仓库：`git@github.com:lhc-up/question-kit.git`。推送和 PR 会运行 CI；npm 发布通过 `Release` 工作流单独手动触发。
 
 迁移结果提交并验证后，在迁移分支所在目录推送为远程 `main`：
 
@@ -57,13 +57,13 @@ npm run repository:configure -- --url git@github.com:lhc-up/question-kit.git
 
 ## 发布准备
 
-三个包目前仍为 `private: true`、`0.0.0`、`UNLICENSED`，属于发布保护状态，尚未发布到公共 npm。
+三个包已准备为 MIT 许可的 `0.0.1-alpha.0` 公开候选产物。是否实际发布，以公共 npm 精确版本与重装验证结果为准。
 
 ```sh
 npm run release:ready
 ```
 
-该命令列出本地阻塞项并在尚未具备发布条件时返回非零。npm scope 权限、公司许可、受保护 environment 和 OIDC 仍需真实配置，详见 [GitHub 与 npm 发布准备](docs/05-GitHub与npm发布准备.md)。
+该命令检查本地版本、许可证和发布配置。npm scope 权限、受保护 environment 和 OIDC 需另外真实确认，详见 [GitHub 与 npm 发布准备](docs/05-GitHub与npm发布准备.md)。
 
 ## 边界与历史
 

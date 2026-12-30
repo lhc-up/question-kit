@@ -17,7 +17,7 @@ export const packageContract = {
             default: './dist/style.css',
         },
     },
-    files: ['dist', 'README.md', 'CHANGELOG.md'],
+    files: ['dist', 'README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE'],
     consumerFiles: [
         'dist',
         'shell.js',
@@ -26,11 +26,13 @@ export const packageContract = {
         'style.css.map',
         'README.md',
         'CHANGELOG.md',
+        'LICENSE',
+        'NOTICE',
     ],
     sideEffects: ['./dist/style.css', './style.css'],
     dependencies: {
-        '@liyun-fe/wj-core': '0.0.0',
-        '@liyun-fe/editor': '0.0.0',
+        '@liyun-fe/wj-core': '0.0.1-alpha.0',
+        '@liyun-fe/editor': '0.0.1-alpha.0',
     },
     peerDependencies: {
         vue: '~2.6.14 || ~2.7.16 || ^3.5.41',
