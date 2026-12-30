@@ -9,6 +9,7 @@
 - 导入提交：`5560c3b`、`7d4d15b`、`661a304`，保留原提交和作者历史。
 - 三包源码位于 `packages/*`，没有 gitlink 或子 `.git`，业务 `src` 未修改。
 - 原本地独立仓保留；本轮未执行远程 push、GitHub release 或公共 npm 发布。yalc 检查仅使用临时本地 store。
+- 实现提交 `4fbf771` 已同步主工作目录的 `main`，原 `develop` 分支保留迁移前停点；主目录按三个原 lockfile 完成新的根安装与 bootstrap。
 
 ## 实际验证结果
 
@@ -42,5 +43,7 @@
 ## 审查与外部条件
 
 独立只读审查发现的包级删除/跨包迁移和故障注入 clone 问题已修正；detached checkout 的 Changesets 状态计算已用临时独立仓解决，既不修改真实 refs/index/config，也保留未暂存 changeset 的校验。
+
+最终复审已关闭，没有剩余 Critical/Important 问题。复审方独立复跑相关五项 Git 场景，结果为 5/5 通过。
 
 尚需外部确认：实际远程 Linux CI、分支/environment 保护、npm scope 发布权限、公司许可证以及 npm 三包的 Trusted Publisher/首次引导。当前发布工作流会在这些本地前置条件未满足时停止。完整故障注入场景集未在本轮重复运行；改动的 clone 和路径行为由针对性真实 Git 回归验证。

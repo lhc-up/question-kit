@@ -31,3 +31,4 @@ reports/
 .npmrc
 !.npmrc.example
 *.log
+.openspec-archive.lock
