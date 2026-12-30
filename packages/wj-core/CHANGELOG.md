@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.1-alpha.1
+
+### Patch Changes
+
+- 4225883: Continue the alpha prerelease series.
+
 ## 0.0.1-alpha.0
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
     "name": "@liyun-fe/editor",
-    "version": "0.0.1-alpha.0",
+    "version": "0.0.1-alpha.1",
     "private": false,
     "description": "Framework-neutral editor package foundation.",
     "type": "module",
