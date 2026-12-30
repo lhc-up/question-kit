@@ -10,6 +10,18 @@
 /sources/
 /source/
 
+# Local editor settings (package-level shared VS Code settings stay tracked)
+/.idea/
+/.vscode/
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
 # Original independent repositories retained locally after migration
 /wj-core/
 /editor/
@@ -23,11 +35,20 @@ coverage/
 .artifacts/
 .tmp/
 .yalc/
+yalc.lock
 reports/
+playwright-report/
+test-results/
+.cache/
+.vite/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
 *.tgz
 .env
 .env.*
 !.env.example
+!.env.*.example
 .npmrc
 !.npmrc.example
 *.log

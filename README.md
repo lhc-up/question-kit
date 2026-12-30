@@ -69,6 +69,8 @@ npm run release:ready
 
 Core 不依赖 Vue、DOM、Editor 或 UI；通用 Editor 不依赖题目业务。跨包正式验收只消费真实 tarball 和公开入口。
 
-三个原仓库使用非 squash Git subtree 导入，保留原提交历史；原本地独立仓保留为备份。`sources/` 是本地业务证据，不随新仓上传。历史文档中的根目录 `wj-core/`、`editor/`、`wj-ui/` 对应迁移后的 `packages/*`。
+三个原仓库使用非 squash Git subtree 导入，保留原提交历史；后续开发使用 `packages/*`。本机原独立仓与旧业务资料已统一归档到 `.migration-backups/legacy-2026-12-30/`，不随新仓上传。
+
+历史文档中的根目录 `wj-core/`、`editor/`、`wj-ui/` 对应迁移后的 `packages/*`；旧仓副本位于归档目录下的同名子目录。文档中的 `sources/` 证据路径在本机对应 `.migration-backups/legacy-2026-12-30/sources/`，仍用于旧行为对照与后续宿主接入验证。
 
 进入设计或实现前，阅读 [项目说明](docs/00-说明.md)、[当前进度](docs/00-当前进度.md) 和对应阶段设计。历史 evidence 与已归档 OpenSpec 保留当时的原始事实。
