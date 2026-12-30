@@ -9,6 +9,7 @@ import {
     validatePublishedArtifact,
 } from '../config/release-completion.mjs'
 import { runProcess } from './process-runner.mjs'
+import { retryRegistryView } from './registry-propagation.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
@@ -47,17 +48,19 @@ function exportTargets(value) {
 
 try {
     const specification = `${manifest.name}@${version}`
-    const view = await runProcess(
-        process.execPath,
-        [
-            npmCli,
-            'view',
-            specification,
-            '--json',
-            '--registry',
-            releaseCompletionContract.registry,
-        ],
-        { cwd: temporary, capture: true, timeoutMs: 60_000 },
+    const view = await retryRegistryView(() =>
+        runProcess(
+            process.execPath,
+            [
+                npmCli,
+                'view',
+                specification,
+                '--json',
+                '--registry',
+                releaseCompletionContract.registry,
+            ],
+            { cwd: temporary, capture: true, timeoutMs: 60_000 },
+        ),
     )
     const remoteManifest = JSON.parse(view.stdout)
     await writeFile(
