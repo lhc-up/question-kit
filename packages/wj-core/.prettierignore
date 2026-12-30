@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.artifacts/
+.staging/
+reports/
+package-lock.json

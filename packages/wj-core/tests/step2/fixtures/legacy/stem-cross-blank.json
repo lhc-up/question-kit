@@ -1,0 +1,16 @@
+{
+    "source": "Minimized from docs/data/测试卷全题型带code.json completion question",
+    "richText": {
+        "text": "First ______ second ______",
+        "html": "First <div class=\"inputFrameBoxElement\" inputid=\"blank-a\" data=\"{&quot;type&quot;:2,&quot;isNull&quot;:false,&quot;minValue&quot;:&quot;0&quot;}\">_________</div> second <div class=\"inputFrameBoxElement\" inputid=\"blank-b\" data=\"{&quot;type&quot;:2,&quot;isNull&quot;:false,&quot;maxValue&quot;:&quot;100&quot;}\">_________</div>",
+        "isHtml": true
+    },
+    "isStrided": true,
+    "strideList": [
+        {
+            "value": "【1】≥【2】",
+            "select": "【2】",
+            "errorMessage": "First must be greater than or equal to second"
+        }
+    ]
+}

@@ -1,0 +1,403 @@
+{
+    "format": "wj-public-api-baseline/v1",
+    "package": "@liyun-fe/wj-core",
+    "releaseStatus": "private-unreleased-candidate",
+    "previousRelease": null,
+    "exports": {
+        ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    },
+    "runtimeExports": [
+        {
+            "publicPath": ".",
+            "file": "dist/index.js",
+            "names": [
+                "QuestionType",
+                "compileBlankRelations",
+                "createPaper",
+                "evaluateBlankRelations",
+                "parseLegacyBlankDefinition",
+                "parseStemModel",
+                "removeQuestionsByType",
+                "visitQuestions"
+            ]
+        }
+    ],
+    "declarations": [
+        {
+            "publicPath": ".",
+            "file": "dist/index.d.ts",
+            "sha256": "283ce54f7e25ab6f041bd4199d54fa81a8d18149fc97e90e917b0bf3737816b7",
+            "symbols": [
+                {
+                    "name": "AnswerChangeEvent",
+                    "kind": "Interface",
+                    "type": "AnswerChangeEvent"
+                },
+                {
+                    "name": "AnswerCommandResult",
+                    "kind": "Interface",
+                    "type": "AnswerCommandResult"
+                },
+                {
+                    "name": "AnswerMap",
+                    "kind": "TypeAlias",
+                    "type": "AnswerMap"
+                },
+                {
+                    "name": "AnswerValue",
+                    "kind": "TypeAlias",
+                    "type": "AnswerValue"
+                },
+                {
+                    "name": "BlankArithmeticExpression",
+                    "kind": "TypeAlias",
+                    "type": "BlankArithmeticExpression"
+                },
+                {
+                    "name": "BlankArithmeticOperator",
+                    "kind": "TypeAlias",
+                    "type": "BlankArithmeticOperator"
+                },
+                {
+                    "name": "BlankComparisonExpression",
+                    "kind": "Interface",
+                    "type": "BlankComparisonExpression"
+                },
+                {
+                    "name": "BlankComparisonOperator",
+                    "kind": "TypeAlias",
+                    "type": "BlankComparisonOperator"
+                },
+                {
+                    "name": "BlankDefinition",
+                    "kind": "TypeAlias",
+                    "type": "BlankDefinition"
+                },
+                {
+                    "name": "BlankDefinitionBase",
+                    "kind": "Interface",
+                    "type": "BlankDefinitionBase<Kind>"
+                },
+                { "name": "BlankId", "kind": "TypeAlias", "type": "string" },
+                {
+                    "name": "BlankKind",
+                    "kind": "TypeAlias",
+                    "type": "BlankKind"
+                },
+                {
+                    "name": "BlankRelationFailure",
+                    "kind": "Interface",
+                    "type": "BlankRelationFailure"
+                },
+                {
+                    "name": "BlankRelationInput",
+                    "kind": "Interface",
+                    "type": "BlankRelationInput"
+                },
+                {
+                    "name": "BlankRelationRule",
+                    "kind": "Interface",
+                    "type": "BlankRelationRule"
+                },
+                {
+                    "name": "BlankRuleCompileIssue",
+                    "kind": "Interface",
+                    "type": "BlankRuleCompileIssue"
+                },
+                {
+                    "name": "BlankRuleCompileIssueCode",
+                    "kind": "TypeAlias",
+                    "type": "BlankRuleCompileIssueCode"
+                },
+                {
+                    "name": "ChoiceOptionInput",
+                    "kind": "Interface",
+                    "type": "ChoiceOptionInput"
+                },
+                {
+                    "name": "compileBlankRelations",
+                    "kind": "Function",
+                    "type": "(inputs: readonly BlankRelationInput[], blanks: readonly BlankDefinition[], context: CompileBlankRelationsContext) => CompileBlankRelationsResult"
+                },
+                {
+                    "name": "CompileBlankRelationsContext",
+                    "kind": "Interface",
+                    "type": "CompileBlankRelationsContext"
+                },
+                {
+                    "name": "CompileBlankRelationsResult",
+                    "kind": "Interface",
+                    "type": "CompileBlankRelationsResult"
+                },
+                {
+                    "name": "CoreDiagnostic",
+                    "kind": "Interface",
+                    "type": "CoreDiagnostic"
+                },
+                {
+                    "name": "createPaper",
+                    "kind": "Function",
+                    "type": "(input: PaperInput, options?: CreatePaperOptions) => Paper"
+                },
+                {
+                    "name": "CreatePaperOptions",
+                    "kind": "Interface",
+                    "type": "CreatePaperOptions"
+                },
+                {
+                    "name": "DecimalBlankDefinition",
+                    "kind": "Interface",
+                    "type": "DecimalBlankDefinition"
+                },
+                {
+                    "name": "evaluateBlankRelations",
+                    "kind": "Function",
+                    "type": "(rules: readonly BlankRelationRule[], values: ReadonlyMap<string, number>) => EvaluateBlankRelationsResult"
+                },
+                {
+                    "name": "EvaluateBlankRelationsResult",
+                    "kind": "Interface",
+                    "type": "EvaluateBlankRelationsResult"
+                },
+                {
+                    "name": "GetAnswersOptions",
+                    "kind": "Interface",
+                    "type": "GetAnswersOptions"
+                },
+                {
+                    "name": "HiddenAnswerPolicy",
+                    "kind": "TypeAlias",
+                    "type": "HiddenAnswerPolicy"
+                },
+                {
+                    "name": "IntegerBlankDefinition",
+                    "kind": "Interface",
+                    "type": "IntegerBlankDefinition"
+                },
+                {
+                    "name": "LegacyBlankDefinitionInput",
+                    "kind": "Interface",
+                    "type": "LegacyBlankDefinitionInput"
+                },
+                {
+                    "name": "LegacyBlankDefinitionResult",
+                    "kind": "Interface",
+                    "type": "LegacyBlankDefinitionResult"
+                },
+                {
+                    "name": "MatchBlankDefinition",
+                    "kind": "TypeAlias",
+                    "type": "MatchBlankDefinition"
+                },
+                {
+                    "name": "NumberBlankDefinition",
+                    "kind": "Interface",
+                    "type": "NumberBlankDefinition"
+                },
+                { "name": "OptionId", "kind": "TypeAlias", "type": "string" },
+                { "name": "Page", "kind": "Class", "type": "typeof Page" },
+                { "name": "PageId", "kind": "TypeAlias", "type": "string" },
+                {
+                    "name": "PageInput",
+                    "kind": "Interface",
+                    "type": "PageInput"
+                },
+                {
+                    "name": "PageSnapshot",
+                    "kind": "Interface",
+                    "type": "PageSnapshot"
+                },
+                { "name": "Paper", "kind": "Class", "type": "typeof Paper" },
+                {
+                    "name": "PaperEvent",
+                    "kind": "TypeAlias",
+                    "type": "PaperEvent"
+                },
+                {
+                    "name": "PaperEventMap",
+                    "kind": "Interface",
+                    "type": "PaperEventMap"
+                },
+                {
+                    "name": "PaperEventType",
+                    "kind": "TypeAlias",
+                    "type": "keyof PaperEventMap"
+                },
+                {
+                    "name": "PaperInput",
+                    "kind": "Interface",
+                    "type": "PaperInput"
+                },
+                {
+                    "name": "PaperSchema",
+                    "kind": "Interface",
+                    "type": "PaperSchema"
+                },
+                {
+                    "name": "PaperShuffleOptions",
+                    "kind": "Interface",
+                    "type": "PaperShuffleOptions"
+                },
+                {
+                    "name": "PaperSnapshot",
+                    "kind": "Interface",
+                    "type": "PaperSnapshot"
+                },
+                {
+                    "name": "PaperValidationResult",
+                    "kind": "Interface",
+                    "type": "PaperValidationResult"
+                },
+                {
+                    "name": "parseLegacyBlankDefinition",
+                    "kind": "Function",
+                    "type": "(input: LegacyBlankDefinitionInput) => LegacyBlankDefinitionResult"
+                },
+                {
+                    "name": "parseStemModel",
+                    "kind": "Function",
+                    "type": "(richText: RichTextLike) => ParseStemModelResult"
+                },
+                {
+                    "name": "ParseStemModelResult",
+                    "kind": "Interface",
+                    "type": "ParseStemModelResult"
+                },
+                {
+                    "name": "ProgressChangeEvent",
+                    "kind": "Interface",
+                    "type": "ProgressChangeEvent"
+                },
+                {
+                    "name": "ProgressSnapshot",
+                    "kind": "Interface",
+                    "type": "ProgressSnapshot"
+                },
+                {
+                    "name": "Question",
+                    "kind": "Class",
+                    "type": "typeof SingleChoiceQuestion"
+                },
+                {
+                    "name": "QuestionAnswer",
+                    "kind": "TypeAlias",
+                    "type": "QuestionAnswer"
+                },
+                { "name": "QuestionId", "kind": "TypeAlias", "type": "string" },
+                {
+                    "name": "QuestionInput",
+                    "kind": "Interface",
+                    "type": "QuestionInput"
+                },
+                {
+                    "name": "QuestionPath",
+                    "kind": "Interface",
+                    "type": "QuestionPath<Q, P>"
+                },
+                {
+                    "name": "QuestionSchema",
+                    "kind": "Interface",
+                    "type": "QuestionSchema"
+                },
+                {
+                    "name": "QuestionSnapshot",
+                    "kind": "Interface",
+                    "type": "QuestionSnapshot"
+                },
+                {
+                    "name": "QuestionStateChangeEvent",
+                    "kind": "Interface",
+                    "type": "QuestionStateChangeEvent"
+                },
+                {
+                    "name": "QuestionType",
+                    "kind": "524290",
+                    "type": "QuestionType"
+                },
+                {
+                    "name": "QuestionTypeInput",
+                    "kind": "TypeAlias",
+                    "type": "QuestionTypeInput"
+                },
+                {
+                    "name": "QuestionValidationIssue",
+                    "kind": "Interface",
+                    "type": "QuestionValidationIssue"
+                },
+                {
+                    "name": "QuestionValidationResult",
+                    "kind": "Interface",
+                    "type": "QuestionValidationResult"
+                },
+                {
+                    "name": "QuestionVisitor",
+                    "kind": "Interface",
+                    "type": "QuestionVisitor<Q, P>"
+                },
+                {
+                    "name": "RandomSource",
+                    "kind": "TypeAlias",
+                    "type": "RandomSource"
+                },
+                {
+                    "name": "removeQuestionsByType",
+                    "kind": "Function",
+                    "type": "{ (input: PaperInput, types: readonly QuestionType[]): PaperInput; (input: PaperSchema, types: readonly QuestionType[]): PaperSchema; }"
+                },
+                {
+                    "name": "RestoreSnapshotResult",
+                    "kind": "Interface",
+                    "type": "RestoreSnapshotResult"
+                },
+                {
+                    "name": "RichTextLike",
+                    "kind": "Interface",
+                    "type": "RichTextLike"
+                },
+                {
+                    "name": "SelectBlankDefinition",
+                    "kind": "Interface",
+                    "type": "SelectBlankDefinition"
+                },
+                {
+                    "name": "SingleChoiceQuestionInput",
+                    "kind": "Interface",
+                    "type": "SingleChoiceQuestionInput"
+                },
+                {
+                    "name": "StemModel",
+                    "kind": "Interface",
+                    "type": "StemModel"
+                },
+                {
+                    "name": "StructureChangeEvent",
+                    "kind": "Interface",
+                    "type": "StructureChangeEvent"
+                },
+                {
+                    "name": "StructureOperationResult",
+                    "kind": "Interface",
+                    "type": "StructureOperationResult"
+                },
+                {
+                    "name": "TextBlankDefinition",
+                    "kind": "Interface",
+                    "type": "TextBlankDefinition"
+                },
+                {
+                    "name": "Unsubscribe",
+                    "kind": "TypeAlias",
+                    "type": "Unsubscribe"
+                },
+                {
+                    "name": "visitQuestions",
+                    "kind": "Function",
+                    "type": "{ (input: PaperInput, visitor: QuestionVisitor<QuestionInput, PageInput>): PaperInput; (input: PaperSchema, visitor: QuestionVisitor<QuestionSchema, PageSchema>): PaperSchema; }"
+                }
+            ]
+        }
+    ],
+    "cssEntries": [],
+    "peerDependencies": {},
+    "sideEffects": false
+}
