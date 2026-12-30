@@ -24,10 +24,10 @@ export const publishContract = Object.freeze({
         },
         {
             id: 'legal-approval',
-            status: 'blocked',
-            reason: 'The packages remain UNLICENSED and have no approved LICENSE or NOTICE.',
+            status: 'ready',
+            reason: 'The project owner selected MIT; LICENSE and NOTICE ship in the public package.',
             unblock:
-                'Approve legal terms, update the manifest license, and include real LICENSE and NOTICE files.',
+                'Keep the approved license and bundled third-party notices in each artifact.',
         },
     ],
 })

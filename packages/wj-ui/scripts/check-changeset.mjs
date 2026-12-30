@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { changesetContract } from '../config/changeset-contract.mjs'
+import { findConsumedPrereleaseChangesets } from './consumed-changesets.mjs'
 import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const sourceRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -143,15 +144,16 @@ function isTest(path) {
     )
 }
 
-function isChangeset(path) {
+function isChangeset(path, consumedPrereleaseChangesets) {
     return (
-        /^\.changeset\/[^/]+\.md$/u.test(path) &&
-        path !== '.changeset/README.md'
+        (/^\.changeset\/[^/]+\.md$/u.test(path) &&
+            path !== '.changeset/README.md') ||
+        consumedPrereleaseChangesets.has(path)
     )
 }
 
-async function classify(path, base) {
-    if (isChangeset(path)) {
+async function classify(path, base, consumedPrereleaseChangesets) {
+    if (isChangeset(path, consumedPrereleaseChangesets)) {
         try {
             return (await stat(resolve(root, path))).isFile()
                 ? 'changeset'
@@ -196,8 +198,20 @@ assert.equal(changesetContract.ordinaryPullRequestPublishes, false)
 
 const base = await comparisonRef()
 const changed = await changedFiles(base)
+const consumedPrereleaseChangesets = new Set(
+    await findConsumedPrereleaseChangesets({
+        root,
+        base,
+        changedPaths: changed,
+        runGit,
+        objectPath: packageGit.objectPath,
+    }),
+)
 const classified = await Promise.all(
-    changed.map(async (path) => [path, await classify(path, base)]),
+    changed.map(async (path) => [
+        path,
+        await classify(path, base, consumedPrereleaseChangesets),
+    ]),
 )
 const releaseFiles = classified
     .filter(([, category]) => category === 'release')
@@ -213,7 +227,9 @@ if (releaseFiles.length > 0 && changesets.length === 0) {
 }
 
 if (changesets.length > 0) {
-    const status = await readChangesetStatus(root)
+    const status = await readChangesetStatus(root, {
+        additionalChangesets: [...consumedPrereleaseChangesets],
+    })
     assert.ok(Array.isArray(status.releases))
 }
 

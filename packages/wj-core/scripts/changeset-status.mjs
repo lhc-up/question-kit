@@ -7,7 +7,10 @@ import { runProcess } from './process-runner.mjs'
 // Status describes all pending changesets, including local untracked files.
 // A disposable single-package repository avoids depending on a local main ref
 // or mutating the real repository/configuration during a detached CI checkout.
-export async function readChangesetStatus(root) {
+export async function readChangesetStatus(
+    root,
+    { additionalChangesets = [] } = {},
+) {
     const temporary = await mkdtemp(join(tmpdir(), 'question-kit-changesets-'))
     const cli = fileURLToPath(
         new URL('../node_modules/@changesets/cli/bin.js', import.meta.url),
@@ -17,6 +20,21 @@ export async function readChangesetStatus(root) {
         await cp(join(root, '.changeset'), join(temporary, '.changeset'), {
             recursive: true,
         })
+        if (additionalChangesets.length > 0) {
+            await rm(join(temporary, '.changeset', 'pre'), {
+                recursive: true,
+                force: true,
+            })
+            await rm(join(temporary, '.changeset', 'pre.json'), {
+                force: true,
+            })
+            for (const [index, path] of additionalChangesets.entries()) {
+                await cp(
+                    join(root, path),
+                    join(temporary, '.changeset', `consumed-${index}.md`),
+                )
+            }
+        }
         const options = { cwd: temporary, capture: true, timeoutMs: 30000 }
         await runProcess(
             'git',

@@ -115,11 +115,14 @@ try {
         'devDependencies',
         'packageManager',
         'engines',
-        'publishConfig',
     ]) {
         assert.equal(installedManifest[field], undefined)
     }
-    assert.equal(installedManifest.private, true)
+    assert.equal(installedManifest.private, false)
+    assert.deepEqual(installedManifest.publishConfig, {
+        registry: 'https://registry.npmjs.org/',
+        access: 'public',
+    })
 } finally {
     await rm(temporary, { recursive: true, force: true })
 }

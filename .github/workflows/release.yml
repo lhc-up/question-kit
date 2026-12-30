@@ -8,6 +8,12 @@ on:
                 required: true
                 type: choice
                 options: [wj-core, editor, wj-ui]
+            auth_mode:
+                description: Use OIDC normally; bootstrap-token only creates the first package version
+                required: true
+                default: oidc
+                type: choice
+                options: [oidc, bootstrap-token]
 
 permissions:
     contents: read
@@ -43,6 +49,11 @@ jobs:
               env:
                   NPM_SCOPE_PUBLISH_VERIFIED: ${{ vars.NPM_SCOPE_PUBLISH_VERIFIED }}
               run: test "$NPM_SCOPE_PUBLISH_VERIFIED" = true
+            - name: Require temporary credential for first publication
+              if: inputs.auth_mode == 'bootstrap-token'
+              env:
+                  NPM_BOOTSTRAP_TOKEN: ${{ secrets.NPM_BOOTSTRAP_TOKEN }}
+              run: test -n "$NPM_BOOTSTRAP_TOKEN"
             - run: npm ci --ignore-scripts --no-audit --no-fund
             - run: npm run bootstrap
             - name: Install consumer browser
@@ -52,7 +63,7 @@ jobs:
               env:
                   CHANGESET_BASE_REF: HEAD
                   API_BASE_REF: HEAD
-            - name: Publish approved package using npm OIDC
+            - name: Publish approved package
               working-directory: packages/${{ inputs.package }}
               env:
                   WJ_RELEASE_CI: 'true'
@@ -63,7 +74,8 @@ jobs:
                   WJ_RELEASE_FIXTURES_COMMIT: ${{ github.sha }}
                   WJ_NPM_SCOPE: '@liyun-fe'
                   WJ_NPM_PERMISSION_VERIFIED: ${{ vars.NPM_SCOPE_PUBLISH_VERIFIED }}
-                  WJ_RELEASE_AUTH_MODE: oidc
+                  WJ_RELEASE_AUTH_MODE: ${{ inputs.auth_mode == 'bootstrap-token' && 'automation-token' || 'oidc' }}
+                  NODE_AUTH_TOKEN: ${{ inputs.auth_mode == 'bootstrap-token' && secrets.NPM_BOOTSTRAP_TOKEN || '' }}
                   WJ_RELEASE_IDENTITY: ${{ github.repository }}:release.yml:npm-release
               run: npm run release:publish
             - name: Verify exact registry artifact before creating any tag or release

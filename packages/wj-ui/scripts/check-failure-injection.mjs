@@ -386,12 +386,30 @@ try {
         runNpm(['run', 'check:dependencies'], copies.ui),
     )
 
+    const publicCoreManifest = JSON.parse(
+        await readFile(join(sources.core, 'package.json'), 'utf8'),
+    )
+    await writeFile(
+        coreManifest,
+        `${JSON.stringify(publicCoreManifest, null, 2)}\n`,
+    )
+    for (const legalFile of ['LICENSE', 'NOTICE']) {
+        await writeFile(
+            join(copies.core, legalFile),
+            await readFile(join(sources.core, legalFile)),
+        )
+    }
+
     const changesetId = 'P0S1-T081-changeset-missing'
     const coreSource = join(copies.core, 'src', 'index.ts')
     const coreChangeset = join(
         copies.core,
         '.changeset',
-        'public-onboarding-guard.md',
+        'failure-injection-missing-change.md',
+    )
+    await writeFile(
+        coreChangeset,
+        '---\n"@liyun-fe/wj-core": patch\n---\n\nInjected changeset.\n',
     )
     await withChangedFile(
         coreSource,
@@ -415,7 +433,12 @@ try {
     const releaseId = 'P0S1-T083-release-protection'
     await withChangedFile(
         coreManifest,
-        (content) => content.replace('"private": true', '"private": false'),
+        (content) => {
+            const manifest = JSON.parse(content)
+            manifest.publishConfig ??= {}
+            manifest.publishConfig.registry = 'https://invalid.example/'
+            return `${JSON.stringify(manifest, null, 2)}\n`
+        },
         () =>
             expectFailure({
                 id: releaseId,
@@ -425,10 +448,13 @@ try {
                 pattern: /public packages must target|publishConfig|registry/iu,
             }),
     )
-    const privateRelease = await runNpm(['run', 'release:publish'], copies.core)
-    assert.notEqual(privateRelease.code, 0)
-    assert.equal(privateRelease.timedOut, false)
-    assert.match(diagnostic(privateRelease), /private|blocked before network/iu)
+    const unprotectedRelease = await runNpm(
+        ['run', 'release:publish'],
+        copies.core,
+    )
+    assert.notEqual(unprotectedRelease.code, 0)
+    assert.equal(unprotectedRelease.timedOut, false)
+    assert.match(diagnostic(unprotectedRelease), /protected CI release job/iu)
     results.find((entry) => entry.id === releaseId).restored = true
 
     const penetrationId = 'P0S1-T052-source-penetration'

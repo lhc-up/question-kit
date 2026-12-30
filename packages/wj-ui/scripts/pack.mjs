@@ -31,6 +31,9 @@ await mkdir(artifacts, { recursive: true })
 await cp(join(root, 'dist'), join(staging, 'dist'), { recursive: true })
 await cp(join(root, 'README.md'), join(staging, 'README.md'))
 await cp(join(root, 'CHANGELOG.md'), join(staging, 'CHANGELOG.md'))
+for (const file of ['LICENSE', 'NOTICE']) {
+    await cp(join(root, file), join(staging, file))
+}
 
 await writeFile(
     join(staging, 'shell.js'),

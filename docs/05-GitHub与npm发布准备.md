@@ -10,23 +10,32 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 
 这项已获授权的拓扑修订替代旧设计中“三个独立 Git 仓、父仓忽略”的要求。历史日期记录、evidence 和归档 OpenSpec 保留原始事实，不代表当前目录要求。
 
-## 当前本地准备
+## 当前准备状态
 
 - 根 README、Node/npm 基线、安装/测试/构建/校验入口及 GitHub 元数据配置工具。
 - 三个完整历史通过非 squash subtree 导入；原仓 HEAD 均在迁移分支历史中可达。
 - 三包 repository 元数据指向同一 GitHub URL，directory 分别定位各包；真实 tarball 保留这些元数据。
 - 独立 tag 格式为 `<完整包名>@<版本>`，例如 `@liyun-fe/editor@0.0.1-alpha.0`。
 - Linux CI 配置在 `.github/workflows/ci.yml`。普通 PR 和 main/develop 推送只校验，不发布。
-- `.github/workflows/release.yml` 只允许 main 上手动选择一个包，经 `npm-release` environment 后执行发布准备检查。
+- `.github/workflows/release.yml` 只允许 main 上手动选择一个包，经 `npm-release` environment 后执行完整验证和精确产物检查；OIDC 是默认认证方式，首次创建包可显式选择 bootstrap token。
+- GitHub Actions 已在 `698fcb9` 的 Linux runner 上通过 `CI / verify`。npm 账号 `lhc-up` 已确认为 `@liyun-fe` owner；GitHub `npm-release` environment 已限制 main、配置本人审批，并设置 scope owner 核验变量。
+- 三包已本地准备为 `0.0.1-alpha.0`，许可证选为 MIT。根命令 `npm run release:version -- <wj-core|editor|wj-ui>` 使用真实 Changesets 处理独立包历史和 alpha 预发布状态。
+- 首发用的 `NPM_BOOTSTRAP_TOKEN` 已存入 GitHub environment secret；令牌值仅由 GitHub Actions 注入发布步骤。
 
-根 `release:ready` 只检查本地条件，输出 externalChecks 提醒远程条件必须另行确认，不能用它宣称 npm 权限或 OIDC 已验证。
+根 `release:ready` 只检查本地条件，输出 externalChecks 提醒远程条件必须另行确认，不能用它宣称 Trusted Publisher 或 OIDC 实际发布链路已验证。
 
-## GitHub 创建后需要操作的事项
+## GitHub 发布门禁
 
-1. 在迁移 worktree 审查提交，确认 origin 为 `git@github.com:lhc-up/question-kit.git`，执行 `git push -u origin HEAD:main`。
-2. 等待 `CI / verify` 的真实 Linux 运行结果；配置主分支保护、必需状态检查与适合当前账号和仓库可见性的审核规则。
-3. 正式发布前创建 GitHub environment `npm-release`，限制为 main，并配置账号套餐支持的审批规则。若套餐不支持所需保护，不得宣称受保护发布条件已成立。
-4. 只有真实确认当前 npm 账号对 `@liyun-fe` 及对应包有发布权限后，才在该 environment 设置变量 `NPM_SCOPE_PUBLISH_VERIFIED=true`。
+发布变更先推送分支并等待 `CI / verify`，通过后再合并 main。发布 workflow 只从 main 手动触发；`npm-release` environment 当前限制 main 并要求 `lhc-up` 审批。main 分支保护与必需状态检查仍需在 GitHub 仓库设置中完成。
+
+## 首发与 OIDC 验证顺序
+
+1. 合并已验证的发布准备变更后，从 GitHub Actions 依次以 `bootstrap-token` 发布 `wj-core`、`editor`、`wj-ui` 的 `0.0.1-alpha.0`。UI 依赖两个提供方的精确首发版本，所以顺序固定。
+2. 三包都创建后，分别在 npm 包设置中添加 Trusted Publisher：owner `lhc-up`、repository `question-kit`、workflow `release.yml`、environment `npm-release`，并允许 workflow 直接 `npm publish`。
+3. 用 Changesets 生成 `0.0.1-alpha.1`，再以默认 `oidc` 模式发布并验证三个包。只有后续发布成功，才能记为 OIDC 已验证；bootstrap token 的首发成功本身不证明 OIDC。
+4. OIDC 验证完成后，从 GitHub environment 删除 `NPM_BOOTSTRAP_TOKEN`，并在 npm 撤销该短期 token。之后所有正常发布均使用 Trusted Publisher。
+
+首次创建 npm 包需要 bootstrap token，因为 npm 尚无包记录可供 Trusted Publisher 绑定。该 token 只用于首次 alpha 创建，设置最短有效期、仅限 `liyun-fe` scope、允许创建/发布并绕过 2FA；不要写入仓库文件、命令行参数或聊天内容。
 
 ## npm 首次发布前的阻塞
 
@@ -45,7 +54,7 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 
 ## OIDC 配置
 
-在每个 npm 包的 Trusted Publishing 设置中，分别填写：
+每个 npm 包首发后，在 Trusted Publishing 设置中分别填写：
 
 | 字段 | 值 |
 |---|---|
@@ -54,7 +63,7 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 | Workflow filename | `release.yml` |
 | Environment | `npm-release` |
 
-使用 GitHub 托管 runner，workflow 的发布 job 具备 `id-token: write`。不在仓库保存长期 npm 写入 Token；不要将 scope 映射到 GitHub Packages 或其他 registry。实际支持范围和首次引导过程以 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 为准。
+使用 GitHub 托管 runner，workflow 的发布 job 具备 `id-token: write`。npm Trusted Publisher 创建后应在 2 天内成功完成一次 workflow 发布来验证绑定。之后不在仓库保存长期 npm 写入 Token；不要将 scope 映射到 GitHub Packages 或其他 registry。实际支持范围以 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) 为准。
 
 同一个 workflow 可以服务三个包，但每个包分别授权。当前发布使用受保护的手动 workflow_dispatch；变更审查与版本准备先由 PR 完成，普通 PR 不触发发布。
 
