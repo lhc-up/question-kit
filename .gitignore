@@ -1,10 +1,33 @@
-# Local tooling and metadata
-.*
-!.gitignore
+# Local tooling, source evidence and migration backups
+/.agents/
+/.claude/
+/.codex/
+/.codegraph/
+/.serena/
+/.aws/
+/.worktrees/
+/.migration-backups/
+/sources/
+/source/
 
-# Read-only source snapshots and independently versioned packages
-sources/
-source/
-wj-core/
-editor/
-wj-ui/
+# Original independent repositories retained locally after migration
+/wj-core/
+/editor/
+/wj-ui/
+
+# Dependencies, generated outputs and credentials
+node_modules/
+dist/
+coverage/
+.staging/
+.artifacts/
+.tmp/
+.yalc/
+reports/
+*.tgz
+.env
+.env.*
+!.env.example
+.npmrc
+!.npmrc.example
+*.log

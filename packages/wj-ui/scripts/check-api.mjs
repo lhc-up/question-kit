@@ -45,9 +45,6 @@ try {
     assert.equal(manifest.private, true)
 
     const forbiddenMetadata = [
-        'repository',
-        'homepage',
-        'bugs',
         'author',
         'contributors',
         'maintainers',
@@ -57,6 +54,9 @@ try {
     for (const field of forbiddenMetadata) {
         assert.equal(sourceManifest[field], undefined)
         assert.equal(manifest[field], undefined)
+    }
+    for (const field of ['repository', 'homepage', 'bugs']) {
+        assert.deepEqual(manifest[field], sourceManifest[field])
     }
 
     const readme = await readFile(join(packageRoot, 'README.md'), 'utf8')

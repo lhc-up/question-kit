@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ProcessFailure, runProcess } from './process-runner.mjs'
+import { clonePackageRepositories } from './clone-package-repositories.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const workspace = resolve(root, '..')
@@ -25,9 +26,7 @@ assert.ok(
         process.platform !== 'win32',
 )
 
-const copies = Object.fromEntries(
-    Object.keys(sources).map((name) => [name, join(temporary, name)]),
-)
+let copies
 const results = []
 
 async function run(command, args, options = {}) {
@@ -163,13 +162,12 @@ const sourceStatuses = Object.fromEntries(
 )
 
 try {
-    for (const [name, source] of Object.entries(sources)) {
-        const clone = await run(
-            'git',
-            ['clone', '--quiet', '--no-hardlinks', source, copies[name]],
-            { cwd: temporary },
-        )
-        assert.equal(clone.code, 0, diagnostic(clone))
+    copies = await clonePackageRepositories({
+        sources,
+        destination: temporary,
+        run,
+    })
+    for (const name of Object.keys(sources)) {
         const install = await runNpm(
             ['ci', '--ignore-scripts', '--no-audit', '--no-fund'],
             copies[name],

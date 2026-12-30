@@ -8,6 +8,9 @@ const vitestCli = join(
     'vitest.mjs',
 )
 
+// Foundation gate tests inspect real bundles, including on a fresh clone.
+await import('./build.mjs')
+
 try {
     await runProcess(process.execPath, [vitestCli, 'run'], {
         timeoutMs: 60_000,

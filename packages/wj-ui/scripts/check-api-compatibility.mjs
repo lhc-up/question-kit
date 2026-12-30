@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { createPackageGit } from './package-git.mjs'
+import { readChangesetStatus } from './changeset-status.mjs'
+import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -11,6 +12,7 @@ import {
 import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
+const packageGit = createPackageGit(root)
 const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 
 function fixture() {
@@ -136,7 +138,10 @@ const current = JSON.parse(
     await readFile(join(root, 'reports', 'api-extraction.json'), 'utf8'),
 ).baseline
 const base = await comparisonRef()
-const previousResult = await git(['show', `${base}:api-baseline.json`], true)
+const previousResult = await git(
+    ['show', packageGit.objectPath(base, 'api-baseline.json')],
+    true,
+)
 let actual
 if (previousResult.code !== 0) {
     actual = { status: 'initial-baseline', base, diff: null, changeset: null }
@@ -149,35 +154,15 @@ if (previousResult.code !== 0) {
         actualLevel: 'none',
     }
     if (diff.impact !== 'none') {
-        const temporary = await mkdtemp(join(tmpdir(), 'wj-changeset-status-'))
-        try {
-            const output = join(temporary, 'status.json')
-            const changesetCli = fileURLToPath(
-                new URL(
-                    '../node_modules/@changesets/cli/bin.js',
-                    import.meta.url,
-                ),
-            )
-            await runProcess(
-                process.execPath,
-                [changesetCli, 'status', '--output', output],
-                {
-                    cwd: root,
-                    timeoutMs: 30_000,
-                },
-            )
-            const status = JSON.parse(await readFile(output, 'utf8'))
-            const release = status.releases.find(
-                (entry) => entry.name === manifest.name,
-            )
-            changeset = validateChangesetLevel({
-                diff,
-                currentVersion: manifest.version,
-                actualLevel: release?.type ?? 'none',
-            })
-        } finally {
-            await rm(temporary, { recursive: true, force: true })
-        }
+        const status = await readChangesetStatus(root)
+        const release = status.releases.find(
+            (entry) => entry.name === manifest.name,
+        )
+        changeset = validateChangesetLevel({
+            diff,
+            currentVersion: manifest.version,
+            actualLevel: release?.type ?? 'none',
+        })
     }
     actual = { status: 'pass', base, diff, changeset }
 }

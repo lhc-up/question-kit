@@ -130,5 +130,14 @@
         "vite": "8.2.1",
         "vitest": "4.1.10",
         "yalc": "1.0.0-pre.53"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lhc-up/question-kit.git",
+        "directory": "packages/editor"
+    },
+    "homepage": "https://github.com/lhc-up/question-kit#readme",
+    "bugs": {
+        "url": "https://github.com/lhc-up/question-kit/issues"
     }
 }

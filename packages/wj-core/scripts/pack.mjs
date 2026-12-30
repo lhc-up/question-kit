@@ -51,6 +51,11 @@ const consumerManifest = {
     files: packageContract.consumerFiles,
     sideEffects: packageContract.sideEffects,
     license: sourceManifest.license,
+    ...(sourceManifest.repository
+        ? { repository: sourceManifest.repository }
+        : {}),
+    ...(sourceManifest.homepage ? { homepage: sourceManifest.homepage } : {}),
+    ...(sourceManifest.bugs ? { bugs: sourceManifest.bugs } : {}),
 }
 
 await writeFile(

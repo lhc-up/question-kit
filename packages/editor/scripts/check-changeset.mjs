@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { createPackageGit } from './package-git.mjs'
+import { readChangesetStatus } from './changeset-status.mjs'
+import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { changesetContract } from '../config/changeset-contract.mjs'
 import { ProcessFailure, runProcess } from './process-runner.mjs'
 
 const sourceRoot = fileURLToPath(new URL('..', import.meta.url))
-const changesetCli = fileURLToPath(
-    new URL('../node_modules/@changesets/cli/bin.js', import.meta.url),
-)
-
 function option(name) {
     const index = process.argv.indexOf(name)
     if (index === -1) return undefined
@@ -18,6 +16,7 @@ function option(name) {
 }
 
 const root = resolve(option('--root') ?? sourceRoot)
+const packageGit = createPackageGit(root)
 const requestedBase = option('--base') ?? process.env.CHANGESET_BASE_REF
 
 async function runGit(args, { allowFailure = false } = {}) {
@@ -34,10 +33,7 @@ async function runGit(args, { allowFailure = false } = {}) {
 }
 
 function paths(output) {
-    return output
-        .split('\0')
-        .filter(Boolean)
-        .map((path) => path.replaceAll('\\', '/'))
+    return packageGit.relativePaths(output)
 }
 
 async function comparisonRef() {
@@ -75,7 +71,8 @@ async function changedFiles(base) {
                       await runGit([
                           'diff',
                           '--name-only',
-                          '--diff-filter=ACMR',
+                          '--no-renames',
+                          '--diff-filter=ACDMRT',
                           '-z',
                           `${base}...HEAD`,
                       ])
@@ -86,15 +83,23 @@ async function changedFiles(base) {
             await runGit([
                 'diff',
                 '--name-only',
-                '--diff-filter=ACMR',
+                '--no-renames',
+                '--diff-filter=ACDMRT',
                 '-z',
                 'HEAD',
             ])
         ).stdout,
     )
     const untracked = paths(
-        (await runGit(['ls-files', '--others', '--exclude-standard', '-z']))
-            .stdout,
+        (
+            await runGit([
+                'ls-files',
+                '--full-name',
+                '--others',
+                '--exclude-standard',
+                '-z',
+            ])
+        ).stdout,
     )
     return [...new Set([...committed, ...working, ...untracked])].sort()
 }
@@ -117,9 +122,12 @@ async function manifestAffectsRelease(base) {
     const current = JSON.parse(
         await readFile(resolve(root, 'package.json'), 'utf8'),
     )
-    const previousResult = await runGit(['show', `${base}:package.json`], {
-        allowFailure: true,
-    })
+    const previousResult = await runGit(
+        ['show', packageGit.objectPath(base, 'package.json')],
+        {
+            allowFailure: true,
+        },
+    )
     if (previousResult.code !== 0) return true
     const previous = JSON.parse(previousResult.stdout)
     return (
@@ -143,7 +151,16 @@ function isChangeset(path) {
 }
 
 async function classify(path, base) {
-    if (isChangeset(path)) return 'changeset'
+    if (isChangeset(path)) {
+        try {
+            return (await stat(resolve(root, path))).isFile()
+                ? 'changeset'
+                : 'internal'
+        } catch (error) {
+            if (error?.code === 'ENOENT') return 'internal'
+            throw error
+        }
+    }
     if (path === 'package.json')
         return (await manifestAffectsRelease(base)) ? 'release' : 'internal'
     if (changesetContract.releaseFiles.includes(path)) return 'release'
@@ -174,7 +191,7 @@ assert.deepEqual(config.fixed, [])
 assert.deepEqual(config.linked, [])
 assert.deepEqual(config.ignore, [])
 assert.deepEqual(config.privatePackages, { version: true, tag: false })
-assert.equal(changesetContract.releaseTrigger, 'release-pr-merged')
+assert.equal(changesetContract.releaseTrigger, 'workflow-dispatch')
 assert.equal(changesetContract.ordinaryPullRequestPublishes, false)
 
 const base = await comparisonRef()
@@ -196,10 +213,8 @@ if (releaseFiles.length > 0 && changesets.length === 0) {
 }
 
 if (changesets.length > 0) {
-    await runProcess(process.execPath, [changesetCli, 'status'], {
-        cwd: root,
-        timeoutMs: 30_000,
-    })
+    const status = await readChangesetStatus(root)
+    assert.ok(Array.isArray(status.releases))
 }
 
 console.log(

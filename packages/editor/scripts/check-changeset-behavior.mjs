@@ -189,7 +189,7 @@ try {
     assert.equal(tags.stdout.trim(), '')
     assert.equal(remotes.stdout.trim(), '')
     assert.equal(changesetContract.ordinaryPullRequestPublishes, false)
-    assert.equal(changesetContract.releaseTrigger, 'release-pr-merged')
+    assert.equal(changesetContract.releaseTrigger, 'workflow-dispatch')
     const verifySource = await readFile(
         join(root, 'scripts', 'verify.mjs'),
         'utf8',

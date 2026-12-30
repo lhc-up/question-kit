@@ -1,0 +1,20 @@
+{
+    "github": {
+        "owner": "lhc-up",
+        "name": "question-kit"
+    },
+    "packages": [
+        {
+            "name": "@liyun-fe/wj-core",
+            "directory": "packages/wj-core"
+        },
+        {
+            "name": "@liyun-fe/editor",
+            "directory": "packages/editor"
+        },
+        {
+            "name": "@liyun-fe/wj-ui",
+            "directory": "packages/wj-ui"
+        }
+    ]
+}

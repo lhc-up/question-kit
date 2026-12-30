@@ -88,7 +88,7 @@ export function planPostVerificationActions(verification) {
         after: releaseCompletionContract.format,
         packageName: verification.packageName,
         version: verification.version,
-        gitTag: `v${verification.version}`,
+        gitTag: `${verification.packageName}@${verification.version}`,
         actions: releaseCompletionContract.postVerificationActions,
     })
 }

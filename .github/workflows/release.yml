@@ -1,0 +1,72 @@
+name: Release
+
+on:
+    workflow_dispatch:
+        inputs:
+            package:
+                description: Package with an approved release commit on main
+                required: true
+                type: choice
+                options: [wj-core, editor, wj-ui]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: npm-release
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 50
+        environment: npm-release
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v6
+              with:
+                  node-version-file: .nvmrc
+                  registry-url: https://registry.npmjs.org/
+                  package-manager-cache: false
+            - run: npm install --global npm@11.17.0
+            - name: Check local publication prerequisites
+              env:
+                  RELEASE_PACKAGE: ${{ inputs.package }}
+              run: node scripts/release-readiness.mjs "$RELEASE_PACKAGE"
+            - name: Require confirmed npm scope access
+              env:
+                  NPM_SCOPE_PUBLISH_VERIFIED: ${{ vars.NPM_SCOPE_PUBLISH_VERIFIED }}
+              run: test "$NPM_SCOPE_PUBLISH_VERIFIED" = true
+            - run: npm ci --ignore-scripts --no-audit --no-fund
+            - run: npm run bootstrap
+            - name: Install consumer browser
+              working-directory: packages/wj-ui
+              run: npx --no-install playwright install --with-deps chromium
+            - run: npm run verify
+              env:
+                  CHANGESET_BASE_REF: HEAD
+                  API_BASE_REF: HEAD
+            - name: Publish approved package using npm OIDC
+              working-directory: packages/${{ inputs.package }}
+              env:
+                  WJ_RELEASE_CI: 'true'
+                  WJ_RELEASE_PROTECTED_JOB: 'true'
+                  WJ_RELEASE_EVENT: workflow-dispatch
+                  WJ_RELEASE_VERIFIED_COMMIT: ${{ github.sha }}
+                  WJ_RELEASE_DOWNSTREAM_COMMIT: ${{ github.sha }}
+                  WJ_RELEASE_FIXTURES_COMMIT: ${{ github.sha }}
+                  WJ_NPM_SCOPE: '@liyun-fe'
+                  WJ_NPM_PERMISSION_VERIFIED: ${{ vars.NPM_SCOPE_PUBLISH_VERIFIED }}
+                  WJ_RELEASE_AUTH_MODE: oidc
+                  WJ_RELEASE_IDENTITY: ${{ github.repository }}:release.yml:npm-release
+              run: npm run release:publish
+            - name: Verify exact registry artifact before creating any tag or release
+              env:
+                  RELEASE_PACKAGE: ${{ inputs.package }}
+              run: npm run release:verify -- "$RELEASE_PACKAGE"

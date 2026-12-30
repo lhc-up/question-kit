@@ -1,0 +1,32 @@
+{
+    "name": "question-kit",
+    "private": true,
+    "version": "0.0.0",
+    "description": "Questionnaire, assessment and rich-text packages.",
+    "type": "module",
+    "engines": {
+        "node": ">=24.19.0 <25"
+    },
+    "packageManager": "npm@11.17.0",
+    "scripts": {
+        "bootstrap": "node scripts/packages.mjs bootstrap",
+        "test": "node --test tests/*.test.mjs",
+        "test:packages": "node scripts/packages.mjs test",
+        "build": "node scripts/packages.mjs build",
+        "pack": "node scripts/packages.mjs pack",
+        "verify": "node scripts/verify.mjs",
+        "check:repository": "node scripts/check-repository.mjs",
+        "repository:configure": "node scripts/repository.mjs",
+        "release:ready": "node scripts/release-readiness.mjs",
+        "release:verify": "node scripts/verify-published.mjs",
+        "playground": "node scripts/packages.mjs playground"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lhc-up/question-kit.git"
+    },
+    "homepage": "https://github.com/lhc-up/question-kit#readme",
+    "bugs": {
+        "url": "https://github.com/lhc-up/question-kit/issues"
+    }
+}

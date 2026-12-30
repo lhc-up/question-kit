@@ -5,7 +5,7 @@ export const publishContract = Object.freeze({
     scope: '@liyun-fe',
     packageNames: ['@liyun-fe/wj-core', '@liyun-fe/editor', '@liyun-fe/wj-ui'],
     branch: 'main',
-    event: 'release-pr-merged',
+    event: 'workflow-dispatch',
     authModes: ['oidc', 'automation-token'],
     externalCapabilities: [
         {
@@ -20,7 +20,7 @@ export const publishContract = Object.freeze({
             status: 'blocked',
             reason: 'No protected release job or npm trusted-publishing identity is connected.',
             unblock:
-                'Bind the Release PR merge job to a least-privilege npm identity with required approval and 2FA policy.',
+                'Bind the protected manual release workflow to a least-privilege npm identity with required approval and 2FA policy.',
         },
         {
             id: 'legal-approval',

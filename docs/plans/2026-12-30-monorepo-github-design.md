@@ -5,7 +5,7 @@
 ## 已确认决定
 
 - 使用一个 GitHub 仓库管理代码，Core、Editor、UI 继续作为三个独立 npm 包。
-- GitHub 仓库归个人账号，暂定中性名称 `frontend-kit`；用户名未提供，配置不得假装已经绑定远程。
+- GitHub 仓库归个人账号，已确认为 `git@github.com:lhc-up/question-kit.git`。
 - npm 包名继续为 `@liyun-fe/wj-core`、`@liyun-fe/editor`、`@liyun-fe/wj-ui`。GitHub 账号归属与 npm scope 分别管理。
 - 三包职责、公开接口、依赖方向、Vue 消费矩阵、独立版本和真实 tarball 验收不变。
 - 正式发布采用 GitHub Actions OIDC；npm scope 权限、许可证和远程配置仍须真实确认。

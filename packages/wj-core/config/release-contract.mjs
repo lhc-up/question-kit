@@ -5,7 +5,7 @@ export const releaseContract = Object.freeze({
     initialStableVersion: '0.0.1',
     allowedDistTags: ['alpha', 'rc', 'latest'],
     forbiddenPrereleaseIdentifiers: ['beta'],
-    gitTagFormat: 'v<version>',
+    gitTagFormat: '<package-name>@<version>',
     preflightStages: [
         { id: 'verify', capability: 'local', command: 'npm run verify' },
         { id: 'pack', capability: 'local', command: 'npm run pack' },
@@ -167,7 +167,7 @@ export function planRelease({
         targetVersion,
         phase: target.phase,
         distTag: target.channel,
-        gitTag: `v${targetVersion}`,
+        gitTag: `${packageName}@${targetVersion}`,
         preflightStages: releaseContract.preflightStages,
         postPublishStages: releaseContract.postPublishStages,
     }

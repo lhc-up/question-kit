@@ -1,7 +1,7 @@
 export const changesetContract = Object.freeze({
     format: 'wj-changeset-contract/v1',
     baseBranch: 'main',
-    releaseTrigger: 'release-pr-merged',
+    releaseTrigger: 'workflow-dispatch',
     ordinaryPullRequestPublishes: false,
     releasePathPrefixes: ['src/'],
     releaseFiles: [

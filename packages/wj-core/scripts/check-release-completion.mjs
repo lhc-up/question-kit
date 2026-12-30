@@ -78,7 +78,7 @@ assert.throws(
 const verification = validatePublishedArtifact({ expected, remote, installed })
 const finalization = planPostVerificationActions(verification)
 assert.deepEqual(finalization.actions, ['git-tag', 'remote-release'])
-assert.equal(finalization.gitTag, `v${expected.version}`)
+assert.equal(finalization.gitTag, `${expected.packageName}@${expected.version}`)
 
 await mkdir(join(root, 'reports'), { recursive: true })
 await writeFile(

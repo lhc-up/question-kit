@@ -20,7 +20,7 @@ function expectPlan(currentVersion, targetVersion, distTag) {
         requestedDistTag: distTag,
     })
     assert.equal(plan.distTag, distTag)
-    assert.equal(plan.gitTag, `v${targetVersion}`)
+    assert.equal(plan.gitTag, `${manifest.name}@${targetVersion}`)
     assert.deepEqual(
         plan.preflightStages.map((stage) => stage.id),
         [
@@ -74,7 +74,7 @@ expectRejected('0.0.2', 'v0.0.3', 'latest')
 assert.equal(classifyReleaseVersion('0.0.1').channel, 'latest')
 assert.deepEqual(releaseContract.allowedDistTags, ['alpha', 'rc', 'latest'])
 assert.deepEqual(releaseContract.forbiddenPrereleaseIdentifiers, ['beta'])
-assert.equal(releaseContract.gitTagFormat, 'v<version>')
+assert.equal(releaseContract.gitTagFormat, '<package-name>@<version>')
 assert.equal(releaseContract.preflightStages.at(-1).task, 'TASK033')
 assert.equal(
     releaseContract.preflightStages.find((stage) => stage.id === 'downstream')

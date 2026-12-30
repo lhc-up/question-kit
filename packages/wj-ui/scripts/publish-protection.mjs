@@ -53,7 +53,7 @@ export function validatePublishContext({ manifest, files, context }) {
     ) {
         reject(
             'release-trigger',
-            'Only a merged Release PR on main may publish',
+            'Only a protected manual release on main may publish',
         )
     }
     if (!context.cleanTree)
