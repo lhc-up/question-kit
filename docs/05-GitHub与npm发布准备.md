@@ -18,9 +18,12 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 - 独立 tag 格式为 `<完整包名>@<版本>`，例如 `@liyun-fe/editor@0.0.1-alpha.0`。
 - Linux CI 配置在 `.github/workflows/ci.yml`。普通 PR 和 main/develop 推送只校验，不发布。
 - `.github/workflows/release.yml` 只允许 main 上手动选择一个包，经 `npm-release` environment 后执行完整验证和精确产物检查；OIDC 是默认认证方式，首次创建包可显式选择 bootstrap token。
-- GitHub Actions 已在 `698fcb9` 的 Linux runner 上通过 `CI / verify`。npm 账号 `lhc-up` 已确认为 `@liyun-fe` owner；GitHub `npm-release` environment 已限制 main、配置本人审批，并设置 scope owner 核验变量。
-- 三包已本地准备为 `0.0.1-alpha.0`，许可证选为 MIT。根命令 `npm run release:version -- <wj-core|editor|wj-ui>` 使用真实 Changesets 处理独立包历史和 alpha 预发布状态。
+- GitHub `main` 当前为 `8f70822`，PR CI 已通过。npm 账号 `lhc-up` 已确认为 `@liyun-fe` owner；GitHub `npm-release` environment 已限制 main、配置本人审批，并设置 scope owner 核验变量。
+- 三包的 `0.0.1-alpha.0` 首发已完成，许可证为 MIT。根命令 `npm run release:version -- <wj-core|editor|wj-ui>` 使用真实 Changesets 处理独立包历史和 alpha 预发布状态。
 - 首发用的 `NPM_BOOTSTRAP_TOKEN` 已存入 GitHub environment secret；令牌值仅由 GitHub Actions 注入发布步骤。
+- 2026-12-30 已依次发布并验证 `@liyun-fe/wj-core@0.0.1-alpha.0`、`@liyun-fe/editor@0.0.1-alpha.0`、`@liyun-fe/wj-ui@0.0.1-alpha.0`。精确版本的公共 npm tarball integrity、入口和最小消费者安装均通过；三个包级 tag 与 GitHub prerelease 均已创建。
+- 发布 Actions：`wj-core` run `52708578091`、`editor` run `52715805112`、`wj-ui` run `52726839257`。前两个 run 的发布步骤成功，但早期 5 分钟传播等待不足；后续只读精确验证成功。`wj-ui` 使用 10 分钟传播等待后，在第 20 次检查通过。
+- 完整 integrity：`wj-core` `sha512-ZB2Vghr/xizW1pVmMuKhAiMUkHm1wUfTHaIY8bQ32Hs88+fBXRp46T+Ro5vb+PSGN9kT26V/vcH0kJYbtm8dwQ==`；`editor` `sha512-9Uc856GI1Khv2tkfkwJ/tzXqNYUMpEDg9hMBTfXyrxc0o68x2Q2Fb7HBFu77BISdjRrrsCXmGGs6lTxxmfrAXA==`；`wj-ui` `sha512-izRx5WcUtFWcG/Z3qUDnZGmtvkGjrcRPJyiVOSVLgGTrgc2SAPD91axMZg0lMp+fkzL+zAB2g+4/vXLs7oz7rA==`。
 
 根 `release:ready` 只检查本地条件，输出 externalChecks 提醒远程条件必须另行确认，不能用它宣称 Trusted Publisher 或 OIDC 实际发布链路已验证。
 
@@ -28,29 +31,28 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 
 发布变更先推送分支并等待 `CI / verify`，通过后再合并 main。发布 workflow 只从 main 手动触发；`npm-release` environment 当前限制 main 并要求 `lhc-up` 审批。main 分支保护与必需状态检查仍需在 GitHub 仓库设置中完成。
 
-## 首发与 OIDC 验证顺序
+## 首发结果与 OIDC 后续验证
 
-1. 合并已验证的发布准备变更后，从 GitHub Actions 依次以 `bootstrap-token` 发布 `wj-core`、`editor`、`wj-ui` 的 `0.0.1-alpha.0`。UI 依赖两个提供方的精确首发版本，所以顺序固定。
-2. 三包都创建后，分别在 npm 包设置中添加 Trusted Publisher：owner `lhc-up`、repository `question-kit`、workflow `release.yml`、environment `npm-release`，并允许 workflow 直接 `npm publish`。
-3. 用 Changesets 生成 `0.0.1-alpha.1`，再以默认 `oidc` 模式发布并验证三个包。只有后续发布成功，才能记为 OIDC 已验证；bootstrap token 的首发成功本身不证明 OIDC。
-4. OIDC 验证完成后，从 GitHub environment 删除 `NPM_BOOTSTRAP_TOKEN`，并在 npm 撤销该短期 token。之后所有正常发布均使用 Trusted Publisher。
+1. 已完成：从 GitHub Actions 依次以 `bootstrap-token` 发布 `wj-core`、`editor`、`wj-ui` 的 `0.0.1-alpha.0`。UI 依赖两个提供方的精确首发版本，因此顺序固定。
+2. 已完成：三个包均按公共 npm 精确版本重装，核对来源、版本、完整 integrity、公开入口和最小消费；随后创建完整包名 tag 和 GitHub prerelease。
+3. 待完成：分别在 npm 包设置中添加 Trusted Publisher：owner `lhc-up`、repository `question-kit`、workflow `release.yml`、environment `npm-release`，并允许 workflow 直接 `npm publish`。
+4. 待完成：用 Changesets 为每个包生成下一 alpha 版本（当前预期 `0.0.1-alpha.1`），再以默认 `oidc` 模式逐包发布并验证。只有 OIDC 发布成功，才能记为 Trusted Publisher 已验证；bootstrap token 的首发成功本身不证明 OIDC。
+5. OIDC 验证完成后，从 GitHub environment 删除 `NPM_BOOTSTRAP_TOKEN`，并在 npm 撤销该短期 token。之后所有正常发布均使用 Trusted Publisher。
 
-首次创建 npm 包需要 bootstrap token，因为 npm 尚无包记录可供 Trusted Publisher 绑定。该 token 只用于首次 alpha 创建，设置最短有效期、仅限 `liyun-fe` scope、允许创建/发布并绕过 2FA；不要写入仓库文件、命令行参数或聊天内容。
+本次首发使用了 GitHub environment 中的 `NPM_BOOTSTRAP_TOKEN`。只有在三个包的 Trusted Publisher OIDC 发布验证完成后，才移除该 secret 并撤销对应 npm token；不要将令牌值写入仓库文件、命令行参数或聊天内容。
 
-## npm 首次发布前的阻塞
+## 首次 public onboarding 结果（已完成）
 
-当前三包保留 `private: true`、`version: 0.0.0`、`license: UNLICENSED`。这些是已有的发布保护，不因 GitHub 仓库已建立而解除。
-
-首次 public onboarding 是独立发布准备步骤，必须同时完成：
+首发前的 public onboarding 已完成：
 
 - 确认 npm `liyun-fe` 命名空间的所有权及实际账号权限；GitHub `lhc-up` 身份不自动提供 npm 权限。
-- 确认公司批准的许可证及实际 LICENSE、NOTICE 文件，不默认选用 MIT。
+- 确认公司批准的许可证及实际 LICENSE、NOTICE 文件；本次已确认并采用 MIT。
 - 为当前待发布包设置正式规划版本、`private: false` 和 `publishConfig.registry/access`，公共源为 `https://registry.npmjs.org/`，access 为 `public`。
-- 同步 lockfile、产物文件清单、依赖许可证策略和现有 onboarding 专用检查。当前检查仍有对私有/UNLICENSED 状态的明确断言，不能只改 manifest 后强行发布。
+- 同步 lockfile、产物文件清单、依赖许可证策略和 onboarding 专用检查，再将三个包切换为可公开发布配置。
 - 更新 changelog、Changeset 和真实包依赖版本；UI 需要的 Core/Editor 版本先完成发布。
 - 按最新 npm 指引完成首次包创建/发布身份准备，再分别配置三个包的 Trusted Publisher。首次引导不能假装已有 npm 包级配置。
 
-发布工作流已提供 OIDC 接线，但在这些条件完成前，预检会拒绝继续；它不是“当前已能发布”的证明。
+三个包的 bootstrap token 首发和 npm 精确产物验收已实测通过。OIDC 接线已存在，但 Trusted Publisher 尚未完成配置和实测；在此之前后续 `oidc` 发布预检可能拒绝继续。
 
 ## OIDC 配置
 
@@ -69,7 +71,7 @@ GitHub 使用个人账号 `lhc-up`，仓库名为 `question-kit`；npm 继续使
 
 ## 发布结果与失败处理
 
-发布前必须通过本次提交的三包完整 verify 和消费者验证。发布后按精确版本和本地 tarball integrity 在公共 npm 重装验证；通过后再创建对应包 tag/GitHub release。当前工作流只执行到精确产物验证，不自动创建 tag/release。
+每个包发布前通过完整 verify 和消费者验证。首发后已按精确版本和 integrity 在公共 npm 完成公共 tarball 重装验证，再创建对应包 tag/GitHub prerelease。当前 workflow 本身只执行到精确产物验证，不自动创建 tag/release；首发的 tag/release 已在验收通过后创建。
 
 发布失败或超时后，先核对 registry 是否已经存在该版本及 integrity，不覆盖同版本、不盲目 unpublish。提供方成功而 UI 失败时，保留已经发布的提供方版本，仅处理失败包。
 
