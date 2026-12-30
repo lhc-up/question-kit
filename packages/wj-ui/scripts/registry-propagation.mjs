@@ -1,7 +1,7 @@
 export async function retryRegistryView(
     operation,
     {
-        maxAttempts = 20,
+        maxAttempts = 40,
         delayMs = 15_000,
         sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay)),
     } = {},

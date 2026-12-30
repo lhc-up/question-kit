@@ -1,0 +1,42 @@
+name: Verify npm artifact
+
+on:
+    workflow_dispatch:
+        inputs:
+            package:
+                description: Published package to verify
+                required: true
+                type: choice
+                options: [wj-core, editor, wj-ui]
+            version:
+                description: Exact version in the npm registry
+                required: true
+                type: string
+            integrity:
+                description: Exact npm dist.integrity value (sha512-...)
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 25
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v6
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+            - run: npm install --global npm@11.17.0
+            - name: Verify exact published artifact and consumer install
+              working-directory: packages/${{ inputs.package }}
+              env:
+                  RELEASE_VERSION: ${{ inputs.version }}
+                  RELEASE_INTEGRITY: ${{ inputs.integrity }}
+              run: npm run release:verify-published -- --version "$RELEASE_VERSION" --integrity "$RELEASE_INTEGRITY"
