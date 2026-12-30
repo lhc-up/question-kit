@@ -1,0 +1,110 @@
+{
+    "format": "wj-public-api-baseline/v1",
+    "package": "@liyun-fe/wj-ui",
+    "releaseStatus": "private-unreleased-candidate",
+    "previousRelease": null,
+    "exports": {
+        ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+        "./shell": {
+            "types": "./dist/shell.d.ts",
+            "import": "./dist/shell.js"
+        },
+        "./style.css": "./dist/style.css"
+    },
+    "runtimeExports": [
+        {
+            "publicPath": ".",
+            "file": "dist/index.js",
+            "names": [
+                "QuestionShell",
+                "createBlankInteractionAdapter",
+                "createBlankInteractionBridge"
+            ]
+        },
+        {
+            "publicPath": "./shell",
+            "file": "dist/shell.js",
+            "names": ["QuestionShell"]
+        }
+    ],
+    "declarations": [
+        {
+            "publicPath": ".",
+            "file": "dist/index.d.ts",
+            "sha256": "231f64f1358df93624763eadaa13463350e64dc14de0b1de1611b7dfaa15454b",
+            "symbols": [
+                {
+                    "name": "BlankInteractionBridge",
+                    "kind": "Interface",
+                    "type": "BlankInteractionBridge"
+                },
+                {
+                    "name": "BlankInteractionState",
+                    "kind": "Interface",
+                    "type": "BlankInteractionState"
+                },
+                {
+                    "name": "BlankInteractiveRenderer",
+                    "kind": "Interface",
+                    "type": "BlankInteractiveRenderer"
+                },
+                {
+                    "name": "BlankQuestionLike",
+                    "kind": "Interface",
+                    "type": "BlankQuestionLike"
+                },
+                {
+                    "name": "CompatibleComponent",
+                    "kind": "Interface",
+                    "type": "CompatibleComponent"
+                },
+                {
+                    "name": "createBlankInteractionAdapter",
+                    "kind": "Function",
+                    "type": "(question: BlankQuestionLike) => Readonly<{ getState: () => BlankInteractionState; onInput(event: { readonly blankId: string; readonly value: string; }): BlankInteractionState; }>"
+                },
+                {
+                    "name": "createBlankInteractionBridge",
+                    "kind": "Function",
+                    "type": "(renderer: BlankInteractiveRenderer) => BlankInteractionBridge"
+                },
+                {
+                    "name": "QuestionShell",
+                    "kind": "BlockScopedVariable",
+                    "type": "CompatibleComponent"
+                }
+            ]
+        },
+        {
+            "publicPath": "./shell",
+            "file": "dist/shell.d.ts",
+            "sha256": "c6e35a3b92a9d0439b7389f541440e879013d61649d057097bf84dbbe21f0b51",
+            "symbols": [
+                {
+                    "name": "BlankInteractionBridge",
+                    "kind": "Interface",
+                    "type": "BlankInteractionBridge"
+                },
+                {
+                    "name": "CompatibleComponent",
+                    "kind": "Interface",
+                    "type": "CompatibleComponent"
+                },
+                {
+                    "name": "QuestionShell",
+                    "kind": "BlockScopedVariable",
+                    "type": "CompatibleComponent"
+                }
+            ]
+        }
+    ],
+    "cssEntries": [
+        {
+            "publicPath": "./style.css",
+            "file": "dist/style.css",
+            "sha256": "35d82e4c14f69edbb4c6af7bc37eb02291213721080b35bc6e7303b9b347fa78"
+        }
+    ],
+    "peerDependencies": { "vue": "~2.6.14 || ~2.7.16 || ^3.5.41" },
+    "sideEffects": ["./dist/style.css", "./style.css"]
+}

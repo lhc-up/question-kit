@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.staging/
+.artifacts/
+.tmp/
+.yalc/
+yalc.lock
+*.tgz
+reports/
+playwright-report/
+test-results/
+fixtures/**/node_modules/
+fixtures/**/dist/
