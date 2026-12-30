@@ -1,0 +1,24 @@
+{
+    "format": "richtext-capability-matrix/v1",
+    "status": "pass",
+    "editor": {
+        "tests": { "files": 27, "passed": 100 },
+        "typecheck": "pass",
+        "lint": "pass",
+        "format": "pass",
+        "build": "pass",
+        "checkBuild": "pass",
+        "api": "pass",
+        "packageSmoke": "pass"
+    },
+    "wjUi": {
+        "questionShell": "pass",
+        "crossPackageContract": "pass",
+        "consumerFixtures": "pass",
+        "blocker": null
+    },
+    "security": {
+        "payloadTests": "pass",
+        "coreImportFromRoot": "absent"
+    }
+}

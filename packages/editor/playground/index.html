@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>editor Playground</title>
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <main class="layout">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">@liyun-fe/editor</p>
+                    <h1>RichText Playground</h1>
+                    <p class="lede">
+                        开箱即用的编辑器体验：工具栏、预览和数据结构查看。
+                    </p>
+                </div>
+                <div class="page-actions" aria-label="页面操作">
+                    <button class="button button-secondary" id="preview">
+                        预览
+                    </button>
+                    <button class="button button-secondary" id="reset">
+                        重置
+                    </button>
+                    <button class="button button-primary" id="show-data">
+                        查看数据结构
+                    </button>
+                </div>
+            </header>
+            <div class="workspace-grid">
+                <section class="editor-card" aria-label="RichText 编辑器">
+                    <div
+                        class="editor-toolbar"
+                        id="toolbar"
+                        role="toolbar"
+                        aria-label="编辑工具栏"
+                    >
+                        <div class="toolbar-group" aria-label="历史记录">
+                            <button
+                                class="tool-button"
+                                data-command="undo"
+                                title="撤销 (Ctrl+Z)"
+                            >
+                                ↶<span>撤销</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="redo"
+                                title="重做 (Ctrl+Y)"
+                            >
+                                ↷<span>重做</span>
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="文字样式">
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="bold"
+                                title="粗体 (Ctrl+B)"
+                            >
+                                <strong>B</strong>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="italic"
+                                title="斜体 (Ctrl+I)"
+                            >
+                                <em>I</em>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="underline"
+                                title="下划线 (Ctrl+U)"
+                            >
+                                <u>U</u>
+                            </button>
+                            <button
+                                class="tool-button tool-icon"
+                                data-command="strike"
+                                title="删除线"
+                            >
+                                <s>S</s>
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="段落">
+                            <button
+                                class="tool-button"
+                                data-command="ordered-list"
+                                title="有序列表"
+                            >
+                                1.<span>列表</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="indent"
+                                title="增加缩进"
+                            >
+                                ⇥<span>缩进</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="outdent"
+                                title="减少缩进"
+                            >
+                                ⇤
+                            </button>
+                        </div>
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                        <div class="toolbar-group" aria-label="插入">
+                            <button
+                                class="tool-button"
+                                data-command="table"
+                                title="插入表格"
+                            >
+                                ▦<span>表格</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="formula"
+                                title="插入公式"
+                            >
+                                ƒ<span>公式</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="fraction"
+                                title="插入分式"
+                            >
+                                ½<span>分式</span>
+                            </button>
+                            <button
+                                class="tool-button"
+                                data-command="blank"
+                                title="插入填空"
+                            >
+                                □<span>填空</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        id="editor"
+                        class="editor-surface"
+                        contenteditable="true"
+                        spellcheck="false"
+                    ></div>
+                </section>
+                <section class="feature-card" aria-labelledby="feature-title">
+                    <div class="feature-header">
+                        <div>
+                            <h2 id="feature-title">业务功能清单</h2>
+                            <p class="feature-note">
+                                来源：业务 RichText 能力清单，共 61 项
+                            </p>
+                        </div>
+                    </div>
+                    <nav
+                        class="feature-tabs"
+                        id="feature-tabs"
+                        aria-label="功能类型分组"
+                    ></nav>
+                    <div id="feature-summary" class="feature-summary"></div>
+                    <div
+                        id="feature-list"
+                        class="feature-list"
+                        aria-live="polite"
+                    ></div>
+                </section>
+            </div>
+        </main>
+        <div class="modal-backdrop" id="modal" hidden>
+            <section
+                class="modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+            >
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow" id="modal-kicker">RichText</p>
+                        <h2 id="modal-title">预览</h2>
+                    </div>
+                    <button
+                        class="modal-close"
+                        id="close-modal"
+                        aria-label="关闭弹窗"
+                    >
+                        ×
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body"></div>
+            </section>
+        </div>
+        <script type="module" src="./app.js"></script>
+    </body>
+</html>
