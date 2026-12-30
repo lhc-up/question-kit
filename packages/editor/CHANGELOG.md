@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.1-alpha.1
+
+### Patch Changes
+
+- 1c14fa8: Continue the alpha prerelease series.
+
 ## 0.0.1-alpha.0
 
 ### Patch Changes
