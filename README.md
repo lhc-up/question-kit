@@ -57,13 +57,13 @@ npm run repository:configure -- --url git@github.com:lhc-up/question-kit.git
 
 ## 发布准备
 
-三个包已准备为 MIT 许可的 `0.0.1-alpha.0` 公开候选产物。是否实际发布，以公共 npm 精确版本与重装验证结果为准。
+三个包已发布 MIT 许可的 `0.0.1-alpha.1` 公开候选版本；Trusted Publisher/OIDC 发布、公共 npm 精确 tarball 校验和最小消费者安装均已通过。
 
 ```sh
 npm run release:ready
 ```
 
-该命令检查本地版本、许可证和发布配置。npm scope 权限、受保护 environment 和 OIDC 需另外真实确认，详见 [GitHub 与 npm 发布准备](docs/05-GitHub与npm发布准备.md)。
+该命令检查本地版本、许可证和发布配置。后续发布仍通过 GitHub Actions 的受保护 environment 执行，详见 [GitHub 与 npm 发布准备](docs/05-GitHub与npm发布准备.md)。
 
 ## 边界与历史
 
